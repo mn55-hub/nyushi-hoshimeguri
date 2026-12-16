@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>入試の星めぐり</title>
+<meta name="description" content="中学生が高校入試にむけて5教科を復習するクイズゲーム">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0f2b">
+<meta name="apple-mobile-web-app-title" content="入試の星めぐり">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { navigator.storage?.persist?.()?.catch?.(() => {}); } catch {}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--sea:#1a1b52;--sea2:#2b2f80;--deep:#4a4fc4;--bg:#0d0f2b;--card:#1a1d47;--line:#3d4285;--ink:#f3f4ff;--sub:#b9beea;
+--red:#e8475a;--yel:#ffd166;--grn:#2fa872;--clr:#ffd166;--mid:#5cc8f5;--go:#ffd166;--goink:#2b1c00;--okbg:#123f3a;--ngbg:#4b1c36}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 12px 18px,#ffffff55 0 1px,#0000 1.5px) 0 0/173px 211px,radial-gradient(circle at 80px 130px,#ffffff44 0 1px,#0000 1.5px) 0 0/127px 157px,var(--bg);color:var(--ink);font:500 17px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,g:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,b,.go{font-weight:800}
+h2{font-size:24px;line-height:1.3}h3{font-size:18px}
+[hidden]{display:none!important}
+.in{width:100%;max-width:760px;margin:auto;padding:18px 16px 40px}
+.go{display:block;width:100%;min-height:60px;padding:10px 18px;border-radius:18px;background:var(--go);color:var(--goink);font-size:21px;box-shadow:0 4px 0 color-mix(in srgb,var(--go),#000 30%)}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--go),#000 30%)}
+.go small{display:block;font-size:14px;font-weight:700}
+.sb{min-height:48px;padding:8px 16px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.sub{color:var(--sub);font-size:15px}
+/* ホーム */
+#home{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+#sea{background:linear-gradient(#0e0c3d80,#12104a59 30%,#1512526b 70%,#0d0f2bd9 91%,var(--bg)),url(e/b_home.webp) 50% 30%/cover;position:relative}#sea h1,#key{text-shadow:0 0 8px #0d0f2b,0 1px 3px #0d0f2b}
+#sea header{padding:14px 16px 0;max-width:560px;margin:auto}
+#sea h1{font-size:clamp(28px,8vw,38px);line-height:1.15}
+.hud{display:flex;gap:7px;margin-top:8px}.hud button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:4px 10px;border-radius:13px;background:#262a68;border:2px solid #4a50a3;font-weight:800;font-size:15px;white-space:nowrap}
+.hud #fl svg{width:24px;height:29px;margin:-4px 0}.hud #fl b{font-size:20px;line-height:1}.hud #cd{flex:1 1 auto}
+#map{display:block;width:100%;max-width:560px;margin:auto}
+#map text{font-weight:800;font-size:15px;fill:#fff;text-anchor:middle}
+#map g[role=button]{cursor:pointer}
+#key{display:flex;justify-content:center;gap:4px 14px;flex-wrap:wrap;padding:2px 12px 12px;font-size:14px;font-weight:700}
+#key svg{width:22px;height:22px;vertical-align:-6px;margin-right:3px;overflow:visible}#key text{font:800 16px sans-serif;fill:#fff;text-anchor:middle}
+.st{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font:800 14px/1 sans-serif;font-style:normal;vertical-align:-5px;margin-right:4px;color:#fff;background:#3d4285}
+.s1{background:var(--red)!important;color:#fff!important}.s2{background:var(--mid)!important;color:#08263a!important}.s3{background:var(--clr)!important;color:#3a2600!important}
+@media(min-width:900px){#home{grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);grid-template-rows:minmax(100%,auto);align-content:stretch;height:100%}#home>.in{align-self:center;width:100%}#sea{display:grid;align-content:center}}
+@media(prefers-reduced-motion:no-preference){#ship{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(4px)}}.pop{animation:pop .25s}@keyframes pop{0%{transform:scale(.94)}}}
+/* けしき（もらった絵） */
+#quiz::before,#pal::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#0d0f2bc7,#0d0f2bdb),var(--bgi,none) center/cover}
+#ib{height:230px;display:flex;align-items:flex-end;justify-content:center;gap:6px;background:linear-gradient(#0d0f2b00 78%,var(--bg)),var(--bgi) 50% 88%/cover}#ib svg{width:260px;height:226px;overflow:visible}
+#pal .go{position:sticky;bottom:12px}#pal .go:disabled{background:#3d4285;color:#dfe2ff;box-shadow:none;cursor:default}
+/* 見出しの帯 */
+.top{background:var(--sea);border-bottom:2px solid #34388a}
+.top>div{max-width:760px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.top h2{flex:1}
+.bk{flex:none;width:46px;height:46px;border-radius:14px;background:#3a3f95;font-size:22px;font-weight:800;line-height:1}
+/* 単元 */
+.un{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin-top:10px;border-radius:16px;background:var(--card);border:2px solid var(--line);min-height:64px}
+.un .st{width:36px;height:36px;border-radius:11px;font-size:20px;margin:0;flex:none}
+.un span{flex:1}.un b{display:block;line-height:1.35}
+.dots{display:flex;gap:3px;flex:none!important}.dots i{width:5px;height:24px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.dots i::after{content:"";position:absolute;inset:auto 0 0;height:var(--h);background:var(--clr)}.dots i.x{background:var(--red)}
+.un .pb{flex:none;width:92px;height:18px;border-radius:8px;border:2px solid var(--line);background:var(--bg);display:flex;overflow:hidden}.pb i{height:100%}
+/* 問題 */
+#quiz{min-height:100%;display:flex;flex-direction:column}
+#bar{height:10px;background:#00000066;border-radius:9px;flex:1;overflow:hidden}#bar i{display:block;height:100%;background:var(--go);border-radius:9px;transition:width .3s}
+#cnt{font-weight:800;white-space:nowrap}
+#qb{flex:1;width:100%;padding-bottom:20px}
+#q{font-size:21px;font-weight:700;line-height:1.6;margin:8px 0 14px;overflow-wrap:anywhere}
+#q u,.ans u{text-decoration-thickness:2px;text-underline-offset:5px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.82em;margin:0 3px}.fr i{font-style:normal;padding:0 4px}.fr i+i,.fr em+em{border-top:2px solid}.fr em{font-style:normal;padding:0 4px}
+#fig svg{display:block;width:100%;max-width:300px;max-height:210px;margin:0 auto 14px}
+#fig text,.ans text,.fg text{font:700 15px sans-serif;fill:var(--ink)}#fig text.w{fill:#fff}
+#fig .l,.ans .l,.fg .l{stroke:var(--sub);stroke-width:2;fill:none}#fig .m,.ans .m,.fg .m{stroke:var(--ink);stroke-width:2.5;fill:none}#fig .c,.ans .c,.fg .c{stroke:var(--go);stroke-width:3;fill:none}#fig .f,.ans .f,.fg .f{fill:#5cc8f555}#fig .f2{fill:var(--red)}#fig circle:not([class]),.fg circle:not([class]){fill:var(--ink)}.fg{margin:12px 0}.ls+p:not(.pt),.ng2+p:not(.pt),.mk+p:not(.pt),.two+p:not(.pt){margin-top:10px}.fg svg{display:block;width:100%;max-width:300px;max-height:230px;margin:0 auto}
+.op,.so{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 14px;margin-bottom:10px;text-align:left;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.op>i,.so>i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font-style:normal;font-size:15px}
+.op.ok{background:var(--okbg);border-color:var(--grn)}.op.ok>i{background:var(--grn)}.op.ng{background:var(--ngbg);border-color:var(--red)}.op.ng>i{background:var(--red)}.op.dim,.so:disabled{opacity:.55}.op:disabled{cursor:default}
+#dk{width:100%;margin-top:2px}
+#fb{position:sticky;bottom:0;border-top:4px solid var(--grn);background:var(--okbg);padding:14px 16px max(16px,env(safe-area-inset-bottom))}
+#fb.ng{border-color:var(--red);background:var(--ngbg)}#fb>div{max-width:728px;margin:auto}#fb p{margin:4px 0 12px}#fb h3{font-size:22px}
+#luck{background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;font-weight:700;width:100%;margin-top:8px}
+/* 計算メモ・1歩ずつ */
+.tl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tl .sb{min-height:46px;padding:6px 14px;font-size:16px}.tl .sb[aria-pressed=true]{background:#34399a;border-color:var(--go)}
+.mm{margin:0 0 14px}.mm canvas{display:block;width:100%;height:max(240px,38vh);border-radius:9px;background:linear-gradient(#cfd8ee 1px,#0000 1px) 0 0/100% 28px,linear-gradient(90deg,#cfd8ee 1px,#0000 1px) 0 0/28px 100%,#fffdf6;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mm>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}.mm>div button{min-height:44px;border-radius:9px;border:2px solid #6a70b8;background:#12153f;font-weight:700;font-size:14px;line-height:1.2;padding:2px}.mm>div button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--goink)}
+#stp{margin-bottom:14px}#stp h3{font-size:17px;color:var(--go)}#stp .q{font-size:19px;font-weight:700;line-height:1.55;margin:4px 0 10px}#stp .so{min-height:52px;margin-bottom:8px;padding:8px 12px}#stp .so:last-of-type{margin-bottom:0}#stp .kz{margin-top:10px;border-radius:9px;padding:8px 12px;background:var(--ngbg)}
+#stp ol{list-style:none;margin:0 0 10px;padding:0}#stp li{border-radius:9px;padding:8px 12px;margin-top:6px;background:var(--okbg);line-height:1.5}#stp li b{display:block;color:var(--clr)}#stp li small{display:block;font-size:15px;line-height:1.45}
+/* 歌とプリント */
+.ut{margin:0 0 20px}.ut h3{font-size:19px}.ut .go,.ut .sb{display:block;width:100%;text-align:center;text-decoration:none;margin-top:10px}.ut .go{color:var(--goink)}.ut .sb{color:var(--ink);font-size:18px;padding:10px 14px}
+/* 結果・ふりかえり */
+.big{font-size:60px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.big small{font-size:24px}
+.ans{padding:14px 0;border-top:2px solid var(--line)}.ans p+p{margin-top:4px}.ans .a{color:#ffc26e;font-weight:800}
+.sj{display:grid;grid-template-columns:3em minmax(0,1fr) 5.2em;gap:10px;align-items:center;padding:7px 0;font-weight:700}
+.sj>div{height:22px;border-radius:8px;background:var(--card);border:2px solid var(--line);display:flex;overflow:hidden}.sj>div i{height:100%}.sj span:last-child{text-align:right;font-size:15px}
+#rg{display:block;width:100%;margin-top:12px;text-align:left}#rg b{float:right}
+.un:disabled{opacity:.5;cursor:default}
+.gr{display:grid;grid-template-columns:3em repeat(3,minmax(0,1fr));gap:8px;align-items:center;margin-top:8px;font-weight:800}
+.gr button{min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;padding:4px}
+.gr button.in2{background:#34399a;border-color:#7f86e8}.gr button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--goink);font-weight:800}
+.tp{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.tp button{min-height:46px;padding:6px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--sub);font-weight:700;font-size:15px;line-height:1.3;text-align:left}
+.tp button::before{content:"＋";margin-right:5px}.tp button[aria-pressed=true]{background:#34399a;border-color:#7f86e8;color:var(--ink)}.tp button[aria-pressed=true]::before{content:"✓"}
+.yr{font-weight:800;margin-top:14px}.fd{font-size:14px;font-weight:700;color:var(--sub)}
+.sl{display:grid;grid-template-columns:3em minmax(0,1fr) 4em;gap:10px;align-items:center;padding:5px 0;font-weight:700}.sl span:last-child{text-align:right;font-size:15px}
+select{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:inherit;font:700 16px/1.4 inherit;font-family:inherit;padding:6px 10px}
+section{margin-top:28px}section>h3{margin-bottom:6px}
+textarea{width:100%;height:84px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:10px;font-size:16px}
+input[type=date]{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:6px 12px;font-size:16px}
+/* 冒険 */
+.co{width:1.15em;height:1.15em;vertical-align:-.2em}
+#story{min-height:100%;background:#0d0f2b;color:#fff;display:grid;grid-template-rows:minmax(300px,1fr) auto}
+#story>svg{display:block;width:100%;height:100%;max-height:68vh}
+#story .in{max-width:560px;padding-top:6px}#story p{word-break:auto-phrase;font-size:19px;line-height:1.75;font-weight:700}#story .go{margin:18px 0 6px}
+.lk{display:block;margin:6px auto 0;min-height:44px;padding:6px 10px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#me{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 14px 8px 6px;border-radius:18px;background:var(--card);border:2px solid var(--line);margin-top:12px}
+#me>svg{flex:none;width:104px;height:104px}#me>span{flex:1}#me b{font-size:21px;line-height:1.25;display:block}#me em{font-style:normal;font-size:17px;color:var(--mid);margin-left:8px}#me .tt{color:var(--clr)}
+.ic{width:1.3em;height:1.3em;vertical-align:-.28em;overflow:visible}
+#sk{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:18px;background:var(--card);border:2px solid var(--line);margin-top:12px}#sk .h{display:flex;align-items:center;gap:12px}#sk .h .ic{flex:none;width:52px;height:62px}#sk .h b{font-size:34px;line-height:1.1;display:block}#sk .h b i{font-style:normal;font-size:18px;margin-left:4px}#sk .h small{font-size:15px;font-weight:700;color:var(--sub);line-height:1.4;display:block}
+.s4{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px 8px;margin-top:10px;font-weight:800;font-size:17px;white-space:nowrap}.s4 small{display:block;font-size:13px;font-weight:700;color:var(--sub);line-height:1.3}.s4 i{font-style:normal;font-size:14px}
+.cm{display:flex;align-items:center;justify-content:space-between;margin:8px 0}.cm b{font-size:19px}.cm .bk:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal>b{font-size:14px;color:var(--sub)}.cal>span{height:56px;border-radius:11px;background:var(--card);display:grid;grid-template-rows:17px 1fr;place-items:center;padding:1px 0 4px}.cal small{font-size:13px;font-weight:700;color:var(--sub);line-height:17px}.cal .now{outline:2px solid var(--go)}.cal .ic{width:30px;height:32px}.cal u{text-decoration:none;color:var(--sub);opacity:.6}
+.fz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.fz>span{text-align:center;background:var(--card);border-radius:14px;padding:8px 2px}.fz .ic{width:46px;height:50px;display:block;margin:auto}.fz b{display:block;font-size:13px;line-height:1.3;letter-spacing:-.03em;white-space:nowrap}.fz small{font-size:13px;color:var(--sub)}.fz .no .ic{filter:grayscale(1) brightness(.55)}.fz .no b{color:var(--sub)}
+.rw{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:2px solid var(--line)}.rw small{display:block;font-size:14px;color:var(--sub);line-height:1.4}.rw em{font-style:normal;font-weight:800;font-size:14px;color:var(--clr)}
+.ln{display:grid;place-items:center;min-height:48px;padding:8px 16px;border-radius:14px;background:#06c755;color:#04250f;font-weight:800;text-decoration:none}
+.pv{white-space:pre-line;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.55;overflow-wrap:anywhere;margin-top:8px}
+.pw{display:block;height:14px;border-radius:8px;background:var(--bg);border:2px solid var(--line);overflow:hidden;margin:5px 0 3px}.pw i{display:block;height:100%;background:var(--grn)}
+#me small,.sc small{word-break:auto-phrase;display:block;font-size:14px;font-weight:700;color:var(--sub);line-height:1.4}
+.sc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:12px;padding:6px 14px 6px 8px;border-radius:18px;background:var(--card);border:2px solid var(--line)}
+.sc svg{flex:none;width:124px;height:111px}.sc b{font-size:22px;display:block}.sc[aria-pressed=true]{border-color:var(--go);border-width:3px}
+#stage{background:linear-gradient(#0d0f2b33,#0d0f2b40),var(--bgi) 50% 78%/cover;border-radius:20px;overflow:hidden}#stage svg{display:block;width:100%;height:270px}
+#sa{display:flex;align-items:center;gap:12px;min-height:76px;margin:10px 0}#sa>span{flex:1;font-weight:700}#sa .go{flex:none;width:auto;min-height:52px;font-size:17px;padding:8px 16px}#sa .go:disabled{background:var(--line);color:var(--ink);box-shadow:none;cursor:default}
+.tb2{display:flex;gap:6px;margin-bottom:10px}.tb2 button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;padding:4px 2px;font-size:15px}.tb2 button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--goink);font-weight:800}.tb2 button:disabled{opacity:.5}
+.gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px}.gd button{word-break:auto-phrase;letter-spacing:-.02em;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:4px 4px 9px;font-weight:700;font-size:14px;line-height:1.35}.gd svg:not(.co),.gd img{display:block;width:100%;height:92px;object-fit:contain}.gd small{display:block;font-size:14px;font-weight:800}.gd .sel{border-color:var(--go);border-width:3px;padding:3px 3px 8px}.gd .lockd svg,.gd .lockd img{opacity:.45}
+.rk{background:var(--okbg);border-radius:18px;padding:12px 16px;margin-top:14px;text-align:center}.rk b{font-size:22px;line-height:1.35;display:block}.rk>.ic{display:block;width:56px;height:60px;margin:0 auto 4px}
+.nowb{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}.nowb b{word-break:auto-phrase;display:block;font-size:20px;line-height:1.4}
+.hs{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:2px solid var(--line)}.hs>b{white-space:nowrap}.hs small{display:block;color:var(--sub);font-size:15px;line-height:1.45}
+details{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:0 14px;margin-top:10px}summary{min-height:52px;padding:12px 0;font-weight:800;cursor:pointer}
+.tips{margin:0;padding:0;list-style:none}.tips li{background:var(--okbg);border-radius:14px;padding:11px 14px;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){.sail{animation:bob 3s ease-in-out infinite}}
+/* 学習ページ */
+#les{--p:#93c9ff;--pb:#1d2f66;--o:#ffb27a;--ob:#4d2a3a}
+#les .in{font-size:18px;word-break:auto-phrase}#les .p{color:var(--p)}#les .o{color:var(--o)}
+#les .ld{font-size:21px;font-weight:700;line-height:1.55}
+#les .hd{font-size:22px;line-height:1.35;margin:34px 0 8px}
+#les .en{font-size:22px;font-weight:700;line-height:1.4;color:var(--ink)}#les .en b{color:inherit}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:14px 0}
+.cd{border-radius:18px;padding:12px 16px 14px;text-align:center}.cd>*{color:var(--ink)}.cd h3,.cd .en b{color:inherit!important;font-weight:800}.cd.p{background:var(--pb)}.cd.o{background:var(--ob)}.cd h3{font-size:21px}
+.cd.p .en b{color:var(--p)!important}.cd.o .en b{color:var(--o)!important}
+.cd svg{display:block;width:100%;max-width:220px;margin:auto;color:var(--ink)}.cd svg>text{font-weight:800;fill:var(--ink);text-anchor:middle}.cd .wd{font-size:16px;font-weight:700;margin-top:4px}
+.pt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:12px}
+.ls{list-style:none;margin:8px 0 0;padding:0}.ls li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:9px 0;border-bottom:2px solid var(--line)}
+.ls i{font-style:normal;font-weight:800;font-size:16px;border-radius:10px;padding:3px 10px}.ls i.p{background:var(--pb)}.ls i.o{background:var(--ob)}
+.tb{width:100%;border-collapse:collapse}.tb th,.tb td{border-bottom:2px solid var(--line);padding:9px 4px;text-align:left;font-size:21px;font-weight:700}.tb td{width:4em;font-size:26px;font-weight:800;text-align:center;background:var(--pb)}
+.tb small,.mk small{display:block;font-size:15px;font-weight:500;color:var(--sub);line-height:1.45}
+.mk{margin-top:14px}.mk h4{margin:0 0 4px;font-size:17px;font-weight:800}.mk p{border-radius:12px;padding:8px 14px;margin-top:6px}.mk p.p{background:var(--pb)}.mk p.o{background:var(--ob)}#les .mk p.p b{color:var(--p)}#les .mk p.o b{color:var(--o)}.mk small{color:var(--ink)}
+.ng2{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:10px}.ng2 p{font-size:21px;font-weight:700;line-height:1.5}.ng2 p i{display:inline-block;width:1.2em;font-style:normal;font-weight:800;margin-right:10px;color:#ff9fae}.ng2 p+p i{color:#7fe3b4}.ng2 s{text-decoration-color:var(--red);text-decoration-thickness:3px}.ng2 small{font-size:16px;color:var(--sub);display:block;line-height:1.45}
+.ex{margin-top:20px}.ex>p:first-child{font-size:20px;font-weight:700;margin-bottom:8px}.ex .op{min-height:54px;margin-bottom:8px;font-size:19px}.ex .op.dim{opacity:.6}.ex .kz{border-radius:14px;padding:10px 14px;background:var(--okbg)}.ex .kz.ng{background:var(--ngbg)}
+.ml{display:inline-block;min-height:44px;margin-top:4px;padding:6px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-align:left}
+/* RPG風：紺色の箱に白いふち */
+.win,#me,#sk,.nowb,.rk,.hud button,.sc,.pv,#fb{background:#0b0e33f0;border:3px solid #f3f4ff;border-radius:10px;box-shadow:inset 0 0 0 2px #0b0e33,inset 0 0 0 3px #6a70b8}
+.win{padding:12px 14px}.hud button{border-width:2px;border-radius:9px}.sc[aria-pressed=true]{border-color:var(--go)}
+.sb,.un,.op,.so,.gd button,.gr button,.tp button,.tb2 button,.pt,.ng2,.pg button,details{border-color:#6a70b8;border-radius:9px;background-color:#12153f}
+.un .st,.bk,.go,#stage,.cal>span,.fz>span,.tips li{border-radius:9px}.go{border:3px solid #fff}
+.top{background:#0b0e33;border-bottom:3px solid #f3f4ff}
+.gd .sel,.pg button[aria-pressed=true]{border-color:var(--go)}.pg button[aria-pressed=true]{background:#34399a}
+.tb2 button[aria-pressed=true],.gr button[aria-pressed=true]{background:var(--go);border-color:var(--go)}.tp button[aria-pressed=true],.gr button.in2{background:#34399a}
+.op.ok{background:var(--okbg);border-color:var(--grn)}.op.ng{background:var(--ngbg);border-color:var(--red)}
+.cmd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;margin-top:14px;padding:8px}
+.cmd button{display:flex;align-items:center;gap:8px;min-height:50px;padding:4px 6px;font-weight:700;text-align:left;border-radius:7px;line-height:1.3}
+.cmd button::before,.cu::before,.c3 button::before{content:"";flex:none;border-left:10px solid var(--go);border-block:6px solid transparent}
+.cmd button:active{background:#34399a}#rg{display:flex;grid-column:1/-1;margin:0;width:auto}#rg b{float:none;margin-left:auto;text-align:right;font-size:15px}
+#sea header .win{padding:6px 12px}
+.bt{display:flex;align-items:center;gap:10px;padding:6px 12px 8px 12px;margin-bottom:10px}.bt>div{flex:1}.bt p{font-weight:700;font-size:16px;line-height:1.4;word-break:auto-phrase;min-height:1.4em}
+#hp{height:12px;border-radius:4px;background:#2a2d63;border:2px solid #f3f4ff;overflow:hidden;margin-top:5px}#hp i{display:block;height:100%;background:linear-gradient(#ffe9a0,#f2b75d);transition:width .6s .3s}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:5px;margin-bottom:10px}
+.c3 button{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:5px;align-items:center;min-height:50px;padding:3px 2px;border-radius:7px;text-align:left;font-weight:700;font-size:15px;line-height:1.25;letter-spacing:-.03em}.c3 button::before{visibility:hidden}.c3 button[aria-pressed=true]{background:#34399a}.c3 button[aria-pressed=true]::before{visibility:visible}
+.c3 small{grid-column:2;font-size:13px;color:var(--sub);letter-spacing:0}.c3 button:disabled{cursor:default;color:var(--sub)}
+.op.cut{opacity:.35;text-decoration:line-through}
+#fb{margin:0 8px 8px;padding:12px 14px max(14px,env(safe-area-inset-bottom));background:var(--okbg);box-shadow:inset 0 0 0 2px var(--okbg),inset 0 0 0 3px var(--grn)}#fb.ng{border-color:#f3f4ff;background:var(--ngbg);box-shadow:inset 0 0 0 2px var(--ngbg),inset 0 0 0 3px var(--red)}
+#fb .bm{display:block;font-weight:700;color:var(--clr)}
+#story .win p{font-size:19px;min-height:5.25em}
+#lv{min-height:100%;background:radial-gradient(circle at 50% 32%,#5a4a12cc,#0d0f2b00 58%),linear-gradient(#0d0f2b80,#0d0f2bd0),url(e/b_home.webp) center/cover}#lv .in{max-width:560px;text-align:center;padding-top:26px}
+#lv svg.hs2{display:block;width:100%;height:300px}#lv h2{font-size:clamp(30px,9vw,42px);color:var(--clr);text-shadow:0 3px 0 #5b2a00,0 0 18px #000}
+#lv .lvn{font-size:34px;font-weight:800;line-height:1.3}#lv .lvn i{font-style:normal;color:var(--go);margin:0 10px}#lv .win p+p{margin-top:4px}
+@media(prefers-reduced-motion:no-preference){.cu::before{animation:bl 1.1s steps(2) infinite}@keyframes bl{50%{opacity:.15}}.ry{animation:ry 24s linear infinite}@keyframes ry{to{transform:rotate(1turn)}}}
+/* 旅：バトルの場面・工房 */
+.fld{position:relative;height:clamp(142px,25vh,236px);border:3px solid #f3f4ff;border-radius:10px;overflow:hidden;background:var(--bgi) 50% 88%/cover #1a1b52;margin-bottom:8px}.fld.bs{height:clamp(124px,20vh,200px)}.fld.fin{height:auto;aspect-ratio:400/190;max-height:340px;width:100%}.fld svg{display:block;width:100%;height:100%;overflow:visible}
+.fld path,.fld circle,.fld image,.fld text{transform-box:fill-box;transform-origin:center}.fld svg g{transform-box:view-box;transform-origin:0 0}
+.fx,.ha,.pa,.fo,.kg.gone{opacity:0}.fx{pointer-events:none}.sl1 path{fill:none;stroke-linecap:round}
+.dm{font:800 27px "M PLUS Rounded 1c",sans-serif;fill:#fff3bd;stroke:#4a2a00;stroke-width:6px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+.mi{width:1.45em;height:1.45em;vertical-align:-.38em;overflow:visible}
+.mts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 10px;text-align:center;font-weight:800;font-size:18px;line-height:1.3}.mts .mi{width:34px;height:34px;display:block;margin:0 auto 2px}.mts small{display:block;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:-.04em;white-space:nowrap}
+.nd{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:16px;font-weight:800}.nd .no{color:#ffb3b8}.gd h3{grid-column:1/-1;margin:10px 0 -4px;font-size:17px}.gd .sv{color:var(--clr);letter-spacing:1px}
+#sa{flex-wrap:wrap;gap:8px}#sa>span{flex:1 1 130px}#sa .go{padding-inline:12px;font-size:17px}#kt button{font-size:14px;letter-spacing:-.04em;white-space:nowrap;padding-inline:2px}#sa .go+.go{background:#12153f;color:var(--ink);border-color:#6a70b8;box-shadow:none}
+.nx{display:flex;align-items:center;gap:10px;margin-top:14px;text-align:left}.nx>svg{flex:none;width:86px;height:92px}.nx>span{flex:1}.nx b{display:block;font-size:19px;line-height:1.4;word-break:auto-phrase}
+.hc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 18px}.hc button{border-radius:9px;border:3px solid #6a70b8;background:#12153fd9;padding:8px 4px}.hc button[aria-pressed=true]{border-color:var(--go);background:#34399a}.hc svg{display:block;width:100%;height:clamp(130px,23vh,220px)}
+#lu .ev{font-size:21px;color:var(--clr)}@media(max-width:350px){#kt button{font-size:12.5px}}
+@media(prefers-reduced-motion:no-preference){
+.tw{animation:tw 1.8s ease-in-out infinite}@keyframes tw{0%,100%{transform:scale(.2);opacity:.1}50%{transform:scale(1);opacity:1}}
+.came{animation:cm .5s both}@keyframes cm{0%{opacity:0;transform:translateX(34px)}}
+.atk .ha{animation:ha 1s both}.atk .hi,.duo .pi{animation:hi 1s both}@keyframes ha{0%{opacity:1;transform:none}20%,62%{opacity:1;transform:translateX(42px)}80%{opacity:1;transform:none}81%,100%{opacity:0}}@keyframes hi{0%,80%{opacity:0}81%,100%{opacity:1}}
+.duo .ha{animation-name:hd}@keyframes hd{0%{opacity:1;transform:none}20%,62%{opacity:1;transform:translateX(16px)}80%{opacity:1;transform:none}81%,100%{opacity:0}}
+.duo .pa{animation:pa 1s both}@keyframes pa{0%{opacity:1;transform:none}28%,58%{opacity:1;transform:translate(158px,0)}80%{opacity:1;transform:none}81%,100%{opacity:0}}
+.atk .fx{opacity:1}.atk .fo{animation:fo .5s .35s both}@keyframes fo{0%{opacity:1}100%{opacity:0}}
+.sl1 path{stroke-dasharray:1 1.2;animation:sl .5s .16s both}.sl1.b path{animation-delay:.3s}@keyframes sl{0%{stroke-dashoffset:1;opacity:1}45%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-1.05;opacity:.6}}
+.gd .sl1 path,#stage .sl1 path{animation:none}
+.fly{animation:fly .75s .3s both}@keyframes fly{0%{opacity:0;transform:scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.7)}}
+.pul{animation:pul .9s .25s both}@keyframes pul{0%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.5)}}
+.atk .kg{animation:kb .5s .25s}@keyframes kb{30%{transform:translateX(9px)}65%{transform:translateX(-3px)}}
+.miss .kg{animation:ms .6s}@keyframes ms{35%,60%{transform:translate(22px,-5px)}}
+.mtr{animation:mt .55s .12s both}@keyframes mt{0%{transform:translate(-190px,-170px);opacity:0}25%{opacity:1}75%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.one{stroke-dasharray:1 1.2;animation:one 1s both}@keyframes one{0%{stroke-dashoffset:1;opacity:1}60%{stroke-dashoffset:0;opacity:1;transform:none}100%{stroke-dashoffset:0;opacity:0;transform:translateX(96px) scale(.5)}}
+.sp .hitg>*,.sp .hitg path,.sp .hitg circle{animation-delay:.75s}.sp .ha,.sp .hi,.sp .pa,.sp .pi{animation-duration:1.5s}.sp .pul{animation-delay:.85s}.sp .fo{animation-delay:.9s}.sp .kg{animation-delay:.85s}
+.back .kg.gone{animation:gn .6s .45s both}@keyframes gn{0%{opacity:1}100%{opacity:0}}.back .come{animation:co .7s .7s both}@keyframes co{0%{opacity:0;transform:translateY(16px)}60%{opacity:1;transform:translateY(-9px)}100%{opacity:1;transform:none}}.sp.back .kg.gone{animation-delay:1s}.sp.back .come{animation-delay:1.2s}
+.fld .dm{animation:dm 1.1s .3s both}@keyframes dm{0%{opacity:0;transform:translateY(14px)}30%{opacity:1;transform:translateY(-3px)}50%,100%{opacity:1;transform:none}}
+.hop,.tw,.fly{transform-box:fill-box;transform-origin:center}
+.hop{animation:hop .9s both}@keyframes hop{0%{opacity:0;transform:translateY(14px)}55%{opacity:1;transform:translateY(-8px)}100%{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><radialGradient id="gl0"><stop stop-color="#c4ec72" stop-opacity=".95"/><stop offset=".45" stop-color="#c4ec72" stop-opacity=".4"/><stop offset="1" stop-color="#c4ec72" stop-opacity="0"/></radialGradient><radialGradient id="gl1"><stop stop-color="#ffc65a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc65a" stop-opacity=".4"/><stop offset="1" stop-color="#ffc65a" stop-opacity="0"/></radialGradient><radialGradient id="gl2"><stop stop-color="#ffa294" stop-opacity=".95"/><stop offset=".45" stop-color="#ffa294" stop-opacity=".4"/><stop offset="1" stop-color="#ffa294" stop-opacity="0"/></radialGradient><radialGradient id="gl3"><stop stop-color="#86f2de" stop-opacity=".95"/><stop offset=".45" stop-color="#86f2de" stop-opacity=".4"/><stop offset="1" stop-color="#86f2de" stop-opacity="0"/></radialGradient><radialGradient id="gl4"><stop stop-color="#ffe38c" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe38c" stop-opacity=".4"/><stop offset="1" stop-color="#ffe38c" stop-opacity="0"/></radialGradient><radialGradient id="gl5"><stop stop-color="#a9b8ff" stop-opacity=".95"/><stop offset=".45" stop-color="#a9b8ff" stop-opacity=".4"/><stop offset="1" stop-color="#a9b8ff" stop-opacity="0"/></radialGradient><radialGradient id="ryg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="108"><stop stop-color="#ffd166" stop-opacity=".75"/><stop offset=".6" stop-color="#ffd166" stop-opacity=".4"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient><linearGradient id="mtg" x1="1" y1="1" x2="0" y2="0"><stop stop-color="#fff3bd"/><stop offset="1" stop-color="#8fd8ff" stop-opacity="0"/></linearGradient><clipPath id="pc"><path id="pcp"/></clipPath><clipPath id="cf"><circle cy="-8" r="77"/></clipPath><linearGradient id="grb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff5a7a"/><stop offset=".25" stop-color="#ffb03a"/><stop offset=".5" stop-color="#5fe08a"/><stop offset=".75" stop-color="#4fb8ff"/><stop offset="1" stop-color="#a25cff"/></linearGradient><linearGradient id="gnt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1d1f6b"/><stop offset=".5" stop-color="#5b2fb5"/><stop offset="1" stop-color="#e05aa8"/></linearGradient><linearGradient id="gpt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#b9c9e8"/><stop offset="1" stop-color="#f6efff"/></linearGradient></svg>
+<main id="home" hidden>
+  <div id="sea">
+    <header><h1>入試の星めぐり</h1><div class="hud"><button id="fl" title="冒険の記録"></button><button id="cc" title="工房・自分の部屋"></button><button id="cd"></button></div></header>
+    <svg id="map" viewBox="0 0 400 432" aria-label="5教科の星座の地図"></svg>
+    <div id="key"></div>
+  </div>
+  <div class="in">
+    <button class="go" id="today"></button>
+    <button class="sb" id="resume" style="width:100%;margin-top:14px" hidden>さっきの続きから</button>
+    <button id="sk" title="冒険の記録"></button>
+    <button id="me" title="工房・自分の部屋"></button>
+    <div class="win cmd"><button id="toboss">ボス戦</button><button id="toman">学習ページ</button><button id="toshop"></button><button id="torev">ふりかえり</button><button id="tooya">おうちの人へ</button><button id="toships"></button><button id="rg"></button></div>
+    <p class="sub" id="note" style="margin-top:14px"></p>
+  </div>
+</main>
+
+<main id="story" hidden></main>
+
+<main id="ships" hidden>
+  <div class="top"><div><h2>どのロケットで行く？</h2></div></div>
+  <div class="in"><p>ロケットごとに、記録とコインが別になるよ。何人かで使うときは、自分のロケットを決めてね。</p><div id="sl"></div><p class="sub" style="margin-top:16px">がんばった記録は、「おうちの人へ」から、おうちの人も見られるよ。</p><button class="lk" data-go="oya">おうちの人はこちら</button></div>
+</main>
+
+<main id="pal" hidden>
+  <div class="top"><div><h2>旅のしたく</h2></div></div>
+  <div class="in"><div id="pg"></div><button class="go" id="pb"></button></div>
+</main>
+
+<main id="shop" hidden>
+  <div class="top"><div><button class="bk" data-go="home" aria-label="もどる">←</button><h2>工房・自分の部屋</h2><b id="cn"></b></div></div>
+  <div class="in"><div id="stage"></div><div id="sa"></div><div class="tb2" id="kt"></div><div id="kn"></div><div class="gd" id="gd"></div>
+  <p class="sub" style="margin-top:18px">素材は、正解で1こ。前にまちがえた問題に正解すると3こ。1日5問で、5つの素材が1こずつおまけ。コインは、正解で10枚、前にまちがえた問題なら20枚。同じ問題でもらえるのは、1日に1回だよ。休んでも、へらないよ。</p></div>
+</main>
+
+<main id="kiroku" hidden>
+  <div class="top"><div><button class="bk" data-go="home" aria-label="もどる">←</button><h2>冒険の記録</h2></div></div>
+  <div class="in" id="kc"></div>
+</main>
+
+<main id="oya" hidden>
+  <div class="top"><div><button class="bk" id="ob" aria-label="もどる">←</button><h2>おうちの人へ</h2></div></div>
+  <div class="in" id="oc"></div>
+</main>
+
+<main id="isle" hidden>
+  <div class="top"><div><button class="bk" data-go="home" aria-label="もどる">←</button><h2 id="it"></h2></div></div>
+  <div id="ib" aria-hidden="true"></div><div class="in"><button class="go" id="iall"></button><div id="ul"></div></div>
+</main>
+
+<main id="quiz" hidden>
+  <div class="top"><div><button class="bk" id="quit" aria-label="やめる">×</button><div id="bar"><i></i></div><span id="cnt"></span></div></div>
+  <div class="in" id="qb">
+    <div id="boss"></div>
+    <p class="sub" id="ql"></p>
+    <p id="q"></p><div id="fig"></div>
+    <div class="tl" id="tl"><button class="sb" id="mt" aria-pressed="false">計算メモ</button><button class="sb" id="sb1">1歩ずつ解く</button></div><div class="mm" id="mm" hidden></div><div class="win" id="stp" tabindex="-1" style="outline:0" hidden></div><div id="ops"></div>
+    <button class="sb" id="dk">わからない</button>
+  </div>
+  <div id="fb" hidden aria-live="polite"><div><h3></h3><p></p><button class="go" id="nx">次へ</button><button id="luck">じつは勘だった（また出す）</button></div></div>
+</main>
+
+<main id="lv" hidden><div class="in" id="lu"></div></main>
+
+<main id="res" hidden><div class="in" id="rb"></div></main>
+
+<main id="set" hidden>
+  <div class="top"><div><button class="bk" data-go="home" aria-label="もどる">←</button><h2>出題範囲</h2></div></div>
+  <div class="in" id="sb"></div>
+</main>
+
+<main id="rev" hidden>
+  <div class="top"><div><button class="bk" data-go="home" aria-label="もどる">←</button><h2>ふりかえり</h2></div></div>
+  <div class="in" id="vb"></div>
+</main>
+
+<main id="man" hidden>
+  <div class="top"><div><button class="bk" data-go="home" aria-label="もどる">←</button><h2>学習ページ</h2></div></div>
+  <div class="in" id="mb"></div>
+</main>
+
+<main id="les" hidden>
+  <div class="top"><div><button class="bk" id="lb" aria-label="もどる">←</button><h2 id="lt"></h2></div></div>
+  <div class="in" id="lc"></div>
+</main>
+
+<script src="q.js"></script>
+<script src="q2.js"></script>
+<script src="q3.js"></script>
+<script src="q4.js"></script>
+<script src="q5.js"></script>
+<script src="q6.js"></script>
+<script src="manabi.js"></script>
+<script src="manabi2.js"></script>
+<script src="manabi3.js"></script>
+<script src="rika.js"></script>
+<script src="uta.js"></script>
+<script src="steps.js"></script>
+<script src="bouken.js"></script>
+<script src="enomap.js"></script>
+<script src="tabi.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), KEY = 'nyushi_v1', SKEY = 'nyushi_ship', ABC = 'アイウエ';
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const fmt = s => esc(s).replace(/__(.+?)__/g, '<u>$1</u>').replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '<span class="fr"><i>$1</i><i>$2</i></span>');
+const day = (n = 0) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 0)}-${String(d.getDate()).padStart(2, 0)}`; };
+const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// 問題を1つの表にする（番号は 教科＋単元−何問め）
+const Q = {}, ALL = [];
+DATA.forEach((s, si) => s.u.forEach((u, ui) => { u.ids = u.q.map((q, qi) => { const id = `${s.k}${ui + 1}-${qi + 1}`; Q[id] = { id, si, ui, t: q[0], c: q[1], e: q[2], f: q[3], g: q[4], p: q[5] }; ALL.push(id); return id; }); }));
+
+// 記録  r[id] = {s:正解の段 0〜3, d:次に出す日, n:答えた数, x:まちがえた数}
+//   t＝さいごに答えた時刻、p＝コインをもらった日、w＝「1歩ずつ解く」で、はじめにつまずいた段（1から。つまずかなければ消す）
+// ロケット（プレイヤー）ごとに分けて残す。1号は、前からの置き場所（nyushi_v1）をそのまま使う
+// got＝もらった実績・ごほうび、earn＝今までにもらったコイン、own＝交換したもの、pals＝仲間になった相棒、wear＝身につけているもの、rk＝今までで一番上のランク、hist＝やったことの記録、mt＝設定を変えた時刻
+// mat＝今までに集めた素材（教科ごと）、gear＝作った装備の段階、nk＝相棒といっしょに勉強した日
+const kf = n => n === 1 ? KEY : KEY + '_' + n;
+let wrote = 0, saved = true, SHIP = 0, SHIPS = null, S = null;
+const keepL = n => { try { localStorage.setItem(kf(n), JSON.stringify(SHIPS[n])); } catch { saved = false; } };
+const save = () => { if (SHIP) keepL(SHIP); wrote = 0; later(); };
+const WAIT = [1, 3, 7];
+
+// 出題範囲  range.all = ここまで習った学期（1〜9）、range.sub[教科] = その教科だけ別の学期にするとき、range.sh = 社会でえらんだ単元（null なら学期の目安どおり）
+const okT = v => Number.isInteger(v) && v >= 1 && v <= 9;
+const topT = v => TOPIC.filter(x => x[3] <= v).map(x => x[0]);
+const fixR = o => ({ all: okT(o?.all) ? o.all : 9, sub: Object.fromEntries(DATA.filter(s => s.k !== 'sh' && okT(o?.sub?.[s.k])).map(s => [s.k, o.sub[s.k]])),
+  sh: Array.isArray(o?.sh) ? TOPIC.map(x => x[0]).filter(x => o.sh.includes(x)) : okT(o?.sub?.sh) ? topT(o.sub.sh) : null });
+const upto = si => S.range.sub[DATA[si].k] || S.range.all;
+const shOn = () => S.range.sh || topT(S.range.all);
+const act = ids => { const on = shOn(); return ids.filter(i => Q[i].p ? on.includes(Q[i].p) : Q[i].g <= upto(Q[i].si)); }; // 範囲の中の問題だけ（印が0の問題は、いつも入る）
+const tuned = () => S.range.sh || Object.keys(S.range.sub).length, uname = q => q.p ? TOPIC.find(x => x[0] === q.p)[2] : DATA[q.si].u[q.ui].n;
+const tn = v => v === 9 ? '全部' : `中${Math.ceil(v / 3)}の${(v - 1) % 3 + 1}学期まで`;
+function mark(id, ok) {
+  const t = day(), r = S.r[id] || (S.r[id] = { s: -1, d: t, n: 0, x: 0 }), first = r.n === 0; let c = 0;
+  if (ok && r.p !== t) { c = r.x > 0 && r.s < 3 ? 20 : 10; r.p = t; S.earn += c; const k = DATA[Q[id].si].k, m = c > 10 ? 3 : 1; S.mat[k] += m; if (G) { G.mats ||= {}; G.mats[k] = (G.mats[k] || 0) + m; G.mn = [k, m]; } } // コイン：同じ問題は1日1回まで
+  r.t = Date.now(); r.n++; const L = S.log[t] || (S.log[t] = [0, 0, 0]); L[0]++;
+  if (L[0] >= DAYQ) { const a = S.nk[palOf()]; if (a && !a.includes(t)) a.push(t); } if (L[0] === DAYQ && G) G.bonus = 1; // 1日ぶんできたら、なかよし度が1ふえて、素材のおまけ
+  if (ok) { L[1]++;
+    if (first) { r.s = 2; r.d = day(7); }                       // はじめてで正解 → 1週間後にもう1回
+    else if (r.s < 3 && r.d <= t) { r.s++; r.d = day(WAIT[r.s] || 0); } // 出す日に正解 → 1段あがる
+  } else { r.x++; r.s = 0; r.d = day(1); }                      // まちがい → あしたまた出す
+  return c;
+}
+const isDue = id => { const r = S.r[id]; return r && r.s < 3 && r.d <= day(); };
+const st = all => { // 0まだ 1にがて 2とちゅう 3クリア 4範囲の外
+  const ids = act(all); if (!ids.length) return 4; const a = ids.map(i => S.r[i]); if (a.every(r => !r)) return 0;
+  if (a.every(r => r && r.s >= 3)) return 3; const b = a.filter(r => r && r.s === 0).length; return b >= 2 && b >= a.filter(Boolean).length * .3 ? 1 : 2; };
+const MK = ['?', '!', '…', '★', ''], NM = ['まだ', 'にがて', 'とちゅう', 'クリア', '範囲の外'];
+
+// 出す問題をえらぶ
+function pick(ids, n) {
+  const due = shuf(ids.filter(isDue)).sort((a, b) => S.r[a].s - S.r[b].s || (S.r[a].d < S.r[b].d ? -1 : 1)).slice(0, n);
+  const out = [...due], nw = shuf(ids.filter(i => !S.r[i]));
+  while (out.length < n && nw.length) { // 新しい問題は、5教科がかたよらないように
+    const c = DATA.map((_, i) => out.filter(x => Q[x].si === i).length);
+    nw.sort((a, b) => c[Q[a].si] - c[Q[b].si]); out.push(nw.shift()); }
+  return out;
+}
+const rest = (ids, out, n) => { const o = ids.filter(i => !out.includes(i)); return [...out, ...shuf(o).sort((a, b) => (S.r[a]?.s ?? 0) - (S.r[b]?.s ?? 0)).slice(0, n - out.length)]; };
+
+const BG = (el, k) => $(el).style.setProperty('--bgi', `url(e/b_${k}.webp)`);
+function go(id) { if (id === 'home' && !(S.pals.length && S.wear.hero)) id = 'pal'; for (const m of document.querySelectorAll('main')) m.hidden = m.id !== id; scrollTo(0, 0); if (id === 'home') home(); if (id === 'rev') rev(); if (id === 'set') setting(); if (id === 'man') manabi(); if (id === 'story') story(); if (id === 'ships') ships(); if (id === 'shop') shop(); if (id === 'pal') { PK = palOf(); HK = S.wear.hero || ''; BG('#pal', 'room'); palS(); } if (id === 'oya') oya(); if (id === 'kiroku') kiroku(); }
+
+// ---------- 星図（教科＝星座、単元＝星） ----------
+const POS = [[80, 70], [320, 70], [80, 246], [320, 246], [200, 354]];
+// 星座の形：本、三角定規、A、フラスコ、お城。p＝星の場所（単元の順）、l＝むすぶ線
+const SEI = [
+  { p: [[-50, -28], [0, -14], [50, -28], [50, 20], [0, 34], [-50, 20]], l: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [1, 4]] },
+  { p: [[-40, -38], [-40, -2], [-40, 34], [4, 34], [48, 34], [4, -2]], l: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]] },
+  { p: [[0, -42], [-26, -2], [26, -2], [0, -2], [-48, 36], [48, 36]], l: [[0, 1], [0, 2], [1, 3], [3, 2], [1, 4], [2, 5]] },
+  { p: [[-16, -40], [16, -40], [24, -2], [48, 34], [-48, 34], [-24, -2]], l: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]] },
+  { p: [[0, -44], [-48, -10], [0, -6], [48, -10], [-36, 32], [36, 32]], l: [[0, 1], [1, 2], [2, 3], [3, 0], [1, 4], [4, 5], [5, 3]] }];
+const tako = (h = 1) => `<g><path d="M-44 30Q-62 34-56 48M-26 36Q-36 54-22 56M0 38Q-4 56 8 56M26 36Q38 54 24 56M44 30Q62 34 56 48" fill="none" stroke="#b5304a" stroke-width="13" stroke-linecap="round"/><path d="M-46 30C-60-58 60-58 46 30 40 46-40 46-46 30Z" fill="#e14b63"/><path d="M18-31C50-18 48 20 42 34 30 42 12 43 8 43 34 22 34-10 18-31Z" fill="#b5304a" opacity=".5"/><path d="M-45-9Q0-25 45-9L47 5Q0-11-47 5Z" fill="#fff"/><text y="-2" style="font:800 13px sans-serif;fill:#d1203f;text-anchor:middle">必勝</text><g fill="#fff"><ellipse cx="-17" cy="12" rx="9" ry="10"/><ellipse cx="17" cy="12" rx="9" ry="10"/></g><g fill="#1d1720"><circle cx="-15" cy="${h > .5 ? 14 : 10}" r="4.5"/><circle cx="15" cy="${h > .5 ? 14 : 10}" r="4.5"/></g>${h > .5 ? '<path d="M-27 0-9 6M27 0 9 6" stroke="#1d1720" stroke-width="4" stroke-linecap="round"/>' : '<path d="M-26 5-10 0M26 5 10 0" stroke="#1d1720" stroke-width="4" stroke-linecap="round"/>'}<ellipse cy="29" rx="8" ry="${h > .5 ? 5 : 8}" fill="#7d1a30"/></g>`; // 学習ページの絵
+const litN = () => DATA.reduce((t, s) => t + s.u.filter(u => st(u.ids) === 3).length, 0);
+const dot = v => v === 3 ? `<circle r="23" fill="#ffd166" opacity=".22"/><path d="M0-25V25M-25 0H25" stroke="#ffe9b0" stroke-width="1.500" opacity=".8"/><path d="${STAR(17, .5)}" fill="#ffd166"/>` :
+  v === 1 ? `<path d="${STAR(16, .6)}" fill="var(--red)" stroke="#ffb3b8" stroke-width="1.500"/><text y="5">!</text>` : v === 2 ? `<circle r="15" fill="var(--mid)" opacity=".2"/><path d="${STAR(15, .55)}" fill="var(--mid)"/>` :
+  `<path d="${STAR(12, .55)}" fill="#242a63" stroke="#b4baf5" stroke-width="1.600"${v === 4 ? ' stroke-dasharray="3 3" opacity=".6"' : ''}/>`;
+
+function home() {
+  const sei = DATA.map((s, i) => { const [x, y] = POS[i], vs = s.u.map(u => st(u.ids)), n = vs.filter(v => v === 3).length, m = vs.filter(v => v !== 4).length, { p, l } = SEI[i];
+    return `<g role="button" tabindex="0" data-i="${i}" aria-label="${s.n}の星座 ${m}単元のうち${n}つクリア" transform="translate(${x} ${y})"><rect x="-72" y="-60" width="144" height="136" fill="#fff" opacity="0"/>
+${l.map(([a, b]) => `<path d="M${p[a]}L${p[b]}" stroke="${vs[a] === 3 && vs[b] === 3 ? '#ffd166' : '#b4baf5'}" stroke-width="${vs[a] === 3 && vs[b] === 3 ? 2.5 : 1.3}" opacity="${vs[a] === 3 && vs[b] === 3 ? .95 : .75}"/>`).join('')}
+${p.map(([a, b], j) => `<g transform="translate(${a} ${b})">${dot(vs[j])}</g>`).join('')}
+<g transform="translate(0 62)"><rect x="-35" y="-13" width="70" height="26" rx="13" fill="${n === 6 ? '#ffd166' : '#f2f3ff'}"/><text y="6" style="font-size:17px;fill:#15173d">${s.n}</text></g></g>`; }).join('');
+  const lit = litN();
+  $('#map').innerHTML = `<g id="tk" role="button" tabindex="0" aria-label="ボス戦" transform="translate(200 158)"><circle r="62" fill="#ffd166" opacity="${(.04 + lit / 30 * .4).toFixed(2)}"/>${kagP('ko', stg(1 - lit / 30), -34, 30, 62)}${kagP('ei', stg(1 - lit / 30), 36, 30, 62)}${kagP('sh', stg(1 - lit / 30), 0, 44, 88)}</g>${sei}
+<g transform="translate(56 380)"><g id="ship"><g transform="scale(.78) rotate(-8)">${ship(hull(), look())}</g>${palS1(look(), 'i', 74, 46, 52)}</g></g>`;
+  const k = streak(), td = S.log[day()]?.[0] || 0;
+  $('#fl').innerHTML = `<svg viewBox="-26 -32 52 62" aria-hidden="true">${flame(k.run)}</svg><b>${k.run}</b>日連続`; $('#fl').className = k.today ? '' : 'off';
+  $('#cc').innerHTML = `${COIN} ${coins()}`; $('#toshop').textContent = room() ? '相棒をむかえる！' : goal()?.n === 0 ? '工房（作れるよ！）' : '工房・部屋';
+  meCard(k); const P = act(ALL), a = pick(P, 10), d = a.filter(i => S.r[i]).length, dAll = P.filter(isDue).length;
+  $('#today').innerHTML = a.length ? `今日の${a.length}問<small>${d ? `復習 ${d}問` : ''}${d && d < a.length ? '・' : ''}${d < a.length ? `新しい問題 ${a.length - d}問` : ''}</small>` : '好きな10問<small>今日の復習はおわり！</small>';
+  $('#today').onclick = () => start(a.length ? a : rest(P, [], 10), 'day');
+  $('#rg').innerHTML = `出題範囲<b>${tn(S.range.all)}${tuned() ? '（教科で調整）' : ''}</b>`;
+  const L = S.log[day()];
+  $('#note').textContent = !saved ? 'この画面では記録を残せないみたい。別のブラウザで開いてみてね。' : dAll > 10 ? `復習を待っている問題が ${dAll}問あるよ。1回10問ずつで大丈夫。` : L ? `今日は ${L[0]}問 解いて、${L[1]}問 正解。` : 'まちがえた問題は、1日後・3日後・1週間後にまた出るよ。';
+  $('#resume').hidden = !(S.cur && S.cur.d === day() && S.cur.i < S.cur.ids.length);
+  const n = S.exam ? Math.round((new Date(S.exam + 'T00:00') - new Date(day() + 'T00:00')) / 864e5) : -1;
+  $('#cd').textContent = n > 0 ? `入試まで ${n}日` : n === 0 && S.exam ? '今日が本番！' : '入試の日を入れる';
+}
+const tap = e => { const g = e.target.closest('g[role=button]'); if (!g || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); e.stopPropagation(); g.id === 'tk' ? bossIntro() : isle(+g.dataset.i); };
+$('#map').addEventListener('click', tap); $('#map').addEventListener('keydown', tap);
+
+// ---------- 星座（単元の一覧） ----------
+// 問題が多い単元は、1問ずつの目もりのかわりに1本の棒（金＝クリア、水色＝とちゅう、赤＝まちがえたまま）
+const pbar = a => `<span class="pb" aria-hidden="true">${[[v => v >= 3, '--clr'], [v => v > 0 && v < 3, '--mid'], [v => v === 0, '--red']].map(([f, c]) => `<i style="width:${a.filter(i => S.r[i] && f(S.r[i].s)).length / a.length * 100}%;background:var(${c})"></i>`).join('')}</span>`;
+let IS = 0;
+function isle(i) { IS = i; const s = DATA[i], ids = act(s.u.flatMap(u => u.ids));
+  $('#it').textContent = s.n + 'の星座'; BG('#ib', s.k); $('#ib').innerHTML = `<svg viewBox="-130 -226 260 226">${palS1(look(), 'i', -62, -4, 118)}${heroS(look(), 'i', 36, -8, 190)}</svg>`; const p = pick(ids, 10), l = rest(ids, p, 10), v9 = upto(i);
+  $('#iall').innerHTML = `${l.length ? `${s.n}をまぜて${l.length}問` : 'いまは範囲に入っていないよ'}<small>${!l.length ? '出題範囲で単元をえらんでね' : s.k === 'sh' && S.range.sh ? 'えらんだ単元から出るよ' : v9 < 9 ? tn(v9) + 'の範囲から出るよ' : '復習の日がきた問題から出るよ'}</small>`; $('#iall').onclick = () => l.length ? start(l, 'isle') : go('set');
+  $('#ul').innerHTML = s.u.map((u, j) => { const v = st(u.ids), a = act(u.ids), w = a.length > 12 ? 3 : 5; return `<button class="un" data-u="${j}"${v === 4 ? ' disabled' : ''}><i class="st s${v}">${MK[v]}</i><span><b>${u.n}</b><small class="sub">${NM[v]}${v === 4 ? '' : `・${a.length}問`}</small></span>${a.length > 15 ? pbar(a) : `<span class="dots" style="gap:${w > 3 ? 3 : 2}px" aria-hidden="true">${a.map(x => { const r = S.r[x]; return `<i class="${r && r.s === 0 ? 'x' : ''}" style="width:${w}px;--h:${r ? Math.max(0, r.s) * 33.4 : 0}%"></i>`; }).join('')}</span>`}</button>`; }).join('');
+  go('isle'); }
+$('#ul').onclick = e => { const b = e.target.closest('[data-u]'); if (b) unit(IS, b.dataset.u); };
+const unit = (i, j) => { const ids = act(DATA[i].u[j].ids); IS = +i; if (ids.length) start(shuf(rest(ids, pick(ids, 10), 10)), 'unit'); }; // 1回は10問まで
+
+// ---------- 問題 ----------
+let G = null, tick = 0;
+const LIMIT = 480;
+function start(ids, mode) { G = { ids: [...ids], i: 0, mode, d: day(), log: [], base: ids.length, si: IS, t: Date.now(), coin: 0, sec: 0, pw: power(), lv: level(exp()), cb: 0, hit: 0, gz: 0, hl: 3, hn: 0 }; if (mode === 'boss') G.end = Date.now() + LIMIT * 1e3; keep(); go('quiz'); show(); }
+const keep = () => { S.cur = G && G.mode !== 'boss' && G.i < G.ids.length ? G : null; save(); };
+function show() {
+  const q = Q[G.ids[G.i]], again = G.i >= G.base; G.o = shuf([0, 1, 2, 3]); G.done = false; G.sp = 0; G.cut = []; T0 = Date.now();
+  $('#bar i').style.width = G.i / G.ids.length * 100 + '%'; $('#cnt').textContent = `${G.i + 1} / ${G.ids.length}`;
+  $('#ql').textContent = `${DATA[q.si].n}　${uname(q)}${again ? '　もう一回！' : ''}`;
+  BG('#quiz', DATA[q.si].k); preW(look(), [DATA[q.si].k, DATA[Q[G.ids[G.i + 1]]?.si ?? q.si].k]); $('#q').innerHTML = fmt(q.t); $('#fig').innerHTML = q.f || '';
+  $('#ops').innerHTML = G.o.map((c, k) => `<button class="op" data-c="${c}"><i>${ABC[k]}</i><span>${fmt(q.c[c])}</span></button>`).join('');
+  $('#fb').hidden = true; $('#dk').hidden = $('#ops').hidden = false; clearInterval(tick); G.st = null; $('#stp').hidden = true;
+  const kz = ['su', 'ri'].includes(DATA[q.si].k), on1 = !!STEP[q.id] && G.mode !== 'boss'; $('#mt').hidden = !kz; $('#sb1').hidden = !on1; $('#tl').hidden = !kz && !on1; if (!kz) $('#mm').hidden = true; else memoOn($('#mm'), MEMO, $('#mt')); $('#mm').wipe?.();
+  if (G.mode === 'boss') { clock(); tick = setInterval(clock, 500); } if (G.i === 0) HPW = 0; batt(opening(q), 0, { came: !G.i || Q[G.ids[G.i - 1]].si !== q.si });
+  scrollTo(0, 0);
+}
+// 影とのバトル。ふつうの問題は、全部正解できるまでくり返すので、かならずおいはらえる。
+// ボスは、正解16回ぶん（問題の8割）で光にもどる。ひっさつわざは、正解4回でたまって、2回ぶんきく。ヒントは3回まで（点は半分）
+const need = g => Math.ceil(g.base * .8), lit = g => g.mode === 'boss' && g.hit >= need(g), foe = q => G.mode === 'boss' ? `${DATA[q.si].n}の影` : `${DATA[q.si].n}の影`, GZ = 4;
+const left = () => G.mode === 'boss' ? Math.max(0, 1 - G.hit / need(G)) : new Set(G.ids.slice(G.i + (G.done ? 1 : 0))).size / new Set(G.ids).size;
+const force = () => 8 + level(exp()) * 2; // 光の力。レベルが上がるとふえる
+let HPW = 0;
+function opening(q) {
+  if (G.mode === 'boss') return G.i === 0 ? `5ひきの影が あらわれた！ まずは ${foe(q)}！` : lit(G) ? 'のこりの問題で、実力を ためそう！' : G.gz >= GZ ? 'ひっさつわざが 使えるよ！' : DATA[q.si] !== DATA[Q[G.ids[G.i - 1]].si] ? `つぎは ${foe(q)}！` : left() <= .3 ? '影の星が、強く 光っている！' : 'どうする？';
+  const p = G.i && Q[G.ids[G.i - 1]]; if (G.i >= G.base && G.i) return `${foe(q)}が もどってきた！ こんどこそ！`;
+  return !p || p.si !== q.si ? `${foe(q)}が あらわれた！` : left() <= .3 ? `${foe(q)}の星が、強く 光っている！` : `${foe(q)}は ${['こちらを 見ている。', 'ゆらゆら ゆれている。', 'おなかの星が 気になるみたい。'][G.i % 3]}`;
+}
+let OLDH = 1;
+function batt(m, d, f = {}) {
+  const q = Q[G.ids[G.i]], bs = G.mode === 'boss', h = left(), w = HPW, L = level(exp()), end = !bs && !h; HPW = 1 - h;
+  $('#boss').innerHTML = `<div class="fld${bs ? ' bs' : ''}" style="--bgi:url(e/b_${DATA[q.si].k}.webp)">${field(look(), DATA[q.si].k, h, { ...f, n: d, old: OLDH }, (lit(G) || end) && !f.z, L, S.got.includes('s75'))}</div><div class="win bt"><div><p id="bm">${m}</p><div id="hp" role="img" aria-label="もどった星の光 ${Math.round((1 - h) * 100)}％"><i style="width:${w * 100}%"></i></div></div></div>` +
+    (bs ? `<div class="win c3" id="c3"><button data-c3="a" aria-pressed="${!G.sp}"${G.done ? ' disabled' : ''}>こうげき<small>1回ぶん</small></button><button data-c3="s" aria-pressed="${!!G.sp}"${G.done || G.gz < GZ ? ' disabled' : ''}>ひっさつわざ<small aria-label="${G.gz}/${GZ}">${'●'.repeat(Math.min(GZ, G.gz))}${'○'.repeat(Math.max(0, GZ - G.gz))}</small></button><button data-c3="h" aria-pressed="${!!G.cut.length}"${G.done || !G.hl || G.cut.length ? ' disabled' : ''}>ヒント<small>あと${G.hl}回</small></button></div>` : '');
+  const i = $('#hp i'); i.offsetWidth; i.style.width = (1 - h) * 100 + '%'; OLDH = h;
+}
+$('#boss').onclick = e => { const b = e.target.closest('[data-c3]'); if (!b || b.disabled || !G || G.done) return; const k = b.dataset.c3;
+  if (k === 'h') { G.hl--; G.cut = shuf([1, 2, 3]).slice(0, 2); for (const v of G.cut) { const o = $(`.op[data-c="${v}"]`); o.disabled = true; o.classList.add('cut'); } batt('まちがいを 2つ 消したよ。正解すると、点は半分。'); }
+  else { G.sp = k === 's' ? 1 : 0; batt(G.sp ? 'ひっさつわざの かまえ！ 正解で、2回ぶん！' : 'どうする？'); }
+  $(`[data-c3="${k}"]`).focus({ preventScroll: true }); };
+// 答えたあとの、バトルのことば。[ことば, ダメージの数]
+function strike(ok, q) {
+  const f = foe(q), was = lit(G); if (!ok) { G.cb = 0; const s = G.sp; if (s) G.gz = 0; return [was ? '星の光は、まだ かがやいている。' : s ? 'ひっさつわざは とどかなかった…' : `${f}は ひらりと かわした！`, 0, '', { ng: !was }]; }
+  G.cb = (G.cb || 0) + 1; const s = G.sp, c = G.cb >= 3, duo = c && nkN() >= 7 && S.wear.look !== 'chibi', n = Math.round((force() + Math.random() * 4) * (s ? 2 : c ? 1.5 : 1));
+  if (G.mode === 'boss') { G.hit += s ? 2 : 1; G.gz = s ? 0 : Math.min(GZ, G.gz + 1); if (was) return ['正解！ 星の光が もっと 強くなった！', 0, '', { ok: 1, was: 1 }]; }
+  const m = `${s ? 'ひっさつわざ「星のかがやき」！ ' : c ? `${G.cb}回つづけて正解！ ${duo ? '相棒と いっしょに' : 'ひらめきの一撃で'} ` : ''}${f}の星に、光を ${n} とどけた！`;
+  const z = lit(G) ? '5ひきの影が もとの星に もどった！' : G.mode !== 'boss' && !left() ? '影が もとの星に もどった！' : '';
+  return [m + (z && ' ' + z), n, z || (s ? 'ひっさつわざが きまった！' : c ? (duo ? '相棒と いっしょに 技が きまった！' : 'ひらめきの一撃！') : '星の光が 明るくなった！'), { ok: 1, s, c, z: !!z, duo }]; // 3つめは、上の小さな窓に出す短いことば
+}
+function clock() { if (!G || G.mode !== 'boss') return clearInterval(tick); const s = Math.max(0, Math.ceil((G.end - Date.now()) / 1e3)); $('#cnt').textContent = `${G.i + 1}/${G.ids.length}　${s / 60 | 0}:${String(s % 60).padStart(2, 0)}`;
+  if (!s) { clearInterval(tick); while (G.i < G.ids.length) { if (!G.done) G.log.push([G.ids[G.i], false, '時間切れ']); G.done = false; G.i++; } finish(); } }
+function answer(c) {
+  if (!G || G.done || G.cut?.includes(c) || $('#ops').hidden) return; G.done = true;
+  const id = G.ids[G.i], q = Q[id], ok = c === 0, again = G.i >= G.base;
+  let cn = 0; G.mn = null; if (!again) { const nw = !S.r[id]; cn = mark(id, ok); if (ok && G.cut?.length) { const r = S.r[id]; G.hn++; r.s = Math.min(r.s, nw ? 1 : 2); r.d = day(1); } if (G.st) { const r = S.r[id]; if (ok) { r.s = Math.min(r.s, nw ? 1 : 2); r.d = day(1); } if (G.st.w) r.w = G.st.w; else delete r.w; } G.coin += cn; G.log.push([id, ok, c < 0 ? 'わからない' : q.c[c]]); beat(120); note(G); } else beat(120);
+  if (!ok && G.mode !== 'boss' && !G.ids.slice(G.i + 1).includes(id)) G.ids.push(id);
+  const [bm, dn, sm, fx] = strike(ok, q); batt(sm || bm, dn, fx); if (ok && $('#boss').getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: 'smooth' });
+  for (const b of document.querySelectorAll('.op')) { const v = +b.dataset.c; b.disabled = true; b.classList.add(v === 0 ? 'ok' : v === c ? 'ng' : 'dim'); }
+  $('#dk').hidden = true; const f = $('#fb'); f.className = ok ? '' : 'ng'; f.hidden = false; 
+  f.querySelector('h3').innerHTML = ok ? `○ 正解！${cn ? ` <span style="white-space:nowrap;margin-left:6px">${COIN} +${cn}${G.mn ? `　${matI(G.mn[0])} +${G.mn[1]}` : ''}</span>` : ''}` : c < 0 ? '答えを見て覚えよう' : '× ざんねん';
+  f.querySelector('p').innerHTML = `<span class="bm">${bm}</span>${G.bonus === 1 ? `<span class="bm">1日ぶん達成！ 素材が5つとも +1</span>` : ''}` + (G.mode === 'boss' ? '' : (ok ? '' : `<b>答え：${fmt(q.c[0])}</b><br>`) + fmt(q.e) + (G.st ? (ok ? '<br><b>1歩ずつで解けたね！ あした、ひとりで解いてみよう。</b>' : '') : !ok && STEP[id] ? '<br><b>つぎに出たら、「1歩ずつ解く」もためしてみよう。</b>' : ''));
+  if (G.bonus) G.bonus = 2; $('#luck').hidden = !ok || again || !!G.st || G.mode === 'boss'; $('#tl').hidden = true; G.i++; keep(); G.i--;
+  $('#nx').focus({ preventScroll: true });
+}
+// ---------- 計算メモ（指やペンで書ける紙） ----------
+let MEMO = false; try { MEMO = localStorage.getItem('nyushi_memo') === '1'; } catch {}
+function memo(host) {
+  host.innerHTML = `<div><button data-mm="pen" aria-pressed="true">ペン</button><button data-mm="era" aria-pressed="false">けしゴム</button><button data-mm="undo">1つもどす</button><button data-mm="clr">全部けす</button></div><canvas aria-label="計算メモ"></canvas>`;
+  const cv = host.querySelector('canvas'), cx = cv.getContext('2d'); let L = [], cur = null, era = false, pen = false;
+  const seg = (l, i) => { cx.globalCompositeOperation = l.e ? 'destination-out' : 'source-over'; cx.lineWidth = l.e ? 26 : 2.6; cx.lineCap = cx.lineJoin = 'round'; cx.strokeStyle = '#1c2352'; const a = l.p[Math.max(0, i - 1)], b = l.p[i]; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1] + (a === b ? .01 : 0)); cx.stroke(); };
+  const fit = () => { const w = cv.clientWidth, h = cv.clientHeight, d = devicePixelRatio || 1; if (!w) return; cv.width = w * d; cv.height = h * d; cx.setTransform(d, 0, 0, d, 0, 0); L.forEach(l => l.p.forEach((_, i) => seg(l, i))); };
+  new ResizeObserver(fit).observe(cv);
+  const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  // ペンを使っている間は、紙にふれた手のひらや指では書かない
+  cv.onpointerdown = e => { if (e.pointerType === 'pen') pen = true; else if (pen && e.pointerType === 'touch') return; if (cur) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {} cur = { id: e.pointerId, e: era, p: [at(e)] }; L.push(cur); seg(cur, 0); };
+  cv.onpointermove = e => { if (!cur || e.pointerId !== cur.id) return; const c = e.getCoalescedEvents?.() || []; for (const v of c.length ? c : [e]) { cur.p.push(at(v)); seg(cur, cur.p.length - 1); } };
+  cv.onpointerup = cv.onpointercancel = e => { if (cur && e.pointerId === cur.id) cur = null; };
+  host.wipe = () => { L = []; cur = null; era = false; host.querySelector('[data-mm=pen]').ariaPressed = 'true'; host.querySelector('[data-mm=era]').ariaPressed = 'false'; fit(); };
+  host.firstChild.onclick = e => { const k = e.target.closest('button')?.dataset.mm; if (!k) return; if (k === 'undo') { L.pop(); fit(); } else if (k === 'clr') host.wipe(); else { era = k === 'era'; for (const b of host.querySelectorAll('[aria-pressed]')) b.ariaPressed = String(b.dataset.mm === k); } };
+}
+function memoOn(host, on, b) { if (on && !host.wipe) memo(host); host.hidden = !on; b.setAttribute('aria-pressed', on); }
+$('#mt').onclick = () => { MEMO = $('#mm').hidden; try { localStorage.setItem('nyushi_memo', MEMO ? '1' : '0'); } catch {} memoOn($('#mm'), MEMO, $('#mt')); };
+
+// ---------- 1歩ずつ解く ----------
+// 小さい問いに順に答えて、さいごに、もとの4つから答えをえらぶ。まちがえたらヒントを出して、もう一度。正解しても、あした もう一度出す
+function stp(hint = '') {
+  const g = G.st, a = STEP[G.ids[G.i]], end = g.n >= a.length, [, q, c] = a[g.n] || [];
+  $('#stp').innerHTML = `<h3>1歩ずつ${end ? '' : `（${g.n + 1}／${a.length}）`}</h3>${g.n ? `<ol>${a.slice(0, g.n).map(([, q, c, h]) => `<li>${fmt(q)}<b>${fmt(c[0])}</b><small>${fmt(h)}</small></li>`).join('')}</ol>` : ''}${end ? '<p class="q" style="margin:0">ここまで来たら、あと少し！ 下から答えをえらぼう。</p>' : `<p class="q">${fmt(q)}</p>${g.o.map((k, j) => `<button class="so" data-s="${k}"${g.x.includes(k) ? ' disabled' : ''}><i>${j + 1}</i><span>${fmt(c[k])}</span></button>`).join('')}${hint ? `<p class="kz" role="status"><b>ヒント</b><br>${fmt(hint)}</p>` : ''}`}`;
+  $('#stp').hidden = false; $('#ops').hidden = $('#dk').hidden = !end;
+}
+$('#sb1').onclick = () => { if (!G || G.done || G.st) return; G.st = { n: 0, x: [], o: shuf([0, 1, 2]), w: 0 }; $('#sb1').hidden = true; $('#tl').hidden = $('#mt').hidden; stp(); $('#stp').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+$('#stp').onclick = e => { const b = e.target.closest('.so'), g = G?.st; if (!b || b.disabled || !g || G.done) return; const v = +b.dataset.s;
+  if (v) { g.x.push(v); g.w ||= g.n + 1; stp(STEP[G.ids[G.i]][g.n][3]); } else { g.n++; g.x = []; g.o = shuf([0, 1, 2]); stp(); } $('#stp').focus({ preventScroll: true }); };
+function next() { if (!G || !G.done) return; beat(60); G.i++; G.i < G.ids.length ? show() : finish(); }
+$('#ops').onclick = e => { const b = e.target.closest('.op'); if (b) answer(+b.dataset.c); };
+$('#dk').onclick = () => answer(-1); $('#nx').onclick = next;
+$('#luck').onclick = () => { const id = G.ids[G.i], r = S.r[id]; r.s = 0; r.x++; r.d = day(1); r.t = Date.now(); G.cb = 0; const L = S.log[day()]; if (L) L[1]--; G.log[G.log.length - 1] = [id, false, '勘で正解']; note(G); G.ids.push(id); next(); keep(); };
+$('#quit').onclick = () => { clearInterval(tick); beat(60); note(G); const a = G.lv, b = level(exp()); G.lv = b; save(); if (G.mode === 'boss') { G = null; S.cur = null; save(); } b > a ? lvUp(a, b, 'home') : go('home'); };
+document.addEventListener('keydown', e => { if ($('#quiz').hidden || e.metaKey || e.ctrlKey) return; const k = '1234'.indexOf(e.key); if (k >= 0 && G && !G.done) answer(G.o[k]); });
+$('#resume').onclick = () => { G = { coin: 0, t: Date.now(), pw: power(), lv: level(exp()), cb: 0, ...S.cur }; IS = G.si || 0; go('quiz'); show(); };
+
+// ---------- 学習ページ ----------
+const MOF = {}; MANABI.forEach(m => m.ids.forEach(i => { MOF[i] = m; }));
+// 動画とプリント（uta.js の表）
+const yt = (v, a, b) => `<a class="go" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">▶ ${a}<small>${b}</small></a>`;
+const uta = m => { const u = UTA[m.id]; if (!u) return '';
+  if (Array.isArray(u.v)) return `<div class="win ut"><h3>動画で見る</h3><p>YouTube の「${esc(u.by)}」の授業動画だよ。<br>見おわったら、ここにもどって、問題で確かめよう。</p>${u.v.map(([n, v, t]) => yt(v, esc(n), `約${t}分・YouTube が開くよ`)).join('')}${u.l ? `<a class="sb" href="https://www.youtube.com/playlist?list=${u.l}" target="_blank" rel="noopener">この分野の動画をもっと見る</a>` : ''}</div>`;
+  return `<div class="win ut"><h3>${u.by ? '動画で見る' : '歌で覚える'}</h3><p>${u.by ? `「${esc(u.n)}」（${esc(u.by)} さんの動画）` : `「${esc(u.n)}」を聞いて、プリントに書いて、さいごにゲームで確かめよう。`}</p><a class="go" href="https://www.youtube.com/watch?v=${u.v}" target="_blank" rel="noopener">▶ ${u.by ? '動画を見る' : '歌を聞く'}<small>YouTube が開くよ</small></a>${u.p ? `<a class="sb" href="https://drive.google.com/file/d/${u.p}/view" target="_blank" rel="noopener">ワークプリントを開く（こたえつき）</a>` : ''}</div>`; };
+const mrow = (m, s) => `<button class="un" data-m="${m.id}"><i class="st s2" aria-hidden="true">本</i><span><b>${m.n}</b><small class="sub">${s}</small></span></button>`;
+function manabi() { $('#mb').innerHTML = `<p class="sub">説明を読んだり、動画を見たりしてから、問題で確かめよう。</p>` + DATA.map(s => { const a = MANABI.filter(m => m.k === s.k); return a.length ? `<section><h3>${s.n}</h3>${[1, 2, 3].map(y => { const b = a.filter(m => m.y === y); return b.length ? `<details><summary>中${y}（${b.length}ページ）</summary>${b.map(m => mrow(m, `${UTA[m.id] ? UTA[m.id].by ? '動画つき・' : '歌とプリントつき・' : ''}問題${m.ids.length}問・${NM[st(m.ids)]}`)).join('')}</details>` : ''; }).join('')}</section>` : ''; }).join(''); }
+let LB = 'man';
+function lesson(id) {
+  const m = MANABI.find(x => x.id === id), ex = m.ex || [], now = document.querySelector('main:not([hidden])').id; if (now !== 'les') LB = now === 'quiz' ? 'man' : now;
+  $('#lt').textContent = m.n; const ids = act(m.ids).length ? act(m.ids) : m.ids;
+  $('#lc').innerHTML = `${uta(m)}${m.body ? m.body(tako) : ''}${m.note ? `<p class="sub" style="margin-top:16px;font-size:16px">${m.note}</p>` : ''}${ex.length ? `<h3 class="hd">れんしゅう（${ex.length}問）</h3>` : ''}${ex.map(([q, c, e], i) => `<div class="ex" data-e="${i}"><p>${i + 1}．${fmt(q)}</p>${shuf([0, 1, 2]).map((k, j) => `<button class="op" data-c="${k}"><i>${ABC[j]}</i><span>${fmt(c[k])}</span></button>`).join('')}${m.k === 'su' ? '<button class="sb xm" aria-pressed="false" style="min-height:44px;font-size:16px;margin-bottom:8px">計算メモ</button><div class="mm" hidden></div>' : ''}<div aria-live="polite"></div></div>`).join('')}<p id="lr" role="status" style="margin:22px 0 12px;font-weight:700;text-align:center"></p><button class="go" id="lg">ゲームの問題で確かめる<small>この項目の${ids.length}問</small></button>`;
+  $('#lg').onclick = () => { IS = DATA.findIndex(s => s.k === m.k); start(shuf(ids), 'unit'); };
+  let n = 0, ok = 0;
+  $('#lc').onclick = e => { const w = e.target.closest('.xm'); if (w) return memoOn(w.nextElementSibling, w.nextElementSibling.hidden, w); const b = e.target.closest('.op'); if (!b || b.disabled) return; const x = b.closest('.ex'), v = +b.dataset.c, y = v === 0, [, c, k] = ex[x.dataset.e];
+    for (const o of x.querySelectorAll('.op')) { o.disabled = true; o.classList.add(o.dataset.c === '0' ? 'ok' : o === b ? 'ng' : 'dim'); }
+    x.lastElementChild.innerHTML = `<p class="kz${y ? '' : ' ng'}"><b>${y ? '○ 正解！' : `× 答え：${fmt(c[0])}`}</b><br>${fmt(k)}</p>`; n++; ok += y;
+    if (n === ex.length) $('#lr').textContent = ok === n ? '全部正解！ つぎはゲームの問題で確かめよう。' : `${n}問中 ${ok}問 正解。もう一度読んでから、ゲームの問題にいこう。`; };
+  go('les');
+}
+$('#toman').onclick = () => go('man'); $('#lb').onclick = () => go(LB);
+document.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) lesson(b.dataset.m); });
+
+// ---------- 結果 ----------
+const card = (id, mine) => { const q = Q[id]; return `<div class="ans"><p class="sub">${DATA[q.si].n}　${uname(q)}</p><p>${fmt(q.t)}</p>${mine ? `<p class="sub">自分の答え：${fmt(mine)}</p>` : ''}<p class="a">${fmt(q.c[0])}</p><p>${fmt(q.e)}</p>${S.r[id]?.w && STEP[id] ? `<p class="sub">1歩ずつで、はじめにつまずいた所：${STEP[id][S.r[id].w - 1][0]}</p>` : ''}${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; };
+// 2問以上まちがえた項目は、結果のいちばん上で学習ページにさそう
+const guide = ng => { const c = MANABI.map(m => [m, ng.filter(x => m.ids.includes(x[0])).length]).filter(x => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  return c.length ? `<section><h3>ここを復習しよう</h3>${c.map(([m, n]) => mrow(m, `${n}問まちがえたよ。${m.body ? '説明' : '動画'}を見てみよう`)).join('')}</section>` : ''; };
+const fin = (ks, win, rest) => `<div class="fld fin" style="--bgi:url(e/b_${ks.length === 1 ? ks[0] : 'home'}.webp)">${finale(look(), ks, win, rest)}</div>`;
+function finish() {
+  clearInterval(tick); const g = G, ok = g.log.filter(x => x[1]).length, n = g.log.length, ng = g.log.filter(x => !x[1]); note(g, 1); G = null; S.cur = null;
+  let h;
+  if (g.mode === 'boss') {
+    for (const [id, , m] of ng) if (m === '時間切れ') mark(id, false);
+    const win = lit(g), pt = Math.round((ok - (g.hn || 0) / 2) / n * 100), best = Math.max(0, ...S.boss.map(b => b[1])); S.boss.push([day(), pt, Date.now()]); S.boss = S.boss.slice(-30);
+    h = `<div class="win" style="text-align:center">${fin(LAND, win, Math.max(0, 1 - g.hit / need(g)))}<h2>${win ? '5つの星が 帰ってきた！' : pt >= 50 ? 'あと少し！星の光が 強くなってきた' : '影の星は、まだ うす暗い。また来よう'}</h2><p class="big">${pt}<small>点</small></p><p>${pt > best && best ? `前の最高 ${best}点をこえたよ！` : best ? `これまでの最高は ${best}点` : 'はじめての記録だよ'}</p>${win ? '' : `<p class="sub">あと正解${need(g) - g.hit}回ぶんで、星にもどせたよ。</p>`}${g.hn ? `<p class="sub">ヒントで正解した${g.hn}問は、点が半分。あしたまた出るよ。</p>` : ''}</div>
+<section><h3>教科ごと</h3>${DATA.map((s, i) => { const a = g.log.filter(x => Q[x[0]].si === i), k = a.filter(x => x[1]).length; return !a.length ? '' : `<div class="sj"><span>${s.n}</span><div><i style="width:${k / a.length * 100}%;background:var(--clr)"></i></div><span>${k} / ${a.length}</span></div>`; }).join('')}</section>`;
+  } else {
+    const us = [...new Set(g.log.map(x => Q[x[0]].si + '-' + Q[x[0]].ui))].map(x => x.split('-')).map(([a, b]) => DATA[a].u[b]).filter(u => st(u.ids) === 3);
+    h = `<div class="win" style="text-align:center">${fin(LAND.filter(k => g.log.some(x => DATA[Q[x[0]].si].k === k)), 1)}<p style="font-weight:800;font-size:19px">影が もとの星に もどった！</p><p class="big">${ok}<small> / ${n}問 正解</small></p><h2>${ok === n ? 'ぜんぶ正解！' : ok >= n * .7 ? 'いい調子！' : 'まちがいが見つかったぶん、のびるよ'}</h2>${us.length ? `<p style="margin-top:8px">★ クリア中：${us.map(u => u.n).join('、')}</p>` : ''}<p class="sub" style="margin-top:8px">${ng.length ? `まちがえた${ng.length}問は、あしたまた出るよ。` : '少し日をおいて、また確かめるね。'}</p></div>`;
+  }
+  rankUp(); save(); const rep = report(SHIP);
+  $('#rb').innerHTML = h + gain(g) + `<div class="row" style="margin:22px 0 0"><button class="go" id="rh">地図にもどる</button></div><div data-rep="${esc(rep)}" style="margin-bottom:22px"><p style="text-align:center;font-weight:700;margin-top:18px">今日のがんばりを、おうちの人に</p>${lineB(rep)}</div>` + guide(ng) + (ng.length ? `<section><h3>まちがえた問題</h3>${ng.map(x => card(x[0], x[2])).join('')}</section>` : '');
+  $('#rh').onclick = () => go('home'); const lv = level(exp()); lv > (g.lv || lv) ? lvUp(g.lv, lv, 'res') : go('res');
+}
+// レベルアップのお祝い（a→b）。「つづける」で to の画面へ
+function lvUp(a, b, to) {
+  $('#lu').innerHTML = `<h2>レベルアップ！</h2><svg class="hs2" viewBox="-110 -110 220 190" aria-hidden="true"><g class="ry" opacity=".5">${[...Array(12)].map((_, i) => `<path d="M0 0L-9-170H9Z" fill="url(#ryg)" transform="rotate(${i * 30})"/>`).join('')}</g>${palS1(look(), 'w', palOf() === 'p_cat' ? -50 : -56, 78, 96)}${heroS(look(), 'w', 34, 76, 150)}</svg>
+<div class="win" role="status"><p class="lvn">Lv.${a}<i>▶</i>Lv.${b}</p><p><b>光の力が ${(b - a) * 2} ふえた！</b></p>${tier(b) > tier(a) ? `<p class="ev"><b>剣の光が 進化した！</b></p><p class="sub">${['', '剣の光が、太く 力強くなったよ', '剣をふると、星くずが 散るようになったよ', '剣をふると、流れ星が 走るようになったよ'][tier(b)]}</p>` : b < 20 ? `<p class="sub">Lv.${[5, 10, 20].find(v => v > b)}で、剣の光が進化するよ</p>` : ''}<p class="sub">次のレベルまで あと${lvAt(b + 1) - exp()}</p></div><button class="go" id="lk" style="margin-top:18px">つづける</button>`;
+  $('#lk').onclick = () => go(to); go('lv'); $('#lk').focus({ preventScroll: true });
+}
+
+// ---------- ボス ----------
+function bossIntro() {
+  const b = S.boss.slice(-8), bn = DATA.reduce((t, s) => t + Math.min(4, act(s.u.flatMap(u => u.ids)).length), 0);
+  $('#rb').innerHTML = `<div class="win" style="text-align:center"><div class="fld fin" style="--bgi:url(e/b_home.webp)">${finale(look(), LAND, 0, 1)}</div><h2>5ひきの影に挑戦</h2><p style="margin-top:8px">${bn < 20 ? `出題範囲から、ぜんぶで${bn}問` : '5教科から4問ずつ、ぜんぶで20問'}。時間は8分。${S.range.all < 9 || tuned() ? `<br>範囲：${tn(S.range.all)}${tuned() ? '（教科で調整）' : ''}` : ''}</p></div>
+<ul class="win" style="margin:10px 0 0;padding:12px 14px 12px 34px;font-size:16px;line-height:1.5"><li><b>こうげき</b>：正解すると、影の星に光がとどく。正解${Math.ceil(bn * .8)}回ぶんで、5ひきとも星にもどるよ</li><li><b>ひっさつわざ</b>：正解4回でたまる。2回ぶんきくよ</li><li><b>ヒント</b>：まちがいを2つ消す。3回まで。点は半分になるよ</li></ul><p class="sub" style="margin-top:8px">解説は、最後にまとめて出るよ。</p><div class="row" style="margin:22px 0"><button class="sb" id="rh">地図にもどる</button><button class="go" id="bs">はじめる</button></div>${b.length ? `<section><h3>これまでの点</h3>${b.map(x => `<div class="sj"><span>${+x[0].slice(5, 7)}/${+x[0].slice(8)}</span><div><i style="width:${+x[1]}%;background:${x[1] >= 80 ? 'var(--clr)' : 'var(--mid)'}"></i></div><span>${+x[1]}点</span></div>`).join('')}</section>` : ''}`;
+  $('#rh').onclick = () => go('home');
+  $('#bs').onclick = () => start(DATA.flatMap(s => shuf(act(s.u.flatMap(u => u.ids))).slice(0, 4)), 'boss'); go('res');
+}
+$('#toboss').onclick = bossIntro; $('#rg').onclick = () => go('set'); $('#torev').onclick = () => go('rev'); $('#cd').onclick = () => { go('rev'); $('#ex').scrollIntoView({ block: 'center' }); };
+for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => go(b.dataset.go);
+
+// ---------- 出題範囲 ----------
+function setting() {
+  const { all, sub } = S.range, n = act(ALL).length, opt = [...Array(9)].map((_, k) => k + 1), on = shOn(), shq = act(ALL).filter(i => Q[i].p);
+  $('#sb').innerHTML = `<h3>どこまで習った？</h3><p class="sub">えらんだ学期までに習うところから出るよ。</p>
+${[1, 2, 3].map(y => `<div class="gr"><span>中${y}</span>${[1, 2, 3].map(k => { const v = y * 3 - 3 + k; return `<button data-t="${v}" aria-pressed="${v === all}" class="${v < all ? 'in2' : ''}" aria-label="中${y}の${k}学期まで">${k}学期</button>`; }).join('')}</div>`).join('')}
+<p style="margin-top:14px" role="status"><b>${tn(all)}</b>：${n}問から出るよ</p>
+<section><h3>教科ごとに変える</h3><p class="sub">まだ習っていない問題が出る教科だけ、前の学期にしてね。社会は、下の単元でえらぶよ。</p>
+${DATA.filter(s => s.k !== 'sh').map(s => `<div class="sl"><span>${s.n}</span><select data-s="${s.k}" aria-label="${s.n}の範囲"><option value="">上と同じ</option>${opt.map(v => `<option value="${v}"${sub[s.k] === v ? ' selected' : ''}>${tn(v)}</option>`).join('')}</select><span>${act(s.u.flatMap(u => u.ids)).length}問</span></div>`).join('')}</section>
+<section><h3>社会の単元（${shq.length}問）</h3><p class="sub">学校によって、地理と歴史の順番がちがうよ。習ったところをおして、✓をつけてね。${S.range.sh ? '' : 'いまは、上でえらんだ学期の目安になっているよ。'}</p>
+<div class="row" style="margin-top:8px"><button class="sb" id="tr"${S.range.sh ? '' : ' disabled style="opacity:.5"'}>学期の目安にもどす</button><button class="sb" id="t0">全部はずす</button></div>
+${[1, 2, 3].map(y => `<p class="yr">中${y}のころ</p>${['地理', '歴史', '公民'].map(f => { const a = TOPIC.filter(x => Math.ceil(x[3] / 3) === y && x[1] === f); return a.length ? `<p class="fd">${f}</p><div class="tp">${a.map(x => `<button data-p="${x[0]}" aria-pressed="${on.includes(x[0])}">${x[2]} <small>${ALL.filter(i => Q[i].p === x[0]).length}問</small></button>`).join('')}</div>` : ''; }).join('')}`).join('')}</section>
+<p class="sub" style="margin-top:20px">範囲をせまくしても、前の記録は消えないよ。範囲をもどすと、また出てくるよ。漢字やことわざなど、学年が決まっていない問題は、いつも出るよ。</p>
+<button class="go" style="margin-top:18px" id="so">この範囲ではじめる</button>`;
+  $('#so').onclick = () => go('home');
+  $('#tr').onclick = () => setR(() => { S.range.sh = null; }); $('#t0').onclick = () => setR(() => { S.range.sh = []; });
+}
+const setR = f => { f(); S.mt = Date.now(); if (S.cur && act(S.cur.ids).length < S.cur.ids.length) S.cur = null; save(); setting(); };
+$('#sb').addEventListener('click', e => { const p = e.target.closest('[data-p]'); if (p) { const k = p.dataset.p, on = shOn(); setR(() => { S.range.sh = TOPIC.map(x => x[0]).filter(x => x === k ? !on.includes(x) : on.includes(x)); }); $(`[data-p="${k}"]`).focus({ preventScroll: true }); return; }
+  const b = e.target.closest('[data-t]'); if (b) { const t = +b.dataset.t; setR(() => { S.range.all = t; }); $(`[data-t="${t}"]`).focus({ preventScroll: true }); } });
+$('#sb').addEventListener('change', e => { const k = e.target.dataset.s; if (k) { setR(() => { if (e.target.value) S.range.sub[k] = +e.target.value; else delete S.range.sub[k]; }); $(`[data-s="${k}"]`).focus({ preventScroll: true }); } });
+
+// ---------- ふりかえり ----------
+function rev() {
+  const un = DATA.flatMap((s, i) => s.u.map((u, j) => { const a = act(u.ids).map(x => S.r[x]).filter(Boolean); return { i, j, n: u.n, s: s.n, bad: a.filter(r => r.s === 0).length, x: a.reduce((t, r) => t + r.x, 0) }; })).filter(u => u.bad).sort((a, b) => b.bad - a.bad || b.x - a.x);
+  const bad = act(ALL).filter(i => S.r[i] && S.r[i].s === 0).sort((a, b) => S.r[b].x - S.r[a].x), days = [...Array(7)].map((_, k) => day(k - 6)), mx = Math.max(10, ...days.map(d => S.log[d]?.[0] || 0));
+  $('#vb').innerHTML = `<section style="margin-top:0"><h3>次に復習するところ</h3>${un.length ? un.slice(0, 5).map(u => `<button class="un" data-x="${u.i}-${u.j}"><i class="st s1">!</i><span><b>${u.s}　${u.n}</b><small class="sub">まちがえたままの問題 ${u.bad}問</small></span></button>`).join('') : `<p class="sub">${Object.keys(S.r).length ? 'まちがえたままの問題は、今はないよ。' : 'まだ記録がないよ。「今日の10問」からはじめよう。'}</p>`}</section>
+<section><h3>教科ごとの進みぐあい</h3>${DATA.map(s => { const a = act(s.u.flatMap(u => u.ids)), c = f => a.filter(i => S.r[i] && f(S.r[i].s)).length, g = c(v => v >= 3), y = c(v => v > 0 && v < 3), r = c(v => v === 0); return `<div class="sj"><span>${s.n}</span><div><i style="width:${g / a.length * 100}%;background:var(--clr)"></i><i style="width:${y / a.length * 100}%;background:var(--mid)"></i><i style="width:${r / a.length * 100}%;background:var(--red)"></i></div><span>${g}/${a.length} ★</span></div>`; }).join('')}<p class="sub">金＝クリア、水色＝とちゅう、赤＝まちがえたまま${S.range.all < 9 || tuned() ? '。いまの出題範囲だけの数だよ。' : ''}</p></section>
+<section><h3>この1週間に解いた数</h3>${days.map(d => { const L = S.log[d] || [0, 0]; return `<div class="sj"><span>${+d.slice(5, 7)}/${+d.slice(8)}</span><div><i style="width:${L[1] / mx * 100}%;background:var(--grn)"></i><i style="width:${(L[0] - L[1]) / mx * 100}%;background:var(--red)"></i></div><span>${L[0]}問</span></div>`; }).join('')}</section>
+${bad.length ? `<section><h3>まちがえた問題ノート（${bad.length}問）</h3>${bad.map(i => card(i)).join('')}</section>` : ''}
+<section><h3>入試の日</h3><p class="sub">入れると、地図の上に「あと何日」が出るよ。</p><input type="date" id="ex" aria-label="入試の日" value="${esc(S.exam)}"></section>
+<section><h3>記録の引っこし</h3><p class="sub">別のスマホやタブレットに記録をうつすときは、「コピー」した文字を、新しいほうのこの欄に入れて「読みこむ」をおしてね。</p><textarea id="tx" aria-label="記録の文字"></textarea><div class="row" style="margin-top:8px"><button class="sb" id="cp">コピー</button><button class="sb" id="ld">読みこむ</button></div><p class="sub" id="ms" role="status"></p></section>`;
+  $('#ex').onchange = e => { S.exam = e.target.value; S.mt = Date.now(); save(); };
+  $('#cp').onclick = async () => { $('#tx').value = JSON.stringify(pack(S)); $('#tx').select(); try { await navigator.clipboard.writeText($('#tx').value); $('#ms').textContent = 'コピーしたよ。'; } catch { $('#ms').textContent = '上の文字を長押しして、コピーしてね。'; } };
+  $('#ld').onclick = () => { try { const o = clean(JSON.parse($('#tx').value)); o.mt = Date.now(); Object.assign(S, o); rankUp(); save(); rev(); $('#ms').textContent = '読みこんだよ。'; } catch { $('#ms').textContent = '文字が足りないみたい。もう一度コピーして入れてね。前の記録はそのままだよ。'; } };
+}
+// 読みこんだ文字は、形の合うものだけ使う
+function clean(o) {
+  if (!o || typeof o.r !== 'object') throw 0; const D = /^\d{4}-\d\d-\d\d$/, n = v => Math.max(0, Math.floor(+v) || 0), r = {}, log = {};
+  for (const i of ALL) { const v = o.r[i]; if (v && D.test(v.d)) { r[i] = { s: Math.min(3, n(v.s)), d: v.d, n: n(v.n), x: n(v.x) }; if (v.t) r[i].t = n(v.t); if (D.test(v.p)) r[i].p = v.p; if (STEP[i] && Number.isInteger(v.w) && STEP[i][v.w - 1]) r[i].w = v.w; } }
+  for (const d in o.log || {}) if (D.test(d)) log[d] = [n(o.log[d][0]), n(o.log[d][1]), n(o.log[d][2])];
+  return { r, log, boss: (Array.isArray(o.boss) ? o.boss : []).filter(b => D.test(b[0])).map(b => [b[0], Math.min(100, n(b[1])), ...(b[2] ? [n(b[2])] : [])]), exam: D.test(o.exam) ? o.exam : '', cur: null, range: fixR(o.range),
+    earn: Number.isFinite(o.earn) ? n(o.earn) : Object.values(r).reduce((t, v) => t + Math.max(0, v.n - v.x) * 10, 0), // 前からの記録は、正解の数だけコインにする
+    own: [...new Set(Array.isArray(o.own) ? o.own : [])].filter(x => IT[x]?.c).sort(), pals: [...new Set(Array.isArray(o.pals) ? o.pals : [])].filter(x => IT[x]?.t === 'pal').sort(), wear: Object.fromEntries(Object.keys(KIND).filter(k => IT[o.wear?.[k]]?.t === k).map(k => [k, o.wear[k]]).concat(Object.keys(GT).filter(k => GR[o.wear?.[k]]?.t === k).map(k => [k, o.wear[k]])).concat(o.wear?.look === 'chibi' ? [['look', 'chibi']] : []).concat(ttl(o.wear?.title) && o.got?.includes?.(o.wear.title) ? [['title', o.wear.title]] : [])), got: [...new Set(Array.isArray(o.got) ? o.got : [])].filter(x => ttl(x) || REW.some(r => 's' + r[0] === x)).sort(), rk: Math.min(RANK.length - 1, n(o.rk)), mt: n(o.mt),
+    mat: Object.fromEntries(LAND.map(k => [k, o.mat ? n(o.mat[k]) : Object.keys(r).filter(i => DATA[Q[i].si].k === k).reduce((t, i) => t + Math.max(0, r[i].n - r[i].x), 0)])), // 前からの記録は、正解の数だけ素材にする
+    gear: Object.fromEntries(GEAR.filter(g => g.i < 5 && n(o.gear?.[g.id])).map(g => [g.id, Math.min(3, n(o.gear[g.id]))])), nk: Object.fromEntries(['p_dog', 'p_cat'].map(p => [p, [...new Set(Array.isArray(o.nk?.[p]) ? o.nk[p] : [])].filter(d => D.test(d)).sort().slice(0, 90)])),
+    hist: (Array.isArray(o.hist) ? o.hist : []).filter(h => h && h.t).map(h => ({ t: n(h.t), e: n(h.e), m: MODE[h.m] ? h.m : 'unit', n: n(h.n), a: n(h.a), k: n(h.k), f: h.f ? 1 : 0, s: n(h.s), u: Object.fromEntries(Object.entries(h.u || {}).filter(([k]) => lab(k)).map(([k, v]) => [k, [n(v?.[0]), n(v?.[1])]])) })).slice(-60) };
+}
+$('#vb').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (b) { unit(...b.dataset.x.split('-')); } });
+
+// ---------- 冒険（ランク・コイン・お店・ロケット） ----------
+const MODE = { day: '今日の10問', isle: '星座の10問', unit: '単元の練習', boss: 'ボス戦' };
+const power = (s = S) => Object.values(s.r).reduce((t, r) => t + (r.s >= 3 ? 3 : r.s >= 1 ? 1 : 0), 0); // マスタリー
+const coins = (s = S) => Math.max(0, s.earn + (s.got.includes('s3') ? 100 : 0) + (s.got.includes('s25') ? 300 : 0) - s.own.reduce((t, i) => t + IT[i].c, 0));
+const nkN = (p = palOf(), s = S) => s.nk[p]?.length || 0; // なかよし度
+const has = (i, s = S) => i.t === 'hero' ? true : i.nk ? nkN(palOf(s), s) >= i.nk : i.t === 'pal' ? s.pals.includes(i.id) : i.r ? s.rk >= i.r : i.g ? s.got.includes(i.g) : s.own.includes(i.id);
+// 相棒：えらべる数は、はじめの1ぴき＋もらったごほうびの数
+const palD = REW.filter(r => r[3] === 'pal').map(r => r[0]), room = (s = S) => Math.max(0, Math.min(ITEMS.filter(i => i.t === 'pal').length, 1 + palD.filter(d => s.got.includes('s' + d)).length) - s.pals.length);
+const palOf = (s = S) => s.pals.includes(s.wear.pal) ? s.wear.pal : s.pals[0] || '';
+const lvOf = (id, s = S) => GR[id]?.i > 4 ? (nkN(GR[id].t === 'ta' ? 'p_dog' : 'p_cat', s) >= 30 ? 3 : 0) : s.gear[id] || 0;
+const look = (s = S) => { const w = { hero: 'h_l', ...s.wear, pal: palOf(s), lv: {} }; for (const k in GT) if (w[k]) { if (lvOf(w[k], s)) w.lv[w[k]] = lvOf(w[k], s); else delete w[k]; } if (w.cha && nkN(w.pal, s) < 14) delete w.cha; return w; };
+// 素材：集めた数＋1日ぶんのおまけ（5つとも1こずつ）−使った数
+const spent = (s = S) => { const u = {}; for (const i in s.gear) for (let l = 1; l <= s.gear[i]; l++) for (const [k, c] of recipe(GR[i], l)) u[k] = (u[k] || 0) + c; return u; };
+const mats = (s = S) => { const u = spent(s), b = streak(s).total; return Object.fromEntries(LAND.map(k => [k, Math.max(0, s.mat[k] + b - (u[k] || 0))])); };
+const gearOn = (s = S) => ['sw', ...(nkN(palOf(s), s) >= 3 ? [palOf(s) === 'p_cat' ? 'la' : 'ta'] : [])], miss = (g, l, m) => (recipe(g, l) || []).map(([k, c]) => [k, Math.max(0, c - m[k])]).filter(x => x[1]);
+// 次の目標：あと少しで作れる（強くできる）装備
+function goal() { const m = mats(); return GEAR.filter(g => g.i < 5 && gearOn().includes(g.t) && lvOf(g.id) < 3).map(g => { const l = lvOf(g.id) + 1, x = miss(g, l, m); return { g, l, x, n: x.reduce((t, a) => t + a[1], 0), c: COST[l - 1][g.i] }; }).sort((a, b) => a.n - b.n || a.c - b.c)[0]; }
+const hull = (s = S, n = SHIP) => IT[s.wear.ship]?.d || HULL[n] || HULL[1];
+const exp = (s = S) => Object.values(s.log).reduce((t, L) => t + L[1] * 10 + (L[0] - L[1]) * 5, 0); // エクスペリエンス：正解10、まちがい5
+const level = x => Math.floor((1 + Math.sqrt(1 + x / 12.5)) / 2), lvAt = l => 50 * l * (l - 1);
+const okN = (s = S) => Object.values(s.log).reduce((t, L) => t + L[1], 0), won = (s = S) => Object.values(s.r).filter(r => r.x > 0 && r.s >= 1).length;
+
+// 連続の日数は、毎日の記録（log）から数える。休んだ日は、守護の結晶（7日ごとに1つ、2つまで）が足りれば守られる
+const dno = d => { const [y, m, a] = d.split('-'); return Date.UTC(y, m - 1, a) / 864e5; };
+function streak(s = S) {
+  const t = dno(day()), on = Object.keys(s.log).filter(d => s.log[d][0] >= DAYQ).map(dno).filter(d => d <= t).sort((a, b) => a - b), mark = {}; let run = 0, cry = 0, best = 0, prev = null;
+  const gap = to => { const g = prev === null ? 0 : to - prev - 1; if (g < 1) return; if (run && g <= cry) { cry -= g; for (let k = 1; k <= g; k++) mark[prev + k] = 'g'; } else run = 0; };
+  for (const d of on) { gap(d); run++; if (run % 7 === 0) cry = Math.min(2, cry + 1); best = Math.max(best, run); mark[d] = run; prev = d; }
+  gap(t); return { run, best, cry, total: on.length, mark, today: prev === t };
+}
+const examN = s => { if (!s.exam) return null; const e = dno(s.exam); return Object.keys(s.log).filter(d => s.log[d][0] >= DAYQ && dno(d) >= e - 30 && dno(d) < e).length; }; // 入試の前の30日のうち、やった日
+// ランクと実績。一度もらったものは、なくならない
+const NEWS = new WeakMap();
+function rankUp(s = S) {
+  const p = power(s), k = RANK.filter(r => p >= r[1]).length - 1, b = streak(s).best, n = okN(s), nw = NEWS.get(s) || NEWS.set(s, []).get(s);
+  if (k > s.rk) { s.rk = k; nw.push('rank'); }
+  const yes = { ...Object.fromEntries(REW.map(r => ['s' + r[0], b >= r[0]])), ex: examN(s) >= 20, c1000: n >= 1e3, c10000: n >= 1e4, w100: won(s) >= 100, all: ALL.every(i => s.r[i]?.s >= 3) };
+  for (const i in yes) if (yes[i] && !s.got.includes(i)) { s.got = [...s.got, i].sort(); nw.push(i); }
+}
+const ttl = id => TITLE.find(x => x[0] === id)?.[2];
+const bar = (a, b, c = 'var(--clr)') => `<span class="pw"><i style="width:${Math.max(0, Math.min(100, a / b * 100))}%;background:${c}"></i></span>`;
+const pbx = (s = S) => { const p = power(s), nx = RANK[s.rk + 1], lo = RANK[s.rk][1]; return `${nx ? bar(p - lo, nx[1] - lo) : bar(1, 1)}<small>${nx ? `マスタリー ${p}・${nx[0]}まで あと${Math.max(0, nx[1] - p)}` : `マスタリー ${p}・いちばん上のランク！`}</small>`; };
+const me = (w, joy) => `<svg viewBox="-80 -88 160 160" aria-hidden="true">${face(w, joy)}</svg>`;
+const ico = (d, v = '-26 -32 52 62') => `<svg class="ic" viewBox="${v}" aria-hidden="true">${d}</svg>`, moon = k => ico(MOON[k], '-25 -25 50 50');
+const nextR = k => REW.find(r => r[0] > k.run && !S.got.includes('s' + r[0])) || REW.find(r => r[0] > k.run);
+const monthN = k => { const [y, m] = day().split('-').map(Number), a = Date.UTC(y, m - 1, 1) / 864e5, z = new Date(y, m, 0).getDate(); let n = 0; for (let d = a; d < a + z; d++) if (typeof k.mark[d] === 'number') n++; return [n, z]; };
+const stats = k => { const [n, z] = monthN(k), r = nextR(k); return `<span class="s4"><span><small>自己最高</small>${k.best}日</span><span><small>累計</small>${k.total}日</span><span><small>今月</small>${n}<i> / ${z}日</i></span><span><small>次のごほうび</small>${r ? `あと${r[0] - k.run}日` : '全部達成'}</span></span>`; };
+function meCard(k) {
+  $('#me').innerHTML = `${me(look())}<span>${S.wear.title ? `<small class="tt">${ttl(S.wear.title)}</small>` : ''}<b>${moon(S.rk)} ${RANK[S.rk][0]}<em>Lv.${level(exp())}</em></b>${pbx()}</span>`;
+  const need = DAYQ - (S.log[day()]?.[0] || 0);
+  $('#sk').innerHTML = `<span class="h">${ico(flame(k.run))}<span><b>${k.run}<i>日連続</i></b><small>${k.today ? `${FIRE[stage(k.run)][1]}・今日のぶんは達成！` : k.run ? `今日あと${need}問で、${k.run + 1}日連続になるよ` : `今日あと${need}問で、火がつくよ`}</small></span></span>${stats(k)}`;
+  $('#toships').textContent = `ロケット${SHIP}号`;
+}
+// 集めた素材と、次の目標
+const NKG = { 3: '相棒の装備を作れるようになった！', 7: '3問つづけて正解すると、いっしょに技を出すようになった！', 14: '星のかざりを つけられるようになった！', 30: '相棒だけの特別な装備をもらった！' };
+function got(g) {
+  const m = { ...g.mats }; if (g.bonus) for (const k of LAND) m[k] = (m[k] || 0) + 1; const o = goal(), p = palOf(), n = nkN(p), nx = NKD.find(x => x[0] > n), up = g.bonus && NKG[n];
+  return `${LAND.some(k => m[k]) ? `<div class="win" style="margin-top:14px"><p style="font-weight:800;margin-bottom:8px">集めた素材${g.bonus ? '<small class="sub">　1日ぶんのおまけ入り</small>' : ''}</p><div class="mts" style="margin:0">${LAND.map(k => `<span${m[k] ? '' : ' style="opacity:.35"'}>${matI(k)}+${m[k] || 0}<small>${MATN[k]}</small></span>`).join('')}</div></div>` : ''}
+${o || nx ? `<div class="win nx"><svg viewBox="-60 -118 120 124" aria-hidden="true">${palS1(look(), 'x', 0, 2, 108)}</svg><span>${o ? `<small class="sub">${o.n ? '次の目標' : 'いま 作れるよ！'}</small><b>${o.n ? `あと ${o.x.map(([k, c]) => `${MATN[k]}${c}こ`).join('と')}で、` : ''}${o.l > 1 ? `${o.g.n}を${o.l}段階めに` : o.g.n}！</b>` : ''}<small class="sub">なかよし度 ${n}日${up ? `　<b style="display:inline;font-size:inherit;color:var(--clr)">${up}</b>` : nx ? `・あと${nx[0] - n}日で「${nx[1]}」` : ''}</small>${o && !o.n ? '<button class="go" data-kb style="min-height:48px;font-size:17px;margin-top:8px">工房へ行く</button>' : ''}</span></div>` : ''}`;
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-kb]')) { SK = 'gear'; TRY = goal()?.g.id || null; go('shop'); } });
+// 結果の画面：もらったコイン、連続、新しくもらったもの
+function gain(g) {
+  const p = power() - g.pw, k = streak(), nw = NEWS.get(S) || [], h = []; NEWS.set(S, []);
+  for (const i of nw) { const r = REW.find(x => 's' + x[0] === i), t = ttl(i), it = ITEMS.find(x => i === 'rank' ? x.r === S.rk : x.g === i);
+    if (i === 'rank') h.push([moon(S.rk), `ランクアップ！ ${RANK[S.rk][0]}になった`, it ? `「${it.n}」をもらったよ` : '']);
+    else h.push([r ? ico(flame(r[0])) : ico(CROWN, '-26 -24 52 44'), r ? `${r[0]}日連続、達成！` : `称号「${t}」`, r ? [it ? `「${it.n}」をもらったよ` : r[3] === 'coin' ? `${r[1]}をもらったよ` : r[3] === 'niji' ? 'ひっさつわざが、虹の光になったよ' : r[3] === 'pal' ? (room() ? '新しい相棒を、1ぴき仲間にできるよ。「相棒をむかえる」でえらんでね' : 'つぎの相棒は、もう仲間になっているよ') : `「${r[1]}」は、絵ができたら届くよ`, t ? `称号「${t}」も手に入れたよ` : ''].filter(Boolean).join('。') : it ? `「${it.n}」もいっしょにもらったよ` : '']); }
+  return `<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px"><span style="flex:none;width:118px;height:118px">${me(look(), 1)}</span><p style="font-weight:800;font-size:19px;line-height:1.7">経験値 +${g.log.reduce((a, x) => a + (x[1] ? 10 : 5), 0)}<br>${COIN} +${g.coin || 0}<br>マスタリー ${p >= 0 ? '+' : ''}${p}<br>${ico(flame(k.run))} ${k.today ? `${k.run}日連続` : `今日あと${DAYQ - (S.log[day()]?.[0] || 0)}問で1日ぶん`}</p></div>${got(g)}${h.map(([a, b, c]) => `<div class="rk pop" role="status">${a}<b>${b}</b>${c}</div>`).join('')}`;
+}
+function story() {
+  $('#story').innerHTML = `<svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><image href="e/b_home.webp" x="-380" y="-260" width="1160" height="653"/><path d="M-400-260H800V400H-400Z" fill="#0d0f2b" opacity=".28"/>${kagP('ko', 0, 92, 158, 84)}${kagP('su', 0, 306, 158, 88)}${kagP('ei', 0, 141, 184, 102)}${kagP('ri', 0, 257, 184, 100)}${kagP('sh', 0, 199, 200, 124)}${palS1({ pal: 'p_dog' }, 'i', 97, 340, 78)}${palS1({ pal: 'p_cat' }, 'i', 318, 340, 80)}${heroS({ hero: 'h_l' }, 'i', 158, 332, 128)}${heroS({ hero: 'h_r' }, 'i', 246, 332, 128)}<linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0d0f2b" stop-opacity="0"/><stop offset="1" stop-color="#0d0f2b"/></linearGradient><path d="M-400 300H800V381H-400Z" fill="url(#sg1)"/></svg>
+<div class="in"><div class="win"><p id="sm" aria-live="polite"></p></div><button class="go" id="sg"></button><button class="lk" data-go="oya">おうちの人はこちら</button></div>`;
+  let n = 0; const M = ['5つの土地の空から、星が消えた！<br>星は 光をなくして、影になってしまったんだ。', '問題に正解すると、影のおなかの星が 明るくなる。<br>影を、もとの星に もどそう。', '素材を集めて、剣を作って、<br>相棒といっしょに 旅に出よう！'];
+  const sh = () => { $('#sm').innerHTML = M[n]; $('#sg').textContent = n < M.length - 1 ? 'つぎへ ▼' : '冒険に出る'; }; sh();
+  $('#sg').onclick = () => { if (++n < M.length) sh(); else go('ships'); };
+}
+function ships() { $('#sl').innerHTML = [1, 2, 3].map(n => { const s = SHIPS[n], l = s.hist.at(-1), any = Object.keys(s.r).length; return `<button class="sc" data-n="${n}" aria-pressed="${n === SHIP}"><svg viewBox="-74 -82 150 134" aria-hidden="true">${ship(hull(s, n), s.wear.hero ? look(s) : {})}</svg><span><b>${n}号</b><small>${any ? `${RANK[s.rk][0]}・${streak(s).run}日連続${l ? `<br>さいごの冒険 ${when(l.e)}` : ''}` : 'これから出発'}</small></span></button>`; }).join(''); }
+$('#sl').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { board(+b.dataset.n); go('home'); } };
+// 旅のしたく：主人公と相棒をえらぶ
+let PK = '', HK = '';
+function palS() {
+  const b = (a, id, on, d) => `<button data-${a}="${id}" aria-pressed="${on}" aria-label="${IT[id].n}"><svg viewBox="-60 -128 120 134" aria-hidden="true">${d}</svg></button>`;
+  $('#pg').innerHTML = `<h3>どっちで 旅に出る？</h3><div class="hc">${['h_l', 'h_r'].map(i => b('hk', i, i === HK, heroS({ hero: i }, 'i', 0, 2, 122))).join('')}</div><h3>相棒を えらぼう</h3><p class="sub">もう1ぴきも、${palD[0]}日つづけると仲間になるよ。</p><div class="hc">${['p_dog', 'p_cat'].map(i => b('pk', i, i === PK, palS1({ pal: i }, 'i', i === 'p_cat' ? 8 : 0, 0, 120))).join('')}</div>`;
+  $('#pb').disabled = !PK || !HK; $('#pb').textContent = PK && HK ? 'しゅっぱつ！' : !HK ? '主人公をえらんでね' : '相棒をえらんでね'; }
+$('#pg').onclick = e => { const b = e.target.closest('[data-pk],[data-hk]'); if (!b) return; const k = b.dataset.hk ? 'hk' : 'pk'; if (k === 'hk') HK = b.dataset.hk; else PK = b.dataset.pk; palS(); $(`[data-${k}="${k === 'hk' ? HK : PK}"]`).focus({ preventScroll: true }); };
+$('#pb').onclick = () => { if (!PK || !HK) return; if (!S.pals.includes(PK)) { if (S.pals.length && !room()) return; S.pals = [...S.pals, PK].sort(); } S.wear.pal = PK; S.wear.hero = HK; delete S.wear.look; S.mt = S.mt ? Date.now() : 1; save(); go('home'); }; // はじめての機械でえらんだだけのときは、ほかの機械の設定（入試の日など）を消さないように、古い時刻にしておく
+function board(n) { SHIP = n; S = SHIPS[n]; G = null; OY = n; try { localStorage.setItem(SKEY, n); } catch {} }
+
+let SK = 'gear', TRY = null, MADE = 0;
+const TAB = { gear: '工房', hero: '主人公', pal: '相棒', chibi: 'ちび服', ship: 'ロケット' }, SV = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const ON = { hero: '✓ いま', muf: '✓ まいている', ink: '✓ つけている', sca: '✓ まいている', hod: '✓ かぶっている', cha: '✓ つけている', pal: '✓ いっしょ', body: '✓ 着ているよ', item: '✓ 持っているよ', ship: '✓ 今の色' }, how = x => x.nk ? `なかよし度 ${x.nk}日でもらえる` : x.r ? `ランク「${RANK[x.r][0]}」でもらえる` : x.g === 'ex' ? '入試の前の30日のうち20日でもらえる' : `${x.g.slice(1)}日連続でもらえる`;
+const DO = { hero: ['この子で旅をする'], muf: ['まく', 'もとの色にもどす'], ink: ['つける', 'もとの光にもどす'], sca: ['まく', 'もとの色にもどす'], hod: ['かぶる', 'もとの色にもどす'], cha: ['つける', 'はずす'], body: ['着る', 'ぬぐ'], item: ['持つ', 'しまう'], ship: ['この色にする', 'もとの色にもどす'] };
+const need3 = (g, l, m) => `<span class="nd">${recipe(g, l).map(([k, c]) => `<span class="${m[k] < c ? 'no' : ''}">${matI(k)} ${m[k]}/${c}</span>`).join('')}</span>`;
+// たなの小さな絵
+function thumb(x) {
+  const w = look(); if (x.t === 'ship') return ['-74 -82 150 134', ship(x.d, {})];
+  if (x.t === 'body' || x.t === 'item') return ['-80 -90 160 160', hero({ [x.t]: x.id })];
+  if (x.t === 'hero') return ['-70 -132 140 140', heroS({ hero: x.id, muf: w.muf }, 'i', 0, 4, 124)];
+  if (x.t === 'muf') return ['-80 -60 160 110', bust({ hero: w.hero, muf: x.id }, 0, 0, -86, 130)];
+  if (x.t === 'ink') return ['-90 -80 180 130', `<g fill="none" stroke-linecap="round">${slash({ ink: x.id }, 1, 0, 0)}</g>`];
+  if (x.t === 'cha') return ['-40 -40 80 80', `<path d="${STAR(26, .52)}" fill="#f2b75d" stroke="#2a1408" stroke-width="6" stroke-linejoin="round"/>`];
+  return ['-70 -132 140 140', palS1({ pal: x.t === 'pal' ? x.id : x.t === 'sca' ? 'p_dog' : 'p_cat', [x.t]: x.id }, 'i', x.id === 'p_cat' || x.t === 'hod' ? 8 : 0, 4, 120)];
+}
+const gthumb = g => { if (g.t === 'ta') { const [w, h] = EM[g.id].s; return [`-14 -14 ${w + 28} ${h + 28}`, (lvOf(g.id) > 1 ? `<circle cx="${w / 2}" cy="${h / 2}" r="${w * .72}" fill="url(#gl${g.i})"/>` : '') + eim(g.id, [0, 0, w, h])]; } const k = g.t === 'sw' ? 'l_w' : 'c_i', r = EM[k]['g' + g.i], l = lvOf(g.id), p = 14; return [`${r[0] - p} ${r[1] - p} ${r[2] + p * 2} ${r[3] + p * 2}`, (l > 1 ? `<circle cx="${r[0] + r[2] / 2}" cy="${r[1] + r[3] / 2}" r="${Math.max(r[2], r[3]) * .75}" fill="url(#gl${g.i})"/>` : '') + eim(`${k}_g${g.i}`, r)]; };
+function shop() {
+  const w = look(), x = TRY, g = x && GR[x], i = x && IT[x], c = coins(), m = mats(), cb = S.wear.look === 'chibi', pl = palOf(), dog = pl !== 'p_cat';
+  if (g) { w[g.t] = g.id; w.lv[g.id] ||= 1; if (g.t !== 'sw') w.pal = g.t === 'ta' ? 'p_dog' : 'p_cat'; } else if (i) w[i.t] = i.id;
+  if (SK === 'chibi') w.look = 'chibi'; else if (g?.t === 'sw' || i && ['hero', 'muf', 'ink'].includes(i.t)) delete w.look;
+  $('#cn').innerHTML = `${COIN} ${c}`; BG('#stage', SK === 'ship' ? 'home' : 'room');
+  $('#stage').innerHTML = `<svg viewBox="-110 -96 220 173" aria-hidden="true">${SK === 'ship' ? `<g transform="translate(-14 14) scale(1.100)">${ship(hull({ wear: w }), w)}</g>${palS1(w, 'i', 82, 70, 62)}` : `${MADE ? `<g class="ry" opacity=".6">${[...Array(12)].map((_, k) => `<path d="M0 0L-9-190H9Z" fill="url(#ryg)" transform="rotate(${k * 30})"/>`).join('')}</g>` : ''}<g class="${MADE ? 'pop' : ''}">${palS1(w, MADE ? 'w' : 'i', w.pal === 'p_cat' ? -48 : -56, 72, 92)}${heroS(w, MADE ? 'w' : 'i', 38, 73, MADE ? 138 : 150)}</g>${i?.t === 'ink' ? `<g fill="none" stroke-linecap="round">${slash(w, 1, 40, -10)}</g>` : ''}`}</svg>`;
+  // 上の説明とボタン
+  let s = '', B = [];
+  if (g) { const l = lvOf(g.id), k = g.t === 'ta' ? 'p_dog' : 'p_cat', f = g.t === 'sw' ? 99 : nkN(k), on = S.wear[g.t] === g.id, can = l < 3 && g.i < 5 && f >= 3, no = can ? miss(g, l + 1, m) : [];
+    s = `<span>${MADE ? `<b style="color:var(--clr);font-size:20px">${l > 1 ? `${l}段階めに 強くなった！` : 'できた！'}</b><br>` : ''}${g.n} <span style="color:var(--clr)">${SV(l)}</span>${g.i > 4 ? `<small class="sub" style="display:block">${l ? '相棒だけの特別な装備' : `なかよし度30日でもらえるよ（いま${f}日）`}</small>` : f < 3 ? `<small class="sub" style="display:block">なかよし度3日で作れるよ（いま${f}日）</small>` : can ? need3(g, l + 1, m) : '<small class="sub" style="display:block">いちばん強い姿！</small>'}</span>`;
+    if (can) B.push([l ? '強くする' : '作る', 'mk', no.length]); if (l) B.push([on ? 'はずす' : '持つ', 'eq', 0]); if (l && no.length) B.reverse(); }
+  else if (i) { const ok = has(i), n = i.t === 'sca' || i.t === 'hod' || i.t === 'muf' ? `${KIND[i.t].replace('の色', '')}（${i.n}）` : i.n;
+    if (i.t === 'pal') { s = `<span>${i.n}<small class="sub" style="display:block">${ok ? `なかよし度 ${nkN(i.id)}日・${pl === i.id ? 'いま、いっしょに旅をしているよ' : 'いつでも、いっしょに行けるよ'}` : room() ? '仲間にできるよ' : `${palNext() || palD[0]}日連続で、仲間にできるよ`}</small></span>`; if (ok ? pl !== i.id : room()) B.push([ok ? 'この子と行く' : '仲間にする', 'by', 0]); }
+    else if (!ok && !i.c) s = `<span>${n}<small class="sub" style="display:block">${how(i)}よ${i.nk ? `（いま${nkN()}日）` : ''}</small></span>`;
+    else { s = `<span>${i.t === 'hero' ? '' : n}${ok ? '' : `<small class="sub" style="display:block">${c >= i.c ? 'コインと交換できるよ' : `あと ${i.c - c}枚でもらえるよ`}</small>`}</span>`; const b = ok ? DO[i.t][worn(i) ? 1 : 0] : `${i.c}枚で交換`; if (b) B.push([b, 'by', !ok && c < i.c]); } }
+  else s = `<span class="sub">${{ gear: 'ほしい装備をおすと、ためしに持てるよ。', hero: '主人公や色をおすと、ためしに見られるよ。', pal: room() ? '新しい相棒を、仲間にできるよ。好きな子をおしてね。' : '色やかざりをおすと、ためしに見られるよ。', chibi: 'ほしいものをおすと、ためしに着られるよ。', ship: 'ほしい色をおすと、ためしに見られるよ。' }[SK]}</span>`;
+  $('#sa').innerHTML = s + B.map(([t, id, no]) => `<button class="go" id="${id}"${no ? ' disabled' : ''}>${t}</button>`).join(''); MADE = 0;
+  const done = () => { S.mt = Date.now(); save(); shop(); $('#stage').scrollIntoView({ block: 'nearest' }); };
+  if ($('#mk')) $('#mk').onclick = () => { const l = lvOf(g.id) + 1; if (miss(g, l, mats()).length) return; S.gear[g.id] = l; S.wear[g.t] = g.id; if (g.t === 'sw') delete S.wear.look; MADE = 1; done(); };
+  if ($('#eq')) $('#eq').onclick = () => { if (S.wear[g.t] === g.id) { delete S.wear[g.t]; TRY = null; } else { S.wear[g.t] = g.id; if (g.t === 'sw') delete S.wear.look; } done(); };
+  if ($('#by')) $('#by').onclick = () => { const ok = has(i); if (i.t === 'pal') { if (!ok) { if (!room()) return; S.pals = [...S.pals, i.id].sort(); } S.wear.pal = i.id; } else if (!ok) { if (coins() < i.c) return; S.own = [...S.own, i.id].sort(); S.wear[i.t] = i.id; } else if (worn(i)) { if (i.t === 'hero') return; delete S.wear[i.t]; TRY = null; } else S.wear[i.t] = i.id;
+    if ((i.t === 'body' || i.t === 'item') && S.wear[i.t]) S.wear.look = 'chibi'; if (['hero', 'muf', 'ink'].includes(i.t) && S.wear[i.t]) delete S.wear.look; done(); };
+  $('#kt').innerHTML = Object.entries(TAB).map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === SK}">${n}</button>`).join('');
+  const n = nkN(), nx = NKD.find(v => v[0] > n), lo = NKD.filter(v => v[0] <= n).at(-1)?.[0] || 0;
+  $('#kn').innerHTML = SK === 'gear' ? `<div class="mts">${LAND.map(k => `<span>${matI(k)}${m[k]}<small>${MATN[k]}</small></span>`).join('')}</div>` : SK === 'pal' ? `<div class="win" style="margin-bottom:10px"><b>なかよし度 ${n}日</b>${nx ? bar(n - lo, nx[0] - lo) : bar(1, 1)}<small class="sub">${nx ? `あと${nx[0] - n}日で「${nx[1]}」` : 'さいこうの なかよし！'}<br>いっしょに5問やった日の合計だよ。休んでも、へらないよ。</small></div>`
+    : SK === 'chibi' ? `<p class="sub" style="margin-bottom:8px">宇宙服と持ちものは、「ちび宇宙飛行士」の姿で身につけるよ。</p><div class="tb2" style="align-items:center"><b style="flex:none;font-size:15px;margin-right:4px">自分の姿</b><button data-lk="" aria-pressed="${!cb}">主人公</button><button data-lk="chibi" aria-pressed="${cb}">ちび宇宙飛行士</button></div>` : '';
+  const tile = (id, [v, d], n, t, cl) => `<button data-i="${id}" class="${TRY === id ? 'sel' : ''}${cl}"><svg viewBox="${v}" aria-hidden="true">${d}</svg>${n}<small>${t}</small></button>`;
+  const gs = t => `<h3>${GT[t][1]}</h3>` + GEAR.filter(g => g.t === t).map(g => { const l = lvOf(g.id), f = t === 'sw' ? 99 : nkN(t === 'ta' ? 'p_dog' : 'p_cat'), o = l < 3 && g.i < 5 && f >= 3 && !miss(g, l + 1, m).length; return tile(g.id, gthumb(g), g.n, `<span class="sv">${SV(l)}</span><br>${S.wear[t] === g.id && l ? '✓ 持っている' : o ? (l ? '強くできる！' : '作れる！') : l ? '' : g.i > 4 ? 'なかよし30日' : f < 3 ? 'なかよし3日から' : '素材を集めよう'}`, l || o ? '' : ' lockd'); }).join('');
+  const is = t => `<h3>${KIND[t]}</h3>` + ITEMS.filter(x => x.t === t).map(x => { const o = has(x); return tile(x.id, thumb(x), t === 'hero' ? '' : x.n, t === 'pal' ? (pl === x.id ? ON.pal : o ? '仲間だよ' : room() ? '仲間にできるよ' : 'まだ会えないよ') : worn(x) ? ON[t] : o ? (t === 'hero' ? 'えらべるよ' : x.c ? '交換ずみ' : 'もらったよ') : x.c ? `${COIN} ${x.c}` : how(x), !x.c && !o && !(t === 'pal' && room()) ? ' lockd' : ''); }).join('');
+  $('#gd').innerHTML = SK === 'gear' ? gs('sw') + (S.pals.length > 1 ? (dog ? gs('ta') + gs('la') : gs('la') + gs('ta')) : gs(dog ? 'ta' : 'la')) : { hero: ['hero', 'muf', 'ink'], pal: ['pal', dog ? 'sca' : 'hod', 'cha'], chibi: ['body', 'item'], ship: ['ship'] }[SK].map(is).join('');
+}
+const worn = x => x.t === 'hero' ? (S.wear.hero || 'h_l') === x.id : S.wear[x.t] === x.id && (!['body', 'item'].includes(x.t) || S.wear.look === 'chibi');
+const palNext = () => palD.find(d => !S.got.includes('s' + d));
+$('#kn').onclick = e => { const b = e.target.closest('[data-lk]'); if (!b) return; if (b.dataset.lk) S.wear.look = 'chibi'; else delete S.wear.look; TRY = null; S.mt = Date.now(); save(); if (!b.dataset.lk) SK = 'hero'; shop(); };
+$('#kt').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { SK = b.dataset.k; TRY = null; shop(); } };
+$('#gd').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { TRY = b.dataset.i; shop(); $(`[data-i="${TRY}"]`).focus({ preventScroll: true }); $('#stage').scrollIntoView({ block: 'nearest' }); } };
+$('#me').onclick = $('#toshop').onclick = $('#cc').onclick = () => { TRY = null; SK = room() ? 'pal' : 'gear'; go('shop'); }; $('#toships').onclick = () => go('ships');
+$('#fl').onclick = $('#sk').onclick = () => { CM = 0; go('kiroku'); };
+
+// ---------- 冒険の記録（ストリーク・マスタリー・エクスペリエンス・称号） ----------
+let CM = 0;
+function calen(k) {
+  const [y0, m0] = day().split('-').map(Number), f = new Date(y0, m0 - 1 + CM, 1), y = f.getFullYear(), m = f.getMonth(), z = new Date(y, m + 1, 0).getDate(), a = Date.UTC(y, m, 1) / 864e5, t = dno(day());
+  return `<div class="cm"><button class="bk" data-cm="-1" aria-label="前の月">‹</button><b>${y}年${m + 1}月</b><button class="bk" data-cm="1" aria-label="次の月"${CM >= 0 ? ' disabled' : ''}>›</button></div>
+<div class="cal">${[...'月火水木金土日'].map(x => `<b>${x}</b>`).join('')}${'<i></i>'.repeat((f.getDay() + 6) % 7)}${[...Array(z)].map((_, i) => { const v = k.mark[a + i], n = typeof v === 'number'; return `<span class="${a + i === t ? 'now' : ''}" aria-label="${i + 1}日 ${n ? v + '日連続' : v ? '結晶が守った日' : ''}"><small>${i + 1}</small>${n ? ico(v % 30 === 0 ? GEM : v % 7 === 0 ? CROWN : flame(v), v % 30 === 0 || v % 7 === 0 ? '-26 -26 52 52' : undefined) : v ? ico(CRY, '-26 -26 52 52') : a + i < t ? '<u>－</u>' : ''}</span>`; }).join('')}</div>
+<p class="sub" style="margin-top:8px">王冠は7日ごと、宝石は30日ごと、緑の結晶は守られた日。</p>`;
+}
+function kiroku() {
+  const k = streak(), x = exp(), lv = level(x), n = stage(k.run), need = DAYQ - (S.log[day()]?.[0] || 0), ex = examN(S), en = S.exam ? dno(S.exam) - dno(day()) : null;
+  $('#kc').innerHTML = `<div class="nowb" style="text-align:center"><svg viewBox="-34 -36 68 72" width="130" height="138" aria-hidden="true">${flame(k.run)}</svg><p class="big">${k.run}<small>日連続</small></p><b>${n < 0 ? 'まだ火がついていないよ' : FIRE[n][1]}</b><p class="sub">${k.today ? '今日のぶんは達成！ また明日。' : `今日あと${need}問で、${k.run + 1}日連続になるよ。`}</p>${stats(k)}</div>
+<p style="display:flex;align-items:center;gap:10px;margin-top:12px"><svg viewBox="-18 -26 36 50" style="flex:none;width:40px;height:56px" aria-hidden="true">${CRY}</svg><span><b>守護の結晶 ${k.cry}こ</b><br><span class="sub">休んだ日を1日ぶん、自動で守ってくれるよ。7日つづけるごとに1こ、2こまで。</span></span></p>
+<section><h3>カレンダー</h3>${calen(k)}</section>
+<section><h3>炎の進化</h3><div class="fz">${FIRE.map((f, i) => `<span class="${k.best >= f[0] ? '' : 'no'}">${ico(flame(f[0]), '-34 -36 68 72')}<b>${f[1]}</b><small>${f[0]}日から</small></span>`).join('')}</div></section>
+<section><h3>つづけるごほうび</h3><p class="sub">1日${DAYQ}問で、1日ぶん。一度もらったものは、休んでもなくならないよ。</p>
+<div class="rw"><b>${ico(CROWN, '-26 -24 52 44')}</b><span><b>合格の宇宙服と称号</b><small>入試の前の30日のうち、20日やるともらえる。${ex === null ? '入試の日を入れると、数えはじめるよ。' : S.got.includes('ex') ? '' : en > 30 ? `あと${en - 30}日で、数えはじめるよ。` : `いま ${ex} / 20日`}</small></span><em>${S.got.includes('ex') ? '✓' : '受験'}</em></div>
+${REW.map(([d, a, r, i]) => `<div class="rw"><b>${d}日</b><span><b>${a}</b>${i ? '' : '<small>絵ができたら届くよ</small>'}</span><em>${S.got.includes('s' + d) ? '✓' : r}</em></div>`).join('')}</section>
+<section><h3>マスタリー（覚えた力）</h3><p><b style="font-size:20px">${moon(S.rk)} ${RANK[S.rk][0]}</b></p>${pbx()}<p class="sub">覚えかけの問題は1点、クリアした問題は3点。まちがえた問題を克服した数 ${won()}問。</p></section>
+<section><h3>経験値（がんばった量）</h3><p><b style="font-size:20px">Lv.${lv}</b></p>${bar(x - lvAt(lv), lvAt(lv + 1) - lvAt(lv), 'var(--mid)')}<p class="sub">次のレベルまで あと${lvAt(lv + 1) - x}。正解で10、まちがえても5ふえるよ。休みの日にまとめてやっても大丈夫。累計 ${okN()}問 正解。</p></section>
+<section><h3>称号</h3><p class="sub">もらった称号をおすと、名前の上につけられるよ。</p>${TITLE.map(([i, c, t, no]) => { const o = S.got.includes(i); return `<button class="un" data-tt="${i}"${o ? '' : ' disabled'}><i class="st ${o ? 's3' : ''}">${o ? '★' : '?'}</i><span><b>${t}</b><small class="sub">${c}${no ? '（もうすぐ登場）' : ''}</small></span>${S.wear.title === i ? '<b style="flex:none">✓</b>' : ''}</button>`; }).join('')}</section>`;
+}
+$('#kc').addEventListener('click', e => { const c = e.target.closest('[data-cm]'), b = e.target.closest('[data-tt]'), y = scrollY; if (c) CM = Math.min(0, CM + +c.dataset.cm); else if (b) { if (S.wear.title === b.dataset.tt) delete S.wear.title; else S.wear.title = b.dataset.tt; S.mt = Date.now(); save(); } else return; kiroku(); scrollTo(0, y); $(c ? `[data-cm="${c.dataset.cm}"]` : `[data-tt="${b.dataset.tt}"]`)?.focus({ preventScroll: true }); });
+
+// ---------- やったことの記録（おうちの人の画面で使う） ----------
+const lab = k => { const t = TOPIC.find(x => x[0] === k); if (t) return ['社会', t[2]]; const s = DATA.find(s => k.startsWith(s.k)), u = s && s.u[+k.slice(s.k.length) - 1]; return u ? [s.n, u.n] : null; };
+const kOf = q => q.p || DATA[q.si].k + (q.ui + 1);
+function note(g, f) { if (!g.log.length) return; const u = {}; for (const [id, ok] of g.log) { const k = kOf(Q[id]), v = u[k] || (u[k] = [0, 0]); v[0]++; v[1] += ok ? 1 : 0; }
+  S.hist = [...S.hist.filter(h => h.t !== g.t), { t: g.t, e: Date.now(), m: g.mode, n: g.base, a: g.log.length, k: g.log.filter(x => x[1]).length, f: f ? 1 : 0, s: Math.round(g.sec || 0), u }].sort((a, b) => a.t - b.t).slice(-60); }
+// とりくんだ時間：問題を考えている間（1問2分まで）と、解説を読んでいる間（1分まで）だけ数える。画面を閉じている間は数えない
+let T0 = 0;
+function beat(max) { if (!G || !T0) return; const s = Math.min(max, (Date.now() - T0) / 1e3), L = S.log[day()]; T0 = Date.now(); G.sec = (G.sec || 0) + s; if (L) { L[2] = Math.round((L[2] || 0) + s); } }
+const mins = s => s < 60 ? (s ? '1分' : '0分') : s < 3600 ? `${Math.round(s / 60)}分` : `${s / 3600 | 0}時間${Math.round(s % 3600 / 60)}分`;
+const dOf = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 0)}-${String(d.getDate()).padStart(2, 0)}`; };
+const hm = t => { const d = new Date(t); return `${d.getHours()}:${String(d.getMinutes()).padStart(2, 0)}`; };
+const when = t => { const d = dOf(t); return `${d === day() ? '今日' : d === day(-1) ? 'きのう' : `${+d.slice(5, 7)}/${+d.slice(8)}`} ${hm(t)}`; };
+const as = (s, f) => { const o = S; S = s; try { return f(); } finally { S = o; } }; // べつのロケットの記録で計算する
+let OY = 1, NET = '';
+
+// ---------- LINEで送る文（名前は入れない。送る相手はLINEで本人がえらぶ） ----------
+function report(n) {
+  const d = Object.keys(S.log).filter(x => S.log[x][0]).sort().at(-1); if (!d) return ''; const L = S.log[d], k = streak(), u = {};
+  for (const h of S.hist) if (dOf(h.e) === d) for (const i in h.u) u[i] = (u[i] || 0) + h.u[i][0];
+  const cut = t => { t = t.replace(/__/g, '').replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '$1/$2'); return t.length > 26 ? t.slice(0, 26) + '…' : t; };
+  const on = Object.keys(S.r).filter(i => S.r[i].t && dOf(S.r[i].t) === d && S.r[i].s >= 1), can = on.filter(i => S.r[i].x > 0).sort((a, b) => S.r[b].t - S.r[a].t), fst = on.filter(i => !S.r[i].x && S.r[i].n === 1).length, us = Object.entries(u).sort((a, b) => b[1] - a[1]).map(([i]) => lab(i));
+  return [`【入試の星めぐり】${+d.slice(5, 7)}/${+d.slice(8)}の冒険（ロケット${n}号）`, L[2] ? `とりくんだ時間：${mins(L[2])}` : '', `${L[0]}問やって、${L[1]}問正解`, us.length ? `やったところ：${us.slice(0, 4).map(x => `${x[0]}「${x[1]}」`).join('、')}${us.length > 4 ? ` ほか${us.length - 4}単元` : ''}` : '',
+    can.length ? `できるようになったこと：\n${can.slice(0, 3).map(i => `◎${lab(kOf(Q[i]))[1]}「${cut(Q[i].t)}」`).join('\n')}${can.length > 3 ? `\nほか${can.length - 3}問` : ''}` : fst ? `はじめての問題に、${fst}問正解` : '', `連続：${k.run}日（最高${k.best}日）`, `ランク：${RANK[S.rk][0]}　Lv.${level(exp())}`].filter(Boolean).join('\n');
+}
+const lineB = t => `<div class="row" style="margin-top:10px"><a class="ln" href="https://line.me/R/share?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">LINEで送る</a><button class="sb" data-copy>文をコピー</button></div><p class="sub" role="status" data-msg></p>`;
+document.addEventListener('click', async e => { const b = e.target.closest('[data-copy]'); if (!b) return; const x = b.closest('[data-rep]'), m = x.querySelector('[data-msg]'), t = x.dataset.rep; try { await navigator.clipboard.writeText(t); m.textContent = 'コピーしたよ。LINEをひらいて、はりつけてね。'; } catch { m.innerHTML = `<textarea readonly style="height:190px" aria-label="送る文">${esc(t)}</textarea>上の文字を長押しして、コピーしてね。`; } });
+
+// ---------- おうちの人へ ----------
+function oya() {
+  const any = n => Object.keys(SHIPS[n].r).length; if (!any(OY)) OY = [1, 2, 3].find(any) || OY;
+  $('#oc').innerHTML = `<div class="tb2">${[1, 2, 3].map(n => `<button data-o="${n}" aria-pressed="${n === OY}"${any(n) ? '' : ' disabled'}>ロケット${n}号</button>`).join('')}</div>${any(OY) ? as(SHIPS[OY], oyaBody) : '<p>まだ記録がないよ。ゲームをはじめると、ここに今日やったことや、つまずいているところが出るよ。</p>'}
+<p class="sub" style="margin-top:26px">${NET === 'ok' ? 'この記録は、同じClaudeのアカウントでゲームを開けば、ほかのスマホやタブレットでも見られるよ。ほかの人には見えないよ。' : NET === 'ng' ? 'いまは、ほかの機械の記録とつながっていないよ。この機械にある記録だけを出しているよ。' : 'ほかの機械の記録を確かめているよ。いま出ているのは、この機械にある記録だよ。'}</p>`;
+}
+function oyaBody() {
+  const t = day(), l = S.hist.at(-1), L = S.log[t] || [0, 0, 0], td = S.hist.filter(h => dOf(h.e) === t).reverse(), days = [...Array(7)].map((_, k) => day(k - 6)), mx = Math.max(10, ...days.map(d => S.log[d]?.[0] || 0)), dn = days.filter(d => S.log[d]?.[0]).length, wk = days.reduce((a, d) => a + (S.log[d]?.[2] || 0), 0), k = streak(), rep = report(OY);
+  const names = h => { const a = Object.entries(h.u).sort((x, y) => y[1][0] - x[1][0]).map(([k]) => lab(k)); return a.slice(0, 3).map(x => `${x[0]}「${x[1]}」`).join('、') + (a.length > 3 ? ` ほか${a.length - 3}単元` : ''); };
+  const live = l && !l.f && Date.now() - l.e < 6e5, bad = {}, good = [];
+  for (const id in S.r) { const r = S.r[id], k = kOf(Q[id]); if (r.s === 0) (bad[k] ||= []).push(id); if (r.x > 0 && r.s >= 1) good.push([r.t || 0, id, k]); }
+  const B = Object.entries(bad).sort((a, b) => b[1].length - a[1].length), GD = good.sort((a, b) => b[0] - a[0]), tips = [];
+  if (GD[0]) tips.push(`「${lab(GD[0][2])[1]}」で、前にまちがえた問題に正解したよ。「できるようになったね」と声をかけるチャンス。`);
+  if (k.run >= 3) tips.push(`${k.run}日連続でやっているよ。点数より、続いていることをほめるとよさそう。`); else if (dn >= 3) tips.push(`この1週間で${dn}日やっているよ。点数より、続いていることをほめるとよさそう。`);
+  if (l && Date.now() - l.e > 3 * 864e5) tips.push('3日以上あいているよ。「5問だけ、いっしょにやってみる？」とさそってみるのもいいね。');
+  if (B[0] && B[0][1].length > 1) tips.push(`「${lab(B[0][0])[1]}」でつまずいているみたい。「どこがむずかしい？」と聞いてみるのもいいね。`);
+  return `<div class="nowb"><p class="sub">${live ? 'いま挑戦中' : 'さいごにやったこと'}</p>${l ? `<b>${MODE[l.m]}　${live ? `${l.a} / ${l.n}問まで進んだよ` : `${l.a}問中 ${l.k}問 正解`}</b><p>${names(l)}</p><p class="sub">${when(l.e)}</p>` : '<b>これからの冒険が、ここに出るよ</b>'}</div>
+<section><h3>今日</h3>${L[0] ? `<p>${L[2] ? `<b>${mins(L[2])}</b> とりくんで、` : ''}${L[0]}問 解いて、${L[1]}問 正解。</p>${td.map(h => `<div class="hs"><b>${hm(h.t)}</b><span>${MODE[h.m]}${h.s ? `（${mins(h.s)}）` : ''}<small>${names(h)}</small></span><b>${h.k} / ${h.a}</b></div>`).join('')}` : '<p>今日はまだやっていないよ。</p>'}</section>
+${rep ? `<section data-rep="${esc(rep)}"><h3>LINEで知らせる</h3><p class="pv">${esc(rep)}</p>${lineB(rep)}<p class="sub">LINEがひらいたら、送る相手をえらんでね。パソコンでは「文をコピー」を使ってね。</p></section>` : ''}
+${tips.length ? `<section><h3>声かけのヒント</h3><ul class="tips">${tips.slice(0, 3).map(x => `<li>${x}</li>`).join('')}</ul></section>` : ''}
+<section><h3>この1週間</h3><p class="sub">7日のうち ${dn}日${wk ? `、あわせて${mins(wk)}` : ''}やったよ。緑＝正解、赤＝まちがい</p>${days.map(d => { const v = S.log[d] || [0, 0]; return `<div class="sj"><span>${+d.slice(5, 7)}/${+d.slice(8)}</span><div><i style="width:${v[1] / mx * 100}%;background:var(--grn)"></i><i style="width:${(v[0] - v[1]) / mx * 100}%;background:var(--red)"></i></div><span>${v[0]}問</span></div>`; }).join('')}</section>
+<section><h3>つまずいているところ</h3>${B.length ? B.slice(0, 5).map(([k, a]) => `<details><summary>${lab(k).join('　')}（${a.length}問）</summary>${a.map(i => card(i)).join('')}</details>`).join('') : '<p>まちがえたままの問題は、今はないよ。</p>'}</section>
+<section><h3>できるようになったところ</h3>${GD.length ? GD.slice(0, 5).map(([, id, k]) => `<div class="ans"><p class="sub">${lab(k).join('　')}</p><p>${fmt(Q[id].t)}</p></div>`).join('') : '<p class="sub">まちがえた問題に、別の日に正解すると、ここに出るよ。</p>'}</section>
+<section><h3>冒険の進みぐあい</h3><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="flex:none;width:96px;height:96px">${me(look())}</span><div style="flex:1"><b>${RANK[S.rk][0]}　Lv.${level(exp())}</b>　${ico(flame(k.run))} ${k.run}日連続${pbx()}</div></div>${stats(k)}
+<div style="margin-top:12px">${DATA.map(s => { const a = s.u.flatMap(u => u.ids), c = f => a.filter(i => S.r[i] && f(S.r[i].s)).length / a.length * 100; return `<div class="sj"><span>${s.n}</span><div><i style="width:${c(v => v >= 3)}%;background:var(--clr)"></i><i style="width:${c(v => v > 0 && v < 3)}%;background:var(--mid)"></i><i style="width:${c(v => v === 0)}%;background:var(--red)"></i></div><span>${a.filter(i => S.r[i]).length}/${a.length}</span></div>`; }).join('')}</div><p class="sub">右の数は、やった問題／全部の問題。金＝クリア（日をおいて、また正解できた）、水色＝とちゅう、赤＝まちがえたまま</p>
+${S.boss.length ? `<p style="margin-top:8px">ボス戦の最高は ${Math.max(...S.boss.map(b => b[1]))}点、前回は ${S.boss.at(-1)[1]}点</p>` : ''}</section>`;
+}
+$('#oc').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) { OY = +b.dataset.o; oya(); } });
+$('#tooya').onclick = () => go('oya'); $('#ob').onclick = () => go(SHIP ? 'home' : 'story');
+$('#story').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+
+// ---------- 記録をページのほうにも残す（Claudeのアカウントで開いたときだけ。本人のほかには見えない置き場所） ----------
+const pack = s => { const { cur, ...o } = s; return o; };
+const canon = v => Array.isArray(v) ? `[${v.map(canon)}]` : v && typeof v === 'object' ? `{${Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + canon(v[k]))}}` : JSON.stringify(v);
+// 2つの機械の記録を合わせる（どちらから合わせても同じになるように）
+function merge(a, b) {
+  const big = (x, y) => { const p = canon(x), q = canon(y); return p > q ? 1 : p < q ? -1 : 0; }, set = v => [v.exam, v.range, v.wear]; // ほかが同じときも、どちらの機械でも同じほうを選ぶ（書きあいを防ぐ）
+  const p = (v, w) => (v.t || 0) - (w.t || 0) || v.n - w.n || v.x - w.x || (v.d > w.d ? 1 : v.d < w.d ? -1 : 0) || w.s - v.s || big(v, w);
+  for (const i in b.r) if (!a.r[i] || p(b.r[i], a.r[i]) > 0) a.r[i] = b.r[i];
+  for (const d in b.log) { const x = a.log[d], y = b.log[d]; a.log[d] = !x || y[0] > x[0] ? y : y[0] === x[0] ? [x[0], Math.min(x[1], y[1]), Math.max(x[2], y[2])] : x; }
+  const key = v => v[2] || v[0] + '/' + v[1]; a.boss = [...new Map([...a.boss, ...b.boss].map(v => [key(v), v])).values()].sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0) || (x[2] || 0) - (y[2] || 0) || x[1] - y[1]).slice(-30);
+  const hs = new Map(a.hist.map(h => [h.t, h])); for (const h of b.hist) { const o = hs.get(h.t); if (!o || h.a > o.a || (h.a === o.a && (h.f > o.f || (h.f === o.f && (h.e > o.e || (h.e === o.e && (h.s > o.s || (h.s === o.s && big(h, o) > 0)))))))) hs.set(h.t, h); } a.hist = [...hs.values()].sort((x, y) => x.t - y.t).slice(-60);
+  a.own = [...new Set([...a.own, ...b.own])].sort(); a.pals = [...new Set([...a.pals, ...b.pals])].sort(); a.got = [...new Set([...a.got, ...b.got])].sort(); a.rk = Math.max(a.rk, b.rk); a.earn = Math.max(a.earn, b.earn);
+  for (const k of LAND) a.mat[k] = Math.max(a.mat[k], b.mat[k]); for (const i in b.gear) a.gear[i] = Math.max(a.gear[i] || 0, b.gear[i]); for (const p in a.nk) a.nk[p] = [...new Set([...a.nk[p], ...b.nk[p]])].sort().slice(0, 90);
+  if (b.mt > a.mt || (b.mt === a.mt && big(set(b), set(a)) > 0)) { a.exam = b.exam; a.range = b.range; a.wear = { ...b.wear }; a.mt = b.mt; }
+}
+let col = null, ready = false, busy = false, timer = 0; const sent = {};
+function later(ms = 1500) { if (!col || !ready) return; clearTimeout(timer); timer = setTimeout(push, ms); }
+async function push() {
+  if (!col || !ready) return; if (busy) return later(); busy = true;
+  for (const n of [1, 2, 3]) { const s = SHIPS[n]; if (!Object.keys(s.r).length) continue; const o = JSON.parse(JSON.stringify(pack(clean(s)))), j = canon(o); if (sent[n] === j || wrote > 5) continue; // 遊んでいないのに書きつづけることがないように、回数を止める
+    try { await col.doc('ship' + n).set(o); sent[n] = j; wrote++; NET = 'ok'; }
+    catch (e) { NET = 'ng'; if (e?.code === 'unavailable' || e?.code === 'resource_exhausted') setTimeout(later, 2e4 + Math.random() * 1e4); else col = null; break; } }
+  busy = false;
+}
+async function link() {
+  if (!window.claude?.use) { NET = 'ng'; return; }
+  const slow = setTimeout(() => { if (!ready) { NET = 'ng'; redraw(); } }, 1e4), off = () => { clearTimeout(slow); col = null; NET = 'ng'; redraw(); };
+  try {
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]), id = db && await user?.id(); if (!id) return off();
+    col = db.collection('data/users/' + id);
+    col.onSnapshot(q => {
+      for (const d of q.docs) { const n = +d.id.slice(4); if (!SHIPS[n] || d.metadata?.hasPendingWrites) continue; let o; try { o = clean(JSON.parse(JSON.stringify(d.data()))); } catch { continue; }
+        sent[n] = canon(pack(o)); merge(SHIPS[n], o); rankUp(SHIPS[n]); keepL(n); }
+      if (!q.metadata.fromCache) { clearTimeout(slow); ready = true; NET = 'ok'; later(300); } redraw();
+    }, off);
+  } catch { off(); }
+}
+// 記録が変わったら、見ている画面を描きなおす（問題を解いているとちゅうや、開いた解説はそのまま）
+function redraw() { const id = document.querySelector('main:not([hidden])')?.id, y = scrollY; if (id === 'pal' && S.pals.length && S.wear.hero) return go('home'); if (id === 'home') home(); else if (id === 'ships') ships(); else if (id === 'kiroku') kiroku(); else if (id === 'oya' && !$('#oc details[open]')) oya(); else return; scrollTo(0, y); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) { beat(G?.done ? 60 : 120); T0 = 0; if (G) save(); push(); } else { if (G) T0 = Date.now(); redraw(); } });
+
+// ---------- はじめる ----------
+$('#pcp').setAttribute('d', PB);
+$('#key').innerHTML = [[0, 'まだ'], [1, 'にがて'], [2, 'とちゅう'], [3, 'クリア']].map(([v, n]) => `<span><svg viewBox="-18 -18 36 36" aria-hidden="true"><g transform="scale(${v === 3 ? .74 : 1})">${dot(v)}</g></svg>${n}</span>`).join('');
+SHIPS = Object.fromEntries([1, 2, 3].map(n => { let s = clean({ r: {} }); try { const o = JSON.parse(localStorage.getItem(kf(n))); if (o && o.r) { s = clean(o); if (o.cur?.ids?.every(i => Q[i])) s.cur = o.cur; } } catch {} rankUp(s); NEWS.set(s, []); return [n, s]; }));
+S = SHIPS[1]; { let n = 0; try { n = +localStorage.getItem(SKEY); } catch {} if (SHIPS[n]) { board(n); go('home'); } else go('story'); }
+link();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+// 入試の星めぐり：理科の学習ページ（動画で見るページ。説明文とれんしゅう問題はなし）
+// id＝ページの名前、y＝学年、n＝題名、ids＝この項目に入るゲームの問題、note＝ひとこと（なくてもいい）
+// 動画のリンクは uta.js の表にある。あとから説明（body）やれんしゅう（ex）を足すこともできる（形は manabi3.js と同じ）
+// 合う動画がない問題は、どのページにも入れていない：ri1-24 X線、ri2-17 再生可能エネルギー、ri4-4 細胞のつくり、ri4-11 ルーペ、ri5-21 津波、ri6-1 台風と偏西風
+MANABI.push(
+  { id: 'ri-hikari', k: 'ri', y: 1, n: '光の進み方とレンズ', ids: ['ri2-3', 'ri2-8', 'ri2-11', 'ri2-22'] },
+  { id: 'ri-oto', k: 'ri', y: 1, n: '音の性質', ids: ['ri2-4', 'ri2-10', 'ri2-21'] },
+  { id: 'ri-bane', k: 'ri', y: 1, n: '力とばね', ids: ['ri2-12', 'ri2-18'] },
+  { id: 'ri-mitsudo', k: 'ri', y: 1, n: '密度と実験器具', ids: ['ri3-11', 'ri3-12', 'ri3-14'] },
+  { id: 'ri-kitai', k: 'ri', y: 1, n: '気体・水溶液・状態変化', ids: ['ri3-5', 'ri3-9', 'ri3-13', 'ri3-15', 'ri3-16'] },
+  { id: 'ri-shokubutsu', k: 'ri', y: 1, n: '植物のなかま', ids: ['ri4-12', 'ri4-13', 'ri4-14', 'ri4-15', 'ri4-16', 'ri4-17'], note: '<b>被子植物</b>は胚珠が子房につつまれている。<b>裸子植物</b>は子房がなく、胚珠がむき出し。' },
+  { id: 'ri-doubutsu', k: 'ri', y: 1, n: '動物のなかま', ids: ['ri4-9', 'ri4-18', 'ri4-19', 'ri4-20'] },
+  { id: 'ri-jishin', k: 'ri', y: 1, n: '地震', ids: ['ri5-1', 'ri5-2', 'ri5-6', 'ri5-10', 'ri5-11', 'ri5-13', 'ri5-14', 'ri5-20'] },
+  { id: 'ri-kazan', k: 'ri', y: 1, n: '火山と岩石', ids: ['ri5-3', 'ri5-5', 'ri5-19'] },
+  { id: 'ri-chisou', k: 'ri', y: 1, n: '地層と化石', ids: ['ri5-4', 'ri5-7', 'ri5-8', 'ri5-9', 'ri5-12', 'ri5-15', 'ri5-16', 'ri5-17', 'ri5-18'] },
+  { id: 'ri-kairo', k: 'ri', y: 2, n: '回路とオームの法則', ids: ['ri1-4', 'ri1-6', 'ri1-7', 'ri1-11', 'ri1-12', 'ri1-13', 'ri1-14', 'ri1-15', 'ri1-16', 'ri1-17', 'ri1-18'] },
+  { id: 'ri-denryoku', k: 'ri', y: 2, n: '電力と熱量', ids: ['ri1-5', 'ri1-9', 'ri1-19', 'ri1-20'] },
+  { id: 'ri-jikai', k: 'ri', y: 2, n: '磁界と電磁誘導', ids: ['ri1-1', 'ri1-2', 'ri1-3', 'ri1-10', 'ri1-21', 'ri1-23'] },
+  { id: 'ri-seidenki', k: 'ri', y: 2, n: '静電気と電子', ids: ['ri1-8', 'ri1-22'] },
+  { id: 'ri-bunkai', k: 'ri', y: 2, n: '分解と化学反応式', ids: ['ri3-6', 'ri3-7', 'ri3-23', 'ri3-24', 'ri3-27', 'ri3-28', 'ri3-29', 'ri3-31', 'ri3-32'] },
+  { id: 'ri-sanka', k: 'ri', y: 2, n: '酸化・還元と熱', ids: ['ri3-2', 'ri3-3', 'ri3-30', 'ri3-33'] },
+  { id: 'ri-shitsuryou', k: 'ri', y: 2, n: '化学変化と質量', ids: ['ri3-8', 'ri3-22', 'ri3-25', 'ri3-26'] },
+  { id: 'ri-hataraki', k: 'ri', y: 2, n: '植物のはたらき（光合成・蒸散）', ids: ['ri4-6', 'ri4-30', 'ri4-31'] },
+  { id: 'ri-shouka', k: 'ri', y: 2, n: '消化と呼吸', ids: ['ri4-7', 'ri4-26', 'ri4-27'] },
+  { id: 'ri-ketsueki', k: 'ri', y: 2, n: '血液と神経', ids: ['ri4-1', 'ri4-2', 'ri4-8', 'ri4-28', 'ri4-29'] },
+  { id: 'ri-atsuryoku', k: 'ri', y: 2, n: '圧力と大気圧', ids: ['ri2-1', 'ri2-20'] },
+  { id: 'ri-shitsudo', k: 'ri', y: 2, n: '湿度と雲', ids: ['ri6-3', 'ri6-10', 'ri6-19', 'ri6-20'] },
+  { id: 'ri-zensen', k: 'ri', y: 2, n: '前線と天気図', ids: ['ri6-2', 'ri6-16', 'ri6-17', 'ri6-18', 'ri6-26', 'ri6-27', 'ri6-28'] },
+  { id: 'ri-tenki', k: 'ri', y: 2, n: '日本の天気', ids: ['ri6-9', 'ri6-23', 'ri6-24', 'ri6-25'] },
+  { id: 'ri-undou', k: 'ri', y: 3, n: '運動と速さ', ids: ['ri2-2', 'ri2-7', 'ri2-14', 'ri2-19', 'ri2-23'] },
+  { id: 'ri-gouryoku', k: 'ri', y: 3, n: '力の合成と浮力', ids: ['ri2-6', 'ri2-13'] },
+  { id: 'ri-shigoto', k: 'ri', y: 3, n: '仕事とエネルギー', ids: ['ri2-5', 'ri2-9', 'ri2-15', 'ri2-16'] },
+  { id: 'ri-ion', k: 'ri', y: 3, n: 'イオンと電池', ids: ['ri3-1', 'ri3-17', 'ri3-18'] },
+  { id: 'ri-san', k: 'ri', y: 3, n: '酸とアルカリ', ids: ['ri3-4', 'ri3-10', 'ri3-19', 'ri3-20', 'ri3-21'] },
+  { id: 'ri-iden', k: 'ri', y: 3, n: '生殖と遺伝', ids: ['ri4-3', 'ri4-5', 'ri4-21', 'ri4-22', 'ri4-23', 'ri4-24'] },
+  { id: 'ri-seitai', k: 'ri', y: 3, n: '生態系', ids: ['ri4-10', 'ri4-25'] },
+  { id: 'ri-hoshi', k: 'ri', y: 3, n: '星と太陽の動き', ids: ['ri6-4', 'ri6-5', 'ri6-7', 'ri6-13'] },
+  { id: 'ri-tsuki', k: 'ri', y: 3, n: '月と金星', ids: ['ri6-6', 'ri6-8', 'ri6-11', 'ri6-21', 'ri6-22'] },
+  { id: 'ri-taiyoukei', k: 'ri', y: 3, n: '太陽系', ids: ['ri6-12', 'ri6-14', 'ri6-15'] }
+);
