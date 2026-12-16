@@ -66,7 +66,7 @@ h2{font-size:24px;line-height:1.3}h3{font-size:18px}
 .un .st{width:36px;height:36px;border-radius:11px;font-size:20px;margin:0;flex:none}
 .un span{flex:1}.un b{display:block;line-height:1.35}
 .dots{display:flex;gap:3px;flex:none!important}.dots i{width:5px;height:24px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
-.dots i::after{content:"";position:absolute;inset:auto 0 0;height:var(--h);background:var(--clr)}.dots i.x{background:var(--red)}
+.dots i::after{content:"";position:absolute;inset:auto 0 0;height:var(--h);background:var(--clr)}.dots i.x{background:var(--red)}.dots i.h::after{background:var(--go);opacity:.75}.hm{color:var(--go);font-weight:700;white-space:nowrap}.hm svg,#fb h3 .hs,.hmi{width:1.05em;height:1.05em;vertical-align:-.16em}.op.tj>i{background:transparent;border:2px dashed #8d93d6}.op.tj.on{border-color:var(--go)}.op.tj.on>i{background:var(--go);color:var(--goink);border:0}.op.tj.ok>i{background:var(--grn);border:0}.op.tj small{display:block;font-size:14px;font-weight:700;color:var(--sub)}#tq,.op.tj>span{word-break:auto-phrase}#les .tb th{white-space:nowrap}#les .tb th small{white-space:normal}#tq{font-size:17px;line-height:1.5;margin:0 0 12px;color:var(--go);font-weight:700}#tg:disabled{background:#3d4285;color:#dfe2ff;box-shadow:none;cursor:default}#tg{margin:4px 0 12px}
 .un .pb{flex:none;width:92px;height:18px;border-radius:8px;border:2px solid var(--line);background:var(--bg);display:flex;overflow:hidden}.pb i{height:100%}
 /* 問題 */
 #quiz{min-height:100%;display:flex;flex-direction:column}
@@ -106,10 +106,10 @@ h2{font-size:24px;line-height:1.3}h3{font-size:18px}
 .gr button.in2{background:#34399a;border-color:#7f86e8}.gr button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--goink);font-weight:800}
 .tp{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.tp button{min-height:46px;padding:6px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--sub);font-weight:700;font-size:15px;line-height:1.3;text-align:left}
 .tp button::before{content:"＋";margin-right:5px}.tp button[aria-pressed=true]{background:#34399a;border-color:#7f86e8;color:var(--ink)}.tp button[aria-pressed=true]::before{content:"✓"}
-.yr{font-weight:800;margin-top:14px}.fd{font-size:14px;font-weight:700;color:var(--sub)}
+#mod .sc{padding:14px 16px;margin-top:14px}#mod .sc small{font-size:16px;margin-top:2px}.yr{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;margin-top:14px}.yr button{min-height:44px;padding:4px 2px;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px}.fd{font-size:14px;font-weight:700;color:var(--sub)}
 .sl{display:grid;grid-template-columns:3em minmax(0,1fr) 4em;gap:10px;align-items:center;padding:5px 0;font-weight:700}.sl span:last-child{text-align:right;font-size:15px}
 select{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:inherit;font:700 16px/1.4 inherit;font-family:inherit;padding:6px 10px}
-section{margin-top:28px}section>h3{margin-bottom:6px}
+#sb details .tp button:not([aria-pressed=true]){background:#0b0e33}#sb details .tp button[aria-pressed=true]{background:#3f46b4;border-color:var(--go)}#sb details .yr{margin-top:2px}#sb details .tp+.yr{margin-top:8px}#sb summary b{float:right;font-size:15px;line-height:28px;color:var(--sub)}#sb summary b.on{color:var(--clr)}#sb details{padding-bottom:4px}#so{position:sticky;bottom:12px}#so:disabled{background:#3d4285;color:#dfe2ff;box-shadow:none;cursor:default}section{margin-top:28px}section>h3{margin-bottom:6px}
 textarea{width:100%;height:84px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:10px;font-size:16px}
 input[type=date]{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:6px 12px;font-size:16px}
 /* 冒険 */
@@ -118,6 +118,7 @@ input[type=date]{min-height:48px;border-radius:12px;border:2px solid var(--line)
 #story>svg{display:block;width:100%;height:100%;max-height:68vh}
 #story .in{max-width:560px;padding-top:6px}#story p{word-break:auto-phrase;font-size:19px;line-height:1.75;font-weight:700}#story .go{margin:18px 0 6px}
 .lk{display:block;margin:6px auto 0;min-height:44px;padding:6px 10px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#od{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;padding:8px 14px;margin-top:14px;border-radius:9px;background:#12153f;border:2px solid #6a70b8;line-height:1.35}#od>span{flex:1}#od b{display:block}#od small{display:block;font-size:14px;font-weight:700;color:var(--sub);word-break:auto-phrase}#od i{flex:none;width:54px;height:30px;border-radius:15px;background:#3d4285;position:relative}#od i::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff}#od[aria-pressed=true]{border-color:var(--go);background:#34399a}#od[aria-pressed=true] i{background:var(--go)}#od[aria-pressed=true] i::after{left:28px;background:var(--goink)}#od[aria-pressed=true] small{color:var(--ink)}
 #me{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 14px 8px 6px;border-radius:18px;background:var(--card);border:2px solid var(--line);margin-top:12px}
 #me>svg{flex:none;width:104px;height:104px}#me>span{flex:1}#me b{font-size:21px;line-height:1.25;display:block}#me em{font-style:normal;font-size:17px;color:var(--mid);margin-left:8px}#me .tt{color:var(--clr)}
 .ic{width:1.3em;height:1.3em;vertical-align:-.28em;overflow:visible}
@@ -234,6 +235,7 @@ details{border:2px solid var(--line);border-radius:16px;background:var(--card);p
   </div>
   <div class="in">
     <button class="go" id="today"></button>
+    <button id="od" aria-pressed="false"></button>
     <button class="sb" id="resume" style="width:100%;margin-top:14px" hidden>さっきの続きから</button>
     <button id="sk" title="冒険の記録"></button>
     <button id="me" title="工房・自分の部屋"></button>
@@ -252,6 +254,11 @@ details{border:2px solid var(--line);border-radius:16px;background:var(--card);p
 <main id="pal" hidden>
   <div class="top"><div><h2>旅のしたく</h2></div></div>
   <div class="in"><div id="pg"></div><button class="go" id="pb"></button></div>
+</main>
+
+<main id="mod" hidden>
+  <div class="top"><div><h2>どっちで使う？</h2></div></div>
+  <div class="in"><p>どちらも、あとから「出題範囲」でいつでも変えられるよ。</p><button class="sc" data-md="t"><span><b>定期テストモード</b><small>テスト範囲の単元だけをえらんで、練習する。中1・中2の人や、テスト前におすすめ</small></span></button><button class="sc" data-md="j"><span><b>受験モード</b><small>習ったところまでを全部、くり返し復習する。入試にむけて勉強する人におすすめ</small></span></button></div>
 </main>
 
 <main id="shop" hidden>
@@ -321,8 +328,12 @@ details{border:2px solid var(--line);border-radius:16px;background:var(--card);p
 <script src="manabi2.js"></script>
 <script src="manabi3.js"></script>
 <script src="rika.js"></script>
+<script src="q7.js"></script>
+<script src="q8.js"></script>
+<script src="tangen.js"></script>
 <script src="uta.js"></script>
 <script src="steps.js"></script>
+<script src="tejun.js"></script>
 <script src="bouken.js"></script>
 <script src="enomap.js"></script>
 <script src="tabi.js"></script>
@@ -341,6 +352,7 @@ DATA.forEach((s, si) => s.u.forEach((u, ui) => { u.ids = u.q.map((q, qi) => { co
 // 記録  r[id] = {s:正解の段 0〜3, d:次に出す日, n:答えた数, x:まちがえた数}
 //   t＝さいごに答えた時刻、p＝コインをもらった日、w＝「1歩ずつ解く」で、はじめにつまずいた段（1から。つまずかなければ消す）
 // ロケット（プレイヤー）ごとに分けて残す。1号は、前からの置き場所（nyushi_v1）をそのまま使う
+// hf＝手順をえらぶ問題の記録 {番号: s, d, n, x, t, p}（形は r と同じ。s が1以上で半マル）
 // got＝もらった実績・ごほうび、earn＝今までにもらったコイン、own＝交換したもの、pals＝仲間になった相棒、wear＝身につけているもの、rk＝今までで一番上のランク、hist＝やったことの記録、mt＝設定を変えた時刻
 // mat＝今までに集めた素材（教科ごと）、gear＝作った装備の段階、nk＝相棒といっしょに勉強した日
 const kf = n => n === 1 ? KEY : KEY + '_' + n;
@@ -349,46 +361,74 @@ const keepL = n => { try { localStorage.setItem(kf(n), JSON.stringify(SHIPS[n]))
 const save = () => { if (SHIP) keepL(SHIP); wrote = 0; later(); };
 const WAIT = [1, 3, 7];
 
-// 出題範囲  range.all = ここまで習った学期（1〜9）、range.sub[教科] = その教科だけ別の学期にするとき、range.sh = 社会でえらんだ単元（null なら学期の目安どおり）
-const okT = v => Number.isInteger(v) && v >= 1 && v <= 9;
+// 出題範囲。モード（S.md）は2つ：'t'＝定期テスト（S.tu にえらんだ単元だけ。S.td＝テストの日）、それ以外＝受験（S.range）
+//   range.all = ここまで習った学期（1〜9）、range.sub[教科] = その教科だけ別の学期にするとき、range.un[教科] = その教科を単元でえらんだとき、range.sh = 社会でえらんだ単元（null なら学期の目安どおり）
+// 単元の表は tangen.js（TAN、UOF）
+const okT = v => Number.isInteger(v) && v >= 1 && v <= 9, TK = Object.fromEntries(DATA.map(s => [s.k, TAN.filter(u => u.k === s.k)])), inT = (a, k) => TAN.filter(u => (!k || u.k === k) && a.includes(u.id)).map(u => u.id);
 const topT = v => TOPIC.filter(x => x[3] <= v).map(x => x[0]);
 const fixR = o => ({ all: okT(o?.all) ? o.all : 9, sub: Object.fromEntries(DATA.filter(s => s.k !== 'sh' && okT(o?.sub?.[s.k])).map(s => [s.k, o.sub[s.k]])),
+  un: Object.fromEntries(DATA.filter(s => s.k !== 'sh' && Array.isArray(o?.un?.[s.k])).map(s => [s.k, inT(o.un[s.k], s.k)])),
   sh: Array.isArray(o?.sh) ? TOPIC.map(x => x[0]).filter(x => o.sh.includes(x)) : okT(o?.sub?.sh) ? topT(o.sub.sh) : null });
-const upto = si => S.range.sub[DATA[si].k] || S.range.all;
+const teiki = () => S.md === 't', upto = si => S.range.sub[DATA[si].k] || S.range.all;
 const shOn = () => S.range.sh || topT(S.range.all);
-const act = ids => { const on = shOn(); return ids.filter(i => Q[i].p ? on.includes(Q[i].p) : Q[i].g <= upto(Q[i].si)); }; // 範囲の中の問題だけ（印が0の問題は、いつも入る）
-const tuned = () => S.range.sh || Object.keys(S.range.sub).length, uname = q => q.p ? TOPIC.find(x => x[0] === q.p)[2] : DATA[q.si].u[q.ui].n;
+const onU = k => teiki() ? inT(S.tu, k) : k === 'sh' ? shOn() : S.range.un[k] || TK[k].filter(u => u.t <= upto(DATA.findIndex(s => s.k === k))).map(u => u.id); // いま✓がついている単元
+const act = ids => { if (teiki()) { const on = new Set(S.tu); return ids.filter(i => on.has(UOF[i])); } const on = shOn(), un = S.range.un;
+  return ids.filter(i => { const q = Q[i], k = DATA[q.si].k; return q.p ? on.includes(q.p) : un[k] ? un[k].includes(UOF[i]) : q.g <= upto(q.si); }); }; // 範囲の中の問題だけ（印が0の問題は、単元でえらんでいなければ、いつも入る）
+// おでかけモード：計算がいる問題（tangen.js の KEI）を出さない。範囲や星の色は変えないで、出す問題をえらぶときだけ使う。この機械だけの設定
+let OD = false; try { OD = localStorage.getItem('nyushi_odekake') === '1'; } catch {}
+// 計算がいる問題でも、手順カード（tejun.js）があるものは「解く順番をえらぶ問題」にして出す。te(番号)＝いまその形で出すか、rq(番号)＝その形の記録
+const te = i => OD && TEJUN[i], rq = i => te(i) ? S.hf[i] : S.r[i], half = i => S.hf[i]?.s > 0 && !(S.r[i]?.s > 0); // half＝手順はできて、計算ではまだ正解していない（半マル）
+const play = ids => OD ? act(ids).filter(i => !KEI.has(i) || TEJUN[i]) : act(ids), setOD = v => { OD = v; try { localStorage.setItem('nyushi_odekake', v ? '1' : '0'); } catch {} };
+const tuned = () => S.range.sh || Object.keys(S.range.sub).length || Object.keys(S.range.un).length, uname = q => q.p ? TOPIC.find(x => x[0] === q.p)[2] : DATA[q.si].u[q.ui].n;
+const hani = () => teiki() ? `定期テスト（${S.tu.length}単元）` : `${tn(S.range.all)}${tuned() ? '（教科で調整）' : ''}`, narrow = () => teiki() || S.range.all < 9 || tuned(), leftD = d => d ? Math.round((new Date(d + 'T00:00') - new Date(day() + 'T00:00')) / 864e5) : -1;
 const tn = v => v === 9 ? '全部' : `中${Math.ceil(v / 3)}の${(v - 1) % 3 + 1}学期まで`;
 function mark(id, ok) {
   const t = day(), r = S.r[id] || (S.r[id] = { s: -1, d: t, n: 0, x: 0 }), first = r.n === 0; let c = 0;
   if (ok && r.p !== t) { c = r.x > 0 && r.s < 3 ? 20 : 10; r.p = t; S.earn += c; const k = DATA[Q[id].si].k, m = c > 10 ? 3 : 1; S.mat[k] += m; if (G) { G.mats ||= {}; G.mats[k] = (G.mats[k] || 0) + m; G.mn = [k, m]; } } // コイン：同じ問題は1日1回まで
-  r.t = Date.now(); r.n++; const L = S.log[t] || (S.log[t] = [0, 0, 0]); L[0]++;
-  if (L[0] >= DAYQ) { const a = S.nk[palOf()]; if (a && !a.includes(t)) a.push(t); } if (L[0] === DAYQ && G) G.bonus = 1; // 1日ぶんできたら、なかよし度が1ふえて、素材のおまけ
-  if (ok) { L[1]++;
-    if (first) { r.s = 2; r.d = day(7); }                       // はじめてで正解 → 1週間後にもう1回
+  r.t = Date.now(); r.n++; tally(ok);
+  if (ok) {
+    if (first && RULE[id]) { r.s = 1; r.d = day(1); }            // まちがえやすいルールは、はじめて正解しても、あした・3日後…とまた出す
+    else if (first) { r.s = 2; r.d = day(7); }                       // はじめてで正解 → 1週間後にもう1回
     else if (r.s < 3 && r.d <= t) { r.s++; r.d = day(WAIT[r.s] || 0); } // 出す日に正解 → 1段あがる
-  } else { r.x++; r.s = 0; r.d = day(1); }                      // まちがい → あしたまた出す
+  } else { if (RULE[id]) for (const i of nakama(id)) { const v = S.r[i]; if (v && v.s > 0 && v.s < 3 && v.d > day(1)) { v.d = day(1); v.t = Date.now(); } } // 同じ仲間の問題も、あしたまた確かめる
+    r.x++; r.s = 0; r.d = day(1); }                             // まちがい → あしたまた出す
   return c;
 }
-const isDue = id => { const r = S.r[id]; return r && r.s < 3 && r.d <= day(); };
+// 今日の数（log）にたす
+function tally(ok) { const t = day(), L = S.log[t] || (S.log[t] = [0, 0, 0]); L[0]++; if (ok) L[1]++;
+  if (L[0] >= DAYQ) { const a = S.nk[palOf()]; if (a && !a.includes(t)) a.push(t); } if (L[0] === DAYQ && G) G.bonus = 1; } // 1日ぶんできたら、なかよし度が1ふえて、素材のおまけ
+// 手順の問題の記録。いつもの記録（S.r）にはさわらない。コインは半分の5（1日1回）、素材はなし
+function markT(id, ok) {
+  const t = day(), r = S.hf[id] || (S.hf[id] = { s: 0, d: t, n: 0, x: 0 }); let c = 0;
+  if (ok && r.p !== t) { c = 5; r.p = t; S.earn += c; }
+  r.t = Date.now(); r.n++; tally(ok);
+  if (!ok) { r.x++; r.s = 0; r.d = day(1); } else if (r.s < 3 && r.d <= t) { r.s++; r.d = day([0, 7, 14, 30][r.s]); }
+  return c;
+}
+// ---------- しつこく出す問題（まちがえやすいルール。q8.js の RULE） ----------
+// 1回で合っても、日をおいて3回正解するまで「クリア」にしない。まちがえたら、その場で似た問題を1問足して、仲間の問題も早めに出す。10問の中に3問まぜる
+const nakama = id => Object.keys(RULE).filter(i => RULE[i] === RULE[id] && i !== id);
+const isDue = id => { const r = rq(id); return r && r.s < 3 && r.d <= day(); };
 const st = all => { // 0まだ 1にがて 2とちゅう 3クリア 4範囲の外
-  const ids = act(all); if (!ids.length) return 4; const a = ids.map(i => S.r[i]); if (a.every(r => !r)) return 0;
+  const ids = act(all); if (!ids.length) return 4; const a = ids.map(i => S.r[i]); if (a.every(r => !r)) return ids.some(half) ? 2 : 0;
   if (a.every(r => r && r.s >= 3)) return 3; const b = a.filter(r => r && r.s === 0).length; return b >= 2 && b >= a.filter(Boolean).length * .3 ? 1 : 2; };
 const MK = ['?', '!', '…', '★', ''], NM = ['まだ', 'にがて', 'とちゅう', 'クリア', '範囲の外'];
 
 // 出す問題をえらぶ
 function pick(ids, n) {
-  const due = shuf(ids.filter(isDue)).sort((a, b) => S.r[a].s - S.r[b].s || (S.r[a].d < S.r[b].d ? -1 : 1)).slice(0, n);
-  const out = [...due], nw = shuf(ids.filter(i => !S.r[i]));
+  const all = shuf(ids.filter(isDue)).sort((a, b) => rq(a).s - rq(b).s || (rq(a).d < rq(b).d ? -1 : 1)), ord = Object.keys(RN), nwA = shuf(ids.filter(i => !rq(i)));
+  // ルールの問題：復習の日がきたものを3問まで先に。3問にたりなければ、まだの問題を仲間の順に足す
+  const ru = n < 10 ? [] : all.filter(i => RULE[i]).slice(0, 3); if (n >= 10) ru.push(...nwA.filter(i => RULE[i]).sort((a, b) => ord.indexOf(RULE[a]) - ord.indexOf(RULE[b])).slice(0, 3 - ru.length));
+  const due = [...all.filter(i => !ru.includes(i) && !RULE[i]), ...all.filter(i => !ru.includes(i) && RULE[i])].slice(0, n - ru.length), out = shuf([...ru, ...due]), nw = [...nwA.filter(i => !RULE[i]), ...(new Set(ids.map(i => Q[i].si)).size < 2 ? nwA.filter(i => RULE[i] && !ru.includes(i)) : [])];
   while (out.length < n && nw.length) { // 新しい問題は、5教科がかたよらないように
     const c = DATA.map((_, i) => out.filter(x => Q[x].si === i).length);
     nw.sort((a, b) => c[Q[a].si] - c[Q[b].si]); out.push(nw.shift()); }
   return out;
 }
-const rest = (ids, out, n) => { const o = ids.filter(i => !out.includes(i)); return [...out, ...shuf(o).sort((a, b) => (S.r[a]?.s ?? 0) - (S.r[b]?.s ?? 0)).slice(0, n - out.length)]; };
+const rest = (ids, out, n) => { const o = ids.filter(i => !out.includes(i)); return [...out, ...shuf(o).sort((a, b) => (rq(a)?.s ?? 0) - (rq(b)?.s ?? 0)).slice(0, n - out.length)]; };
 
 const BG = (el, k) => $(el).style.setProperty('--bgi', `url(e/b_${k}.webp)`);
-function go(id) { if (id === 'home' && !(S.pals.length && S.wear.hero)) id = 'pal'; for (const m of document.querySelectorAll('main')) m.hidden = m.id !== id; scrollTo(0, 0); if (id === 'home') home(); if (id === 'rev') rev(); if (id === 'set') setting(); if (id === 'man') manabi(); if (id === 'story') story(); if (id === 'ships') ships(); if (id === 'shop') shop(); if (id === 'pal') { PK = palOf(); HK = S.wear.hero || ''; BG('#pal', 'room'); palS(); } if (id === 'oya') oya(); if (id === 'kiroku') kiroku(); }
+function go(id) { if (id === 'home' && !(S.pals.length && S.wear.hero)) id = 'pal'; for (const m of document.querySelectorAll('main')) m.hidden = m.id !== id; scrollTo(0, 0); if (id === 'home') home(); if (id === 'rev') rev(); if (id === 'set') setting(1); if (id === 'man') manabi(); if (id === 'story') story(); if (id === 'ships') ships(); if (id === 'shop') shop(); if (id === 'pal') { PK = palOf(); HK = S.wear.hero || ''; BG('#pal', 'room'); palS(); } if (id === 'oya') oya(); if (id === 'kiroku') kiroku(); }
 
 // ---------- 星図（教科＝星座、単元＝星） ----------
 const POS = [[80, 70], [320, 70], [80, 246], [320, 246], [200, 354]];
@@ -417,55 +457,60 @@ ${p.map(([a, b], j) => `<g transform="translate(${a} ${b})">${dot(vs[j])}</g>`).
   const k = streak(), td = S.log[day()]?.[0] || 0;
   $('#fl').innerHTML = `<svg viewBox="-26 -32 52 62" aria-hidden="true">${flame(k.run)}</svg><b>${k.run}</b>日連続`; $('#fl').className = k.today ? '' : 'off';
   $('#cc').innerHTML = `${COIN} ${coins()}`; $('#toshop').textContent = room() ? '相棒をむかえる！' : goal()?.n === 0 ? '工房（作れるよ！）' : '工房・部屋';
-  meCard(k); const P = act(ALL), a = pick(P, 10), d = a.filter(i => S.r[i]).length, dAll = P.filter(isDue).length;
-  $('#today').innerHTML = a.length ? `今日の${a.length}問<small>${d ? `復習 ${d}問` : ''}${d && d < a.length ? '・' : ''}${d < a.length ? `新しい問題 ${a.length - d}問` : ''}</small>` : '好きな10問<small>今日の復習はおわり！</small>';
-  $('#today').onclick = () => start(a.length ? a : rest(P, [], 10), 'day');
-  $('#rg').innerHTML = `出題範囲<b>${tn(S.range.all)}${tuned() ? '（教科で調整）' : ''}</b>`;
+  meCard(k); const P = play(ALL), a = pick(P, 10), d = a.filter(rq).length, dAll = P.filter(isDue).length;
+  $('#today').innerHTML = a.length ? `今日の${a.length}問<small>${d ? `復習 ${d}問` : ''}${d && d < a.length ? '・' : ''}${d < a.length ? `新しい問題 ${a.length - d}問` : ''}</small>` : `好きな${Math.min(10, P.length)}問<small>今日の復習はおわり！</small>`;
+  $('#today').onclick = () => start(a.length ? a : rest(P, [], 10), 'day'); if (!P.length) { $('#today').innerHTML = `${teiki() ? 'テスト範囲' : '出題範囲'}をえらぶ<small>練習する単元に ✓をつけよう</small>`; $('#today').onclick = () => go('set'); if (act(ALL).length) { $('#today').innerHTML = 'この範囲は計算の問題だけ<small>おすと、おでかけモードをオフにするよ</small>'; $('#today').onclick = () => $('#od').click(); } }
+  $('#od').ariaPressed = String(OD); $('#od').innerHTML = `<span><b>おでかけモード</b><small>${OD ? `計算のいらない ${P.length}問から出すよ` : '計算のいらない問題だけにする'}</small></span><i aria-hidden="true"></i>`;
+  $('#rg').innerHTML = `出題範囲<b>${hani()}</b>`;
   const L = S.log[day()];
   $('#note').textContent = !saved ? 'この画面では記録を残せないみたい。別のブラウザで開いてみてね。' : dAll > 10 ? `復習を待っている問題が ${dAll}問あるよ。1回10問ずつで大丈夫。` : L ? `今日は ${L[0]}問 解いて、${L[1]}問 正解。` : 'まちがえた問題は、1日後・3日後・1週間後にまた出るよ。';
-  $('#resume').hidden = !(S.cur && S.cur.d === day() && S.cur.i < S.cur.ids.length);
-  const n = S.exam ? Math.round((new Date(S.exam + 'T00:00') - new Date(day() + 'T00:00')) / 864e5) : -1;
-  $('#cd').textContent = n > 0 ? `入試まで ${n}日` : n === 0 && S.exam ? '今日が本番！' : '入試の日を入れる';
+  $('#resume').hidden = !(S.cur && S.cur.d === day() && S.cur.i < S.cur.ids.length && !(OD && S.cur.ids.slice(S.cur.i).some(i => KEI.has(i) && !(TEJUN[i] && S.cur.mode !== 'boss'))));
+  const n = leftD(teiki() ? S.td : S.exam);
+  $('#cd').textContent = teiki() ? (n > 0 ? `テストまで ${n}日` : n === 0 ? '今日がテスト！' : 'テストの日を入れる') : n > 0 ? `入試まで ${n}日` : n === 0 && S.exam ? '今日が本番！' : '入試の日を入れる';
 }
 const tap = e => { const g = e.target.closest('g[role=button]'); if (!g || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); e.stopPropagation(); g.id === 'tk' ? bossIntro() : isle(+g.dataset.i); };
+$('#od').onclick = () => { setOD(!OD); const y = scrollY; home(); scrollTo(0, y); };
 $('#map').addEventListener('click', tap); $('#map').addEventListener('keydown', tap);
 
 // ---------- 星座（単元の一覧） ----------
 // 問題が多い単元は、1問ずつの目もりのかわりに1本の棒（金＝クリア、水色＝とちゅう、赤＝まちがえたまま）
 const pbar = a => `<span class="pb" aria-hidden="true">${[[v => v >= 3, '--clr'], [v => v > 0 && v < 3, '--mid'], [v => v === 0, '--red']].map(([f, c]) => `<i style="width:${a.filter(i => S.r[i] && f(S.r[i].s)).length / a.length * 100}%;background:var(${c})"></i>`).join('')}</span>`;
 let IS = 0;
-function isle(i) { IS = i; const s = DATA[i], ids = act(s.u.flatMap(u => u.ids));
+function isle(i) { IS = i; const s = DATA[i], ids = play(s.u.flatMap(u => u.ids)), kz = OD && !ids.length && act(s.u.flatMap(u => u.ids)).length;
   $('#it').textContent = s.n + 'の星座'; BG('#ib', s.k); $('#ib').innerHTML = `<svg viewBox="-130 -226 260 226">${palS1(look(), 'i', -62, -4, 118)}${heroS(look(), 'i', 36, -8, 190)}</svg>`; const p = pick(ids, 10), l = rest(ids, p, 10), v9 = upto(i);
-  $('#iall').innerHTML = `${l.length ? `${s.n}をまぜて${l.length}問` : 'いまは範囲に入っていないよ'}<small>${!l.length ? '出題範囲で単元をえらんでね' : s.k === 'sh' && S.range.sh ? 'えらんだ単元から出るよ' : v9 < 9 ? tn(v9) + 'の範囲から出るよ' : '復習の日がきた問題から出るよ'}</small>`; $('#iall').onclick = () => l.length ? start(l, 'isle') : go('set');
-  $('#ul').innerHTML = s.u.map((u, j) => { const v = st(u.ids), a = act(u.ids), w = a.length > 12 ? 3 : 5; return `<button class="un" data-u="${j}"${v === 4 ? ' disabled' : ''}><i class="st s${v}">${MK[v]}</i><span><b>${u.n}</b><small class="sub">${NM[v]}${v === 4 ? '' : `・${a.length}問`}</small></span>${a.length > 15 ? pbar(a) : `<span class="dots" style="gap:${w > 3 ? 3 : 2}px" aria-hidden="true">${a.map(x => { const r = S.r[x]; return `<i class="${r && r.s === 0 ? 'x' : ''}" style="width:${w}px;--h:${r ? Math.max(0, r.s) * 33.4 : 0}%"></i>`; }).join('')}</span>`}</button>`; }).join('');
+  $('#iall').innerHTML = `${l.length ? `${s.n}をまぜて${l.length}問` : kz ? 'おでかけモードで出せる問題がないよ' : 'いまは範囲に入っていないよ'}<small>${kz ? '地図の画面でオフにすると出るよ' : !l.length ? '出題範囲で単元をえらんでね' : teiki() ? 'テスト範囲から出るよ' : S.range.un[s.k] || s.k === 'sh' && S.range.sh ? 'えらんだ単元から出るよ' : v9 < 9 ? tn(v9) + 'の範囲から出るよ' : '復習の日がきた問題から出るよ'}</small>`; $('#iall').onclick = () => l.length ? start(l, 'isle') : go(kz ? 'home' : 'set');
+  $('#ul').innerHTML = (teiki() ? TK[s.k].filter(u => S.tu.includes(u.id)) : s.u).map((u, j) => { const v = st(u.ids), a = act(u.ids), w = a.length > 12 ? 3 : 5, pn = play(u.ids).length, hn = a.filter(half).length; return `<button class="un" data-u="${u.id || j}"${v === 4 || !pn ? ' disabled' : ''}><i class="st s${v}">${MK[v]}</i><span><b>${u.n}</b><small class="sub">${NM[v]}${v === 4 ? '' : !pn ? '・計算の問題だけ' : pn < a.length ? `・おでかけ ${pn}問` : `・${a.length}問`}${v !== 4 && hn ? `<br><span class="hm">${HM} 半マル ${hn}問</span>` : ''}</small></span>${a.length > 15 ? pbar(a) : `<span class="dots" style="gap:${w > 3 ? 3 : 2}px" aria-hidden="true">${a.map(x => { const r = S.r[x]; const hf = half(x); return `<i class="${hf ? 'h' : r && r.s === 0 ? 'x' : ''}" style="width:${w}px;--h:${hf ? 50 : r ? Math.max(0, r.s) * 33.4 : 0}%"></i>`; }).join('')}</span>`}</button>`; }).join('');
   go('isle'); }
 $('#ul').onclick = e => { const b = e.target.closest('[data-u]'); if (b) unit(IS, b.dataset.u); };
-const unit = (i, j) => { const ids = act(DATA[i].u[j].ids); IS = +i; if (ids.length) start(shuf(rest(ids, pick(ids, 10), 10)), 'unit'); }; // 1回は10問まで
+const unit = (i, j) => { const ids = play((DATA[i].u[j] || TAN.find(u => u.id === j)).ids); IS = +i; if (ids.length) start(shuf(rest(ids, pick(ids, 10), 10)), 'unit'); }; // 1回は10問まで
 
 // ---------- 問題 ----------
 let G = null, tick = 0;
-const LIMIT = 480;
-function start(ids, mode) { G = { ids: [...ids], i: 0, mode, d: day(), log: [], base: ids.length, si: IS, t: Date.now(), coin: 0, sec: 0, pw: power(), lv: level(exp()), cb: 0, hit: 0, gz: 0, hl: 3, hn: 0 }; if (mode === 'boss') G.end = Date.now() + LIMIT * 1e3; keep(); go('quiz'); show(); }
-const keep = () => { S.cur = G && G.mode !== 'boss' && G.i < G.ids.length ? G : null; save(); };
+// ボス戦の時間：「じっくり」は制限なし。「チャレンジ」は、1問ごとの秒数をたした時間（G.lim＝のこりミリ秒。画面を見ている間だけへる）
+const SEC = { su: 90, ri: 45 }, secs = ids => ids.reduce((t, i) => t + (SEC[DATA[Q[i].si].k] || 30), 0); let CT = 0;
+function start(ids, mode, lim = null) { G = { ids: [...ids], i: 0, mode, d: day(), log: [], base: ids.length, si: IS, t: Date.now(), coin: 0, sec: 0, pw: power(), lv: level(exp()), cb: 0, hit: 0, gz: 0, hl: 3, hn: 0 }; if (lim) G.lim = lim * 1e3; CT = 0; keep(); go('quiz'); show(); }
+const keep = () => { S.cur = G && G.i < G.ids.length ? G : null; save(); };
+const hold = () => { const d = G.done; if (d) G.i++; keep(); if (d) G.i--; }; // 答えたあとにとじたときは、次の問題から続けられるようにする
 function show() {
   const q = Q[G.ids[G.i]], again = G.i >= G.base; G.o = shuf([0, 1, 2, 3]); G.done = false; G.sp = 0; G.cut = []; T0 = Date.now();
   $('#bar i').style.width = G.i / G.ids.length * 100 + '%'; $('#cnt').textContent = `${G.i + 1} / ${G.ids.length}`;
   $('#ql').textContent = `${DATA[q.si].n}　${uname(q)}${again ? '　もう一回！' : ''}`;
   BG('#quiz', DATA[q.si].k); preW(look(), [DATA[q.si].k, DATA[Q[G.ids[G.i + 1]]?.si ?? q.si].k]); $('#q').innerHTML = fmt(q.t); $('#fig').innerHTML = q.f || '';
-  $('#ops').innerHTML = G.o.map((c, k) => `<button class="op" data-c="${c}"><i>${ABC[k]}</i><span>${fmt(q.c[c])}</span></button>`).join('');
+  const T = te(q.id), bsT = T && G.mode !== 'boss'; G.te = bsT ? 1 : 0; G.tp = []; if (bsT) { G.o = shuf([...T.s, T.d].map((_, i) => i)); cards(); } else $('#ops').innerHTML = G.o.map((c, k) => `<button class="op" data-c="${c}"><i>${ABC[k]}</i><span>${fmt(q.c[c])}</span></button>`).join('');
   $('#fb').hidden = true; $('#dk').hidden = $('#ops').hidden = false; clearInterval(tick); G.st = null; $('#stp').hidden = true;
-  const kz = ['su', 'ri'].includes(DATA[q.si].k), on1 = !!STEP[q.id] && G.mode !== 'boss'; $('#mt').hidden = !kz; $('#sb1').hidden = !on1; $('#tl').hidden = !kz && !on1; if (!kz) $('#mm').hidden = true; else memoOn($('#mm'), MEMO, $('#mt')); $('#mm').wipe?.();
-  if (G.mode === 'boss') { clock(); tick = setInterval(clock, 500); } if (G.i === 0) HPW = 0; batt(opening(q), 0, { came: !G.i || Q[G.ids[G.i - 1]].si !== q.si });
+  const kz = !G.te && ['su', 'ri'].includes(DATA[q.si].k), on1 = !G.te && !!STEP[q.id] && G.mode !== 'boss'; $('#mt').hidden = !kz; $('#sb1').hidden = !on1; $('#tl').hidden = !kz && !on1; if (!kz) $('#mm').hidden = true; else memoOn($('#mm'), MEMO, $('#mt')); $('#mm').wipe?.();
+  if (G.lim != null) { clock(); tick = setInterval(clock, 500); } if (G.i === 0) HPW = 0; batt(opening(q), 0, { came: !G.i || Q[G.ids[G.i - 1]].si !== q.si });
   scrollTo(0, 0);
 }
 // 影とのバトル。ふつうの問題は、全部正解できるまでくり返すので、かならずおいはらえる。
 // ボスは、正解16回ぶん（問題の8割）で光にもどる。ひっさつわざは、正解4回でたまって、2回ぶんきく。ヒントは3回まで（点は半分）
+const HIKI = ['', '1ぴき', '2ひき', '3びき', '4ひき', '5ひき'], lands = ids => LAND.filter(k => ids.some(i => DATA[Q[i].si].k === k));
 const need = g => Math.ceil(g.base * .8), lit = g => g.mode === 'boss' && g.hit >= need(g), foe = q => G.mode === 'boss' ? `${DATA[q.si].n}の影` : `${DATA[q.si].n}の影`, GZ = 4;
 const left = () => G.mode === 'boss' ? Math.max(0, 1 - G.hit / need(G)) : new Set(G.ids.slice(G.i + (G.done ? 1 : 0))).size / new Set(G.ids).size;
 const force = () => 8 + level(exp()) * 2; // 光の力。レベルが上がるとふえる
 let HPW = 0;
 function opening(q) {
-  if (G.mode === 'boss') return G.i === 0 ? `5ひきの影が あらわれた！ まずは ${foe(q)}！` : lit(G) ? 'のこりの問題で、実力を ためそう！' : G.gz >= GZ ? 'ひっさつわざが 使えるよ！' : DATA[q.si] !== DATA[Q[G.ids[G.i - 1]].si] ? `つぎは ${foe(q)}！` : left() <= .3 ? '影の星が、強く 光っている！' : 'どうする？';
+  if (G.mode === 'boss') return G.i === 0 ? `${HIKI[lands(G.ids).length]}の影が あらわれた！ まずは ${foe(q)}！` : lit(G) ? 'のこりの問題で、実力を ためそう！' : G.gz >= GZ ? 'ひっさつわざが 使えるよ！' : DATA[q.si] !== DATA[Q[G.ids[G.i - 1]].si] ? `つぎは ${foe(q)}！` : left() <= .3 ? '影の星が、強く 光っている！' : 'どうする？';
   const p = G.i && Q[G.ids[G.i - 1]]; if (G.i >= G.base && G.i) return `${foe(q)}が もどってきた！ こんどこそ！`;
   return !p || p.si !== q.si ? `${foe(q)}が あらわれた！` : left() <= .3 ? `${foe(q)}の星が、強く 光っている！` : `${foe(q)}は ${['こちらを 見ている。', 'ゆらゆら ゆれている。', 'おなかの星が 気になるみたい。'][G.i % 3]}`;
 }
@@ -486,24 +531,38 @@ function strike(ok, q) {
   G.cb = (G.cb || 0) + 1; const s = G.sp, c = G.cb >= 3, duo = c && nkN() >= 7 && S.wear.look !== 'chibi', n = Math.round((force() + Math.random() * 4) * (s ? 2 : c ? 1.5 : 1));
   if (G.mode === 'boss') { G.hit += s ? 2 : 1; G.gz = s ? 0 : Math.min(GZ, G.gz + 1); if (was) return ['正解！ 星の光が もっと 強くなった！', 0, '', { ok: 1, was: 1 }]; }
   const m = `${s ? 'ひっさつわざ「星のかがやき」！ ' : c ? `${G.cb}回つづけて正解！ ${duo ? '相棒と いっしょに' : 'ひらめきの一撃で'} ` : ''}${f}の星に、光を ${n} とどけた！`;
-  const z = lit(G) ? '5ひきの影が もとの星に もどった！' : G.mode !== 'boss' && !left() ? '影が もとの星に もどった！' : '';
+  const z = lit(G) ? `${HIKI[lands(G.ids).length]}の影が もとの星に もどった！` : G.mode !== 'boss' && !left() ? '影が もとの星に もどった！' : '';
   return [m + (z && ' ' + z), n, z || (s ? 'ひっさつわざが きまった！' : c ? (duo ? '相棒と いっしょに 技が きまった！' : 'ひらめきの一撃！') : '星の光が 明るくなった！'), { ok: 1, s, c, z: !!z, duo }]; // 3つめは、上の小さな窓に出す短いことば
 }
-function clock() { if (!G || G.mode !== 'boss') return clearInterval(tick); const s = Math.max(0, Math.ceil((G.end - Date.now()) / 1e3)); $('#cnt').textContent = `${G.i + 1}/${G.ids.length}　${s / 60 | 0}:${String(s % 60).padStart(2, 0)}`;
-  if (!s) { clearInterval(tick); while (G.i < G.ids.length) { if (!G.done) G.log.push([G.ids[G.i], false, '時間切れ']); G.done = false; G.i++; } finish(); } }
+function clock() { if (!G || G.lim == null) return clearInterval(tick); const now = Date.now(); if (document.hidden) { CT = 0; return; } if (CT) G.lim -= Math.max(0, Math.min(2000, now - CT)); CT = now; // 画面を閉じている間・ほかのアプリを見ている間は、へらさない
+  const s = Math.max(0, Math.ceil(G.lim / 1e3)); $('#cnt').textContent = `${G.i + 1}/${G.ids.length}　${s / 60 | 0}:${String(s % 60).padStart(2, 0)}`;
+  if (!s) { clearInterval(tick); if (!G.done) beat(120); G.late = G.ids.slice(G.i + (G.done ? 1 : 0)); finish(); } } // まだ答えていない問題は、まちがいにしない（記録もしない）
 function answer(c) {
   if (!G || G.done || G.cut?.includes(c) || $('#ops').hidden) return; G.done = true;
   const id = G.ids[G.i], q = Q[id], ok = c === 0, again = G.i >= G.base;
-  let cn = 0; G.mn = null; if (!again) { const nw = !S.r[id]; cn = mark(id, ok); if (ok && G.cut?.length) { const r = S.r[id]; G.hn++; r.s = Math.min(r.s, nw ? 1 : 2); r.d = day(1); } if (G.st) { const r = S.r[id]; if (ok) { r.s = Math.min(r.s, nw ? 1 : 2); r.d = day(1); } if (G.st.w) r.w = G.st.w; else delete r.w; } G.coin += cn; G.log.push([id, ok, c < 0 ? 'わからない' : q.c[c]]); beat(120); note(G); } else beat(120);
+  let cn = 0; G.mn = null; if (!again && G.te) { cn = markT(id, ok); G.coin += cn; G.log.push([id, ok, c < 0 ? 'わからない' : '', 1]); beat(120); note(G); } else if (!again) { const nw = !S.r[id]; cn = mark(id, ok); if (ok && G.cut?.length) { const r = S.r[id]; G.hn++; r.s = Math.min(r.s, nw ? 1 : 2); r.d = day(1); } if (G.st) { const r = S.r[id]; if (ok) { r.s = Math.min(r.s, nw ? 1 : 2); r.d = day(1); } if (G.st.w) r.w = G.st.w; else delete r.w; } G.coin += cn; G.log.push([id, ok, c < 0 ? 'わからない' : q.c[c]]); beat(120); note(G); } else beat(120);
+  let nk = 0; if (!ok && !again && RULE[id] && G.mode !== 'boss' && (G.rx || 0) < 3) { const s = shuf(play(nakama(id)).filter(i => !G.ids.includes(i))).sort((a, b) => (S.r[a]?.s ?? 1) - (S.r[b]?.s ?? 1))[0]; if (s) { G.ids.splice(Math.min(G.i + 2, G.base), 0, s); G.base++; G.rx = (G.rx || 0) + 1; nk = 1; } } // 似た問題を、すぐあとに1問足す
   if (!ok && G.mode !== 'boss' && !G.ids.slice(G.i + 1).includes(id)) G.ids.push(id);
   const [bm, dn, sm, fx] = strike(ok, q); batt(sm || bm, dn, fx); if (ok && $('#boss').getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: 'smooth' });
-  for (const b of document.querySelectorAll('.op')) { const v = +b.dataset.c; b.disabled = true; b.classList.add(v === 0 ? 'ok' : v === c ? 'ng' : 'dim'); }
+  if (G.te) cards(1, ok); else for (const b of document.querySelectorAll('.op')) { const v = +b.dataset.c; b.disabled = true; b.classList.add(v === 0 ? 'ok' : v === c ? 'ng' : 'dim'); }
   $('#dk').hidden = true; const f = $('#fb'); f.className = ok ? '' : 'ng'; f.hidden = false; 
-  f.querySelector('h3').innerHTML = ok ? `○ 正解！${cn ? ` <span style="white-space:nowrap;margin-left:6px">${COIN} +${cn}${G.mn ? `　${matI(G.mn[0])} +${G.mn[1]}` : ''}</span>` : ''}` : c < 0 ? '答えを見て覚えよう' : '× ざんねん';
-  f.querySelector('p').innerHTML = `<span class="bm">${bm}</span>${G.bonus === 1 ? `<span class="bm">1日ぶん達成！ 素材が5つとも +1</span>` : ''}` + (G.mode === 'boss' ? '' : (ok ? '' : `<b>答え：${fmt(q.c[0])}</b><br>`) + fmt(q.e) + (G.st ? (ok ? '<br><b>1歩ずつで解けたね！ あした、ひとりで解いてみよう。</b>' : '') : !ok && STEP[id] ? '<br><b>つぎに出たら、「1歩ずつ解く」もためしてみよう。</b>' : ''));
-  if (G.bonus) G.bonus = 2; $('#luck').hidden = !ok || again || !!G.st || G.mode === 'boss'; $('#tl').hidden = true; G.i++; keep(); G.i--;
+  f.querySelector('h3').innerHTML = ok ? `${!G.te ? '○ 正解！' : half(id) && !again ? `${HM} 半マル！ 手順は バッチリ` : '○ 手順は バッチリ！'}${cn ? ` <span style="white-space:nowrap;margin-left:6px">${COIN} +${cn}${G.mn ? `　${matI(G.mn[0])} +${G.mn[1]}` : ''}</span>` : ''}` : c < 0 ? (G.te ? '手順を見て覚えよう' : '答えを見て覚えよう') : '× ざんねん';
+  f.querySelector('p').innerHTML = `<span class="bm">${bm}</span>${G.bonus === 1 ? `<span class="bm">1日ぶん達成！ 素材が5つとも +1</span>` : ''}` + (G.te ? (ok ? '' : '<b>上の番号が、正しい順番だよ。</b><br>') + fmt(TEJUN[id].w) + (ok && half(id) ? '<br><b>おでかけモードをオフにして、計算でも正解したら、マルになるよ。</b>' : '') : G.mode === 'boss' ? '' : (ok ? '' : `<b>答え：${fmt(q.c[0])}</b><br>`) + fmt(q.e) + (G.st ? (ok ? '<br><b>1歩ずつで解けたね！ あした、ひとりで解いてみよう。</b>' : '') : !ok && STEP[id] ? '<br><b>つぎに出たら、「1歩ずつ解く」もためしてみよう。</b>' : '') + (!RULE[id] || again ? '' : nk ? '<br><b>似た問題を、もう1問出すね。ルールをたしかめよう！</b>' : ok && S.r[id].s < 3 ? `<br><b>大事なルールなので、また出るよ。クリアまで、あと${3 - S.r[id].s}回。</b>` : ''));
+  if (G.bonus) G.bonus = 2; $('#luck').hidden = !ok || again || !!G.te || !!G.st || G.mode === 'boss'; $('#tl').hidden = true; hold();
   $('#nx').focus({ preventScroll: true });
 }
+// ---------- 手順をえらぶ（おでかけモード） ----------
+// カードを順番にタップして、番号をつける。もう一度タップすると取り消し。G.tp＝えらんだ順
+const HM = '<svg class="hmi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>';
+function cards(end, ok) {
+  const T = TEJUN[G.ids[G.i]], n = T.s.length, a = [...T.s, T.d], best = [T.s.map((_, i) => i), ...(T.alt || [])], R = ok ? G.tp : best.sort((x, y) => y.filter((v, i) => v === G.tp[i]).length - x.filter((v, i) => v === G.tp[i]).length)[0]; // まちがえたときは、いちばん近い正しい順番を見せる
+  const li = end ? [...R, n] : G.o;
+  $('#ops').innerHTML = `${end ? '' : `<p id="tq">どうやって解く？ 使うカード${n}枚を、順番にタップしよう。1枚は使わないカードだよ。</p>`}${li.map(i => { const k = G.tp.indexOf(i), m = R.indexOf(i);
+    return end ? `<div class="op tj ${i === n ? 'dim' : 'ok'}"><i>${i === n ? '−' : m + 1}</i><span>${fmt(a[i])}${i === n ? `<small>使わないカード${k >= 0 ? `（自分は${k + 1}番めにえらんだ）` : ''}</small>` : !ok && G.tp.length && k !== m ? `<small>自分は${k < 0 ? 'えらんでいない' : `${k + 1}番め`}</small>` : ''}</span></div>`
+      : `<button class="op tj${k >= 0 ? ' on' : ''}" data-t="${i}" aria-pressed="${k >= 0}"><i>${k >= 0 ? k + 1 : ''}</i><span>${fmt(a[i])}</span></button>`; }).join('')}${end ? '' : `<button class="go" id="tg"${G.tp.length < n ? ' disabled' : ''}>${G.tp.length < n ? `あと${n - G.tp.length}枚` : 'この順番で決まり！'}</button>`}`;
+}
+function tapT(i) { if (!G || G.done) return; const k = G.tp.indexOf(i), n = TEJUN[G.ids[G.i]].s.length; if (k >= 0) G.tp.splice(k, 1); else if (G.tp.length < n) G.tp.push(i); else return; cards(); $(`[data-t="${i}"]`).focus({ preventScroll: true }); }
+function judge() { const T = TEJUN[G.ids[G.i]], s = G.tp.join(); if (G.done || G.tp.length < T.s.length) return; answer([T.s.map((_, i) => i), ...(T.alt || [])].some(o => o.join() === s) ? 0 : 1); }
 // ---------- 計算メモ（指やペンで書ける紙） ----------
 let MEMO = false; try { MEMO = localStorage.getItem('nyushi_memo') === '1'; } catch {}
 function memo(host) {
@@ -534,12 +593,12 @@ $('#sb1').onclick = () => { if (!G || G.done || G.st) return; G.st = { n: 0, x: 
 $('#stp').onclick = e => { const b = e.target.closest('.so'), g = G?.st; if (!b || b.disabled || !g || G.done) return; const v = +b.dataset.s;
   if (v) { g.x.push(v); g.w ||= g.n + 1; stp(STEP[G.ids[G.i]][g.n][3]); } else { g.n++; g.x = []; g.o = shuf([0, 1, 2]); stp(); } $('#stp').focus({ preventScroll: true }); };
 function next() { if (!G || !G.done) return; beat(60); G.i++; G.i < G.ids.length ? show() : finish(); }
-$('#ops').onclick = e => { const b = e.target.closest('.op'); if (b) answer(+b.dataset.c); };
+$('#ops').onclick = e => { const b = e.target.closest('.op'); if (e.target.closest('#tg')) return judge(); if (!b) return; if (G?.te) tapT(+b.dataset.t); else answer(+b.dataset.c); };
 $('#dk').onclick = () => answer(-1); $('#nx').onclick = next;
 $('#luck').onclick = () => { const id = G.ids[G.i], r = S.r[id]; r.s = 0; r.x++; r.d = day(1); r.t = Date.now(); G.cb = 0; const L = S.log[day()]; if (L) L[1]--; G.log[G.log.length - 1] = [id, false, '勘で正解']; note(G); G.ids.push(id); next(); keep(); };
-$('#quit').onclick = () => { clearInterval(tick); beat(60); note(G); const a = G.lv, b = level(exp()); G.lv = b; save(); if (G.mode === 'boss') { G = null; S.cur = null; save(); } b > a ? lvUp(a, b, 'home') : go('home'); };
-document.addEventListener('keydown', e => { if ($('#quiz').hidden || e.metaKey || e.ctrlKey) return; const k = '1234'.indexOf(e.key); if (k >= 0 && G && !G.done) answer(G.o[k]); });
-$('#resume').onclick = () => { G = { coin: 0, t: Date.now(), pw: power(), lv: level(exp()), cb: 0, ...S.cur }; IS = G.si || 0; go('quiz'); show(); };
+$('#quit').onclick = () => { clearInterval(tick); beat(60); note(G); const a = G.lv, b = level(exp()); G.lv = b; if (G.done) { G.i++; G.done = false; } keep(); b > a ? lvUp(a, b, 'home') : go('home'); };
+document.addEventListener('keydown', e => { if ($('#quiz').hidden || e.metaKey || e.ctrlKey) return; const k = '12345'.indexOf(e.key); if (k >= 0 && G && !G.done) { if (G.te) tapT(G.o[k]); else if (k < 4) answer(G.o[k]); } });
+$('#resume').onclick = () => { G = { coin: 0, t: Date.now(), pw: power(), lv: level(exp()), cb: 0, ...S.cur }; CT = 0; IS = G.si || 0; go('quiz'); show(); };
 
 // ---------- 学習ページ ----------
 const MOF = {}; MANABI.forEach(m => m.ids.forEach(i => { MOF[i] = m; }));
@@ -549,13 +608,13 @@ const uta = m => { const u = UTA[m.id]; if (!u) return '';
   if (Array.isArray(u.v)) return `<div class="win ut"><h3>動画で見る</h3><p>YouTube の「${esc(u.by)}」の授業動画だよ。<br>見おわったら、ここにもどって、問題で確かめよう。</p>${u.v.map(([n, v, t]) => yt(v, esc(n), `約${t}分・YouTube が開くよ`)).join('')}${u.l ? `<a class="sb" href="https://www.youtube.com/playlist?list=${u.l}" target="_blank" rel="noopener">この分野の動画をもっと見る</a>` : ''}</div>`;
   return `<div class="win ut"><h3>${u.by ? '動画で見る' : '歌で覚える'}</h3><p>${u.by ? `「${esc(u.n)}」（${esc(u.by)} さんの動画）` : `「${esc(u.n)}」を聞いて、プリントに書いて、さいごにゲームで確かめよう。`}</p><a class="go" href="https://www.youtube.com/watch?v=${u.v}" target="_blank" rel="noopener">▶ ${u.by ? '動画を見る' : '歌を聞く'}<small>YouTube が開くよ</small></a>${u.p ? `<a class="sb" href="https://drive.google.com/file/d/${u.p}/view" target="_blank" rel="noopener">ワークプリントを開く（こたえつき）</a>` : ''}</div>`; };
 const mrow = (m, s) => `<button class="un" data-m="${m.id}"><i class="st s2" aria-hidden="true">本</i><span><b>${m.n}</b><small class="sub">${s}</small></span></button>`;
-function manabi() { $('#mb').innerHTML = `<p class="sub">説明を読んだり、動画を見たりしてから、問題で確かめよう。</p>` + DATA.map(s => { const a = MANABI.filter(m => m.k === s.k); return a.length ? `<section><h3>${s.n}</h3>${[1, 2, 3].map(y => { const b = a.filter(m => m.y === y); return b.length ? `<details><summary>中${y}（${b.length}ページ）</summary>${b.map(m => mrow(m, `${UTA[m.id] ? UTA[m.id].by ? '動画つき・' : '歌とプリントつき・' : ''}問題${m.ids.length}問・${NM[st(m.ids)]}`)).join('')}</details>` : ''; }).join('')}</section>` : ''; }).join(''); }
+function manabi() { $('#mb').innerHTML = `<p class="sub">説明を読んだり、動画を見たりしてから、問題で確かめよう。</p>` + (teiki() && act(ALL).length ? `<section><h3>テスト範囲のページ</h3>${MANABI.filter(m => act(m.ids).length).map(m => mrow(m, `${DATA.find(s => s.k === m.k).n}・問題${act(m.ids).length}問・${NM[st(m.ids)]}`)).join('') || '<p class="sub">えらんだ単元の学習ページは、まだないよ。問題で練習しよう。</p>'}</section>` : '') + DATA.map(s => { const a = MANABI.filter(m => m.k === s.k); return a.length ? `<section><h3>${s.n}</h3>${[1, 2, 3].map(y => { const b = a.filter(m => m.y === y); return b.length ? `<details><summary>中${y}（${b.length}ページ）</summary>${b.map(m => mrow(m, `${UTA[m.id] ? UTA[m.id].by ? '動画つき・' : '歌とプリントつき・' : ''}問題${m.ids.length}問・${NM[st(m.ids)]}`)).join('')}</details>` : ''; }).join('')}</section>` : ''; }).join(''); }
 let LB = 'man';
 function lesson(id) {
   const m = MANABI.find(x => x.id === id), ex = m.ex || [], now = document.querySelector('main:not([hidden])').id; if (now !== 'les') LB = now === 'quiz' ? 'man' : now;
-  $('#lt').textContent = m.n; const ids = act(m.ids).length ? act(m.ids) : m.ids;
-  $('#lc').innerHTML = `${uta(m)}${m.body ? m.body(tako) : ''}${m.note ? `<p class="sub" style="margin-top:16px;font-size:16px">${m.note}</p>` : ''}${ex.length ? `<h3 class="hd">れんしゅう（${ex.length}問）</h3>` : ''}${ex.map(([q, c, e], i) => `<div class="ex" data-e="${i}"><p>${i + 1}．${fmt(q)}</p>${shuf([0, 1, 2]).map((k, j) => `<button class="op" data-c="${k}"><i>${ABC[j]}</i><span>${fmt(c[k])}</span></button>`).join('')}${m.k === 'su' ? '<button class="sb xm" aria-pressed="false" style="min-height:44px;font-size:16px;margin-bottom:8px">計算メモ</button><div class="mm" hidden></div>' : ''}<div aria-live="polite"></div></div>`).join('')}<p id="lr" role="status" style="margin:22px 0 12px;font-weight:700;text-align:center"></p><button class="go" id="lg">ゲームの問題で確かめる<small>この項目の${ids.length}問</small></button>`;
-  $('#lg').onclick = () => { IS = DATA.findIndex(s => s.k === m.k); start(shuf(ids), 'unit'); };
+  $('#lt').textContent = m.n; const a0 = act(m.ids).length ? act(m.ids) : m.ids, ids = OD ? a0.filter(i => !KEI.has(i) || TEJUN[i]) : a0;
+  $('#lc').innerHTML = `${uta(m)}${m.body ? m.body(tako) : ''}${m.note ? `<p class="sub" style="margin-top:16px;font-size:16px">${m.note}</p>` : ''}${ex.length ? `<h3 class="hd">れんしゅう（${ex.length}問）</h3>` : ''}${ex.map(([q, c, e], i) => `<div class="ex" data-e="${i}"><p>${i + 1}．${fmt(q)}</p>${shuf([0, 1, 2]).map((k, j) => `<button class="op" data-c="${k}"><i>${ABC[j]}</i><span>${fmt(c[k])}</span></button>`).join('')}${m.k === 'su' ? '<button class="sb xm" aria-pressed="false" style="min-height:44px;font-size:16px;margin-bottom:8px">計算メモ</button><div class="mm" hidden></div>' : ''}<div aria-live="polite"></div></div>`).join('')}<p id="lr" role="status" style="margin:22px 0 12px;font-weight:700;text-align:center"></p>${ids.length ? `<button class="go" id="lg">ゲームの問題で確かめる<small>この項目の${ids.length}問${ids.length > 20 ? 'から10問' : ''}${OD && ids.length < a0.length ? '（おでかけモード）' : ''}</small></button>` : '<p class="sub">この項目は、計算の問題だけだよ。地図の画面でおでかけモードをオフにすると、解けるよ。</p>'}`;
+  if (ids.length) $('#lg').onclick = () => { IS = DATA.findIndex(s => s.k === m.k); start(shuf(ids.length > 20 ? rest(ids, pick(ids, 10), 10) : ids), 'unit'); };
   let n = 0, ok = 0;
   $('#lc').onclick = e => { const w = e.target.closest('.xm'); if (w) return memoOn(w.nextElementSibling, w.nextElementSibling.hidden, w); const b = e.target.closest('.op'); if (!b || b.disabled) return; const x = b.closest('.ex'), v = +b.dataset.c, y = v === 0, [, c, k] = ex[x.dataset.e];
     for (const o of x.querySelectorAll('.op')) { o.disabled = true; o.classList.add(o.dataset.c === '0' ? 'ok' : o === b ? 'ng' : 'dim'); }
@@ -567,26 +626,25 @@ $('#toman').onclick = () => go('man'); $('#lb').onclick = () => go(LB);
 document.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) lesson(b.dataset.m); });
 
 // ---------- 結果 ----------
-const card = (id, mine) => { const q = Q[id]; return `<div class="ans"><p class="sub">${DATA[q.si].n}　${uname(q)}</p><p>${fmt(q.t)}</p>${mine ? `<p class="sub">自分の答え：${fmt(mine)}</p>` : ''}<p class="a">${fmt(q.c[0])}</p><p>${fmt(q.e)}</p>${S.r[id]?.w && STEP[id] ? `<p class="sub">1歩ずつで、はじめにつまずいた所：${STEP[id][S.r[id].w - 1][0]}</p>` : ''}${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; };
+const card = (id, mine, tj) => { const q = Q[id]; if (tj) return `<div class="ans"><p class="sub">${DATA[q.si].n}　${uname(q)}・手順</p><p>${fmt(q.t)}</p>${TEJUN[id].s.map((s, i) => `<p class="a">${i + 1}．${fmt(s)}</p>`).join('')}<p>${fmt(TEJUN[id].w)}</p>${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; return `<div class="ans"><p class="sub">${DATA[q.si].n}　${uname(q)}</p><p>${fmt(q.t)}</p>${mine ? `<p class="sub">自分の答え：${fmt(mine)}</p>` : ''}<p class="a">${fmt(q.c[0])}</p><p>${fmt(q.e)}</p>${S.r[id]?.w && STEP[id] ? `<p class="sub">1歩ずつで、はじめにつまずいた所：${STEP[id][S.r[id].w - 1][0]}</p>` : ''}${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; };
 // 2問以上まちがえた項目は、結果のいちばん上で学習ページにさそう
-const guide = ng => { const c = MANABI.map(m => [m, ng.filter(x => m.ids.includes(x[0])).length]).filter(x => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 3);
+const guide = ng => { const c = MANABI.map(m => [m, ng.filter(x => m.ids.includes(x[0])).length]).filter(x => x[1] > (x[0].id === 'su-rule' ? 0 : 1)).sort((a, b) => b[1] - a[1]).slice(0, 3);
   return c.length ? `<section><h3>ここを復習しよう</h3>${c.map(([m, n]) => mrow(m, `${n}問まちがえたよ。${m.body ? '説明' : '動画'}を見てみよう`)).join('')}</section>` : ''; };
 const fin = (ks, win, rest) => `<div class="fld fin" style="--bgi:url(e/b_${ks.length === 1 ? ks[0] : 'home'}.webp)">${finale(look(), ks, win, rest)}</div>`;
 function finish() {
-  clearInterval(tick); const g = G, ok = g.log.filter(x => x[1]).length, n = g.log.length, ng = g.log.filter(x => !x[1]); note(g, 1); G = null; S.cur = null;
+  clearInterval(tick); const g = G, late = g.late || [], ok = g.log.filter(x => x[1]).length, n = g.log.length, ng = g.log.filter(x => !x[1]); note(g, 1); G = null; S.cur = null;
   let h;
   if (g.mode === 'boss') {
-    for (const [id, , m] of ng) if (m === '時間切れ') mark(id, false);
-    const win = lit(g), pt = Math.round((ok - (g.hn || 0) / 2) / n * 100), best = Math.max(0, ...S.boss.map(b => b[1])); S.boss.push([day(), pt, Date.now()]); S.boss = S.boss.slice(-30);
-    h = `<div class="win" style="text-align:center">${fin(LAND, win, Math.max(0, 1 - g.hit / need(g)))}<h2>${win ? '5つの星が 帰ってきた！' : pt >= 50 ? 'あと少し！星の光が 強くなってきた' : '影の星は、まだ うす暗い。また来よう'}</h2><p class="big">${pt}<small>点</small></p><p>${pt > best && best ? `前の最高 ${best}点をこえたよ！` : best ? `これまでの最高は ${best}点` : 'はじめての記録だよ'}</p>${win ? '' : `<p class="sub">あと正解${need(g) - g.hit}回ぶんで、星にもどせたよ。</p>`}${g.hn ? `<p class="sub">ヒントで正解した${g.hn}問は、点が半分。あしたまた出るよ。</p>` : ''}</div>
-<section><h3>教科ごと</h3>${DATA.map((s, i) => { const a = g.log.filter(x => Q[x[0]].si === i), k = a.filter(x => x[1]).length; return !a.length ? '' : `<div class="sj"><span>${s.n}</span><div><i style="width:${k / a.length * 100}%;background:var(--clr)"></i></div><span>${k} / ${a.length}</span></div>`; }).join('')}</section>`;
+    const win = lit(g), pt = Math.round((ok - (g.hn || 0) / 2) / g.base * 100), best = Math.max(0, ...S.boss.map(b => b[1])), ks = lands(g.ids); if (n) S.boss.push([day(), pt, Date.now()]); S.boss = S.boss.slice(-30);
+    h = `<div class="win" style="text-align:center">${fin(ks, win, Math.max(0, 1 - g.hit / need(g)))}<h2>${win ? `${ks.length}つの星が 帰ってきた！` : late.length ? `時間切れ！ ${n}問といて、${ok}問 正解したよ` : pt >= 50 ? 'あと少し！星の光が 強くなってきた' : '影の星は、まだ うす暗い。また来よう'}</h2><p class="big">${pt}<small>点</small></p><p>${pt > best && best ? `前の最高 ${best}点をこえたよ！` : best ? `これまでの最高は ${best}点` : 'はじめての記録だよ'}</p>${win ? '' : `<p class="sub">あと正解${need(g) - g.hit}回ぶんで、星にもどせたよ。</p>`}${g.hn ? `<p class="sub">ヒントで正解した${g.hn}問は、点が半分。あしたまた出るよ。</p>` : ''}${late.length ? `<p class="sub">${g.base}問で100点の計算だよ。</p>` : ''}</div>${late.length ? `<div class="win" style="margin-top:12px"><p><b>間に合わなかった ${late.length}問</b>は、まちがいには入れていないよ。時間を気にせず、解いてみよう。</p><button class="go" id="lts" style="margin-top:10px;font-size:18px;min-height:52px">この${late.length}問を じっくり解く</button></div>` : ''}
+<section><h3>教科ごと</h3>${DATA.map((s, i) => { const a = g.ids.filter(x => Q[x].si === i), k = g.log.filter(x => x[1] && Q[x[0]].si === i).length; return !a.length ? '' : `<div class="sj"><span>${s.n}</span><div><i style="width:${k / a.length * 100}%;background:var(--clr)"></i></div><span>${k} / ${a.length}</span></div>`; }).join('')}</section>`;
   } else {
-    const us = [...new Set(g.log.map(x => Q[x[0]].si + '-' + Q[x[0]].ui))].map(x => x.split('-')).map(([a, b]) => DATA[a].u[b]).filter(u => st(u.ids) === 3);
-    h = `<div class="win" style="text-align:center">${fin(LAND.filter(k => g.log.some(x => DATA[Q[x[0]].si].k === k)), 1)}<p style="font-weight:800;font-size:19px">影が もとの星に もどった！</p><p class="big">${ok}<small> / ${n}問 正解</small></p><h2>${ok === n ? 'ぜんぶ正解！' : ok >= n * .7 ? 'いい調子！' : 'まちがいが見つかったぶん、のびるよ'}</h2>${us.length ? `<p style="margin-top:8px">★ クリア中：${us.map(u => u.n).join('、')}</p>` : ''}<p class="sub" style="margin-top:8px">${ng.length ? `まちがえた${ng.length}問は、あしたまた出るよ。` : '少し日をおいて、また確かめるね。'}</p></div>`;
+    const us = [...new Set(g.log.map(x => Q[x[0]].si + '-' + Q[x[0]].ui))].map(x => x.split('-')).map(([a, b]) => DATA[a].u[b]).filter(u => st(u.ids) === 3), hm = g.log.filter(x => x[1] && x[3] && half(x[0])).length;
+    h = `<div class="win" style="text-align:center">${fin(LAND.filter(k => g.log.some(x => DATA[Q[x[0]].si].k === k)), 1)}<p style="font-weight:800;font-size:19px">影が もとの星に もどった！</p><p class="big">${ok}<small> / ${n}問 正解</small></p><h2>${ok === n ? 'ぜんぶ正解！' : ok >= n * .7 ? 'いい調子！' : 'まちがいが見つかったぶん、のびるよ'}</h2>${hm ? `<p style="margin-top:8px"><span class="hm">${HM} このうち${hm}問は 半マル</span><br><small class="sub">計算でも正解したら、マルになるよ</small></p>` : ''}${us.length ? `<p style="margin-top:8px">★ クリア中：${us.map(u => u.n).join('、')}</p>` : ''}<p class="sub" style="margin-top:8px">${ng.length ? `まちがえた${ng.length}問は、あしたまた出るよ。` : '少し日をおいて、また確かめるね。'}</p></div>`;
   }
   rankUp(); save(); const rep = report(SHIP);
-  $('#rb').innerHTML = h + gain(g) + `<div class="row" style="margin:22px 0 0"><button class="go" id="rh">地図にもどる</button></div><div data-rep="${esc(rep)}" style="margin-bottom:22px"><p style="text-align:center;font-weight:700;margin-top:18px">今日のがんばりを、おうちの人に</p>${lineB(rep)}</div>` + guide(ng) + (ng.length ? `<section><h3>まちがえた問題</h3>${ng.map(x => card(x[0], x[2])).join('')}</section>` : '');
-  $('#rh').onclick = () => go('home'); const lv = level(exp()); lv > (g.lv || lv) ? lvUp(g.lv, lv, 'res') : go('res');
+  $('#rb').innerHTML = h + gain(g) + `<div class="row" style="margin:22px 0 0"><button class="go" id="rh">地図にもどる</button></div><div data-rep="${esc(rep)}" style="margin-bottom:22px"><p style="text-align:center;font-weight:700;margin-top:18px">今日のがんばりを、おうちの人に</p>${lineB(rep)}</div>` + guide(ng) + (ng.length ? `<section><h3>まちがえた問題</h3>${ng.map(x => card(x[0], x[2], x[3])).join('')}</section>` : '');
+  $('#rh').onclick = () => go('home'); if ($('#lts')) $('#lts').onclick = () => start(late, 'unit'); const lv = level(exp()); lv > (g.lv || lv) ? lvUp(g.lv, lv, 'res') : go('res');
 }
 // レベルアップのお祝い（a→b）。「つづける」で to の画面へ
 function lvUp(a, b, to) {
@@ -596,43 +654,77 @@ function lvUp(a, b, to) {
 }
 
 // ---------- ボス ----------
+let BT = 0; // 1＝チャレンジ（時間あり）
+// 20問を、範囲に入っている教科へ同じ数ずつ分ける（5教科なら4問ずつ。問題が足りない教科の分は、ほかの教科から）
+function bossSet() { const p = DATA.map(s => shuf(play(s.u.flatMap(u => u.ids)).filter(i => !te(i)))), c = p.map(() => 0); let n = 0;
+  for (let f = 1; f && n < 20;) { f = 0; p.forEach((a, i) => { if (n < 20 && c[i] < a.length) { c[i]++; n++; f = 1; } }); } return p.flatMap((a, i) => a.slice(0, c[i])); }
 function bossIntro() {
-  const b = S.boss.slice(-8), bn = DATA.reduce((t, s) => t + Math.min(4, act(s.u.flatMap(u => u.ids)).length), 0);
-  $('#rb').innerHTML = `<div class="win" style="text-align:center"><div class="fld fin" style="--bgi:url(e/b_home.webp)">${finale(look(), LAND, 0, 1)}</div><h2>5ひきの影に挑戦</h2><p style="margin-top:8px">${bn < 20 ? `出題範囲から、ぜんぶで${bn}問` : '5教科から4問ずつ、ぜんぶで20問'}。時間は8分。${S.range.all < 9 || tuned() ? `<br>範囲：${tn(S.range.all)}${tuned() ? '（教科で調整）' : ''}` : ''}</p></div>
-<ul class="win" style="margin:10px 0 0;padding:12px 14px 12px 34px;font-size:16px;line-height:1.5"><li><b>こうげき</b>：正解すると、影の星に光がとどく。正解${Math.ceil(bn * .8)}回ぶんで、5ひきとも星にもどるよ</li><li><b>ひっさつわざ</b>：正解4回でたまる。2回ぶんきくよ</li><li><b>ヒント</b>：まちがいを2つ消す。3回まで。点は半分になるよ</li></ul><p class="sub" style="margin-top:8px">解説は、最後にまとめて出るよ。</p><div class="row" style="margin:22px 0"><button class="sb" id="rh">地図にもどる</button><button class="go" id="bs">はじめる</button></div>${b.length ? `<section><h3>これまでの点</h3>${b.map(x => `<div class="sj"><span>${+x[0].slice(5, 7)}/${+x[0].slice(8)}</span><div><i style="width:${+x[1]}%;background:${x[1] >= 80 ? 'var(--clr)' : 'var(--mid)'}"></i></div><span>${+x[1]}点</span></div>`).join('')}</section>` : ''}`;
-  $('#rh').onclick = () => go('home');
-  $('#bs').onclick = () => start(DATA.flatMap(s => shuf(act(s.u.flatMap(u => u.ids))).slice(0, 4)), 'boss'); go('res');
+  const b = S.boss.slice(-8), B = bossSet(), bn = B.length, ks = lands(B), m = Math.max(1, Math.round(secs(B) / 60)); if (!bn && !act(ALL).length) return go('set');
+  if (!bn) { $('#rb').innerHTML = '<div class="win" style="text-align:center"><h2>いまの範囲は、計算の問題だけだよ</h2><p style="margin-top:8px">ボス戦は、おでかけモードをオフにすると遊べるよ。</p></div><button class="go" id="rh" style="margin-top:18px">地図にもどる</button>'; $('#rh').onclick = () => go('home'); return go('res'); }
+  $('#rb').innerHTML = `<div class="win" style="text-align:center"><div class="fld fin" style="--bgi:url(e/b_home.webp)">${finale(look(), ks, 0, 1)}</div><h2>${HIKI[ks.length]}の影に挑戦</h2><p style="margin-top:8px">${ks.length === 5 && bn === 20 ? '5教科から4問ずつ、ぜんぶで20問' : `出題範囲から、ぜんぶで${bn}問`}。${narrow() ? `<br>範囲：${hani()}` : ''}${OD ? '<br>おでかけモード：計算のいらない問題だけ' : ''}</p></div>
+<div class="hc" id="bt" style="margin:12px 0 0">${[['じっくり', '時間の制限なし'], ['チャレンジ', `時間は${m}分`]].map(([a, s], i) => `<button data-bt="${i}" aria-pressed="${BT === i}" style="min-height:64px"><b style="font-size:19px">${a}</b><small class="sub" style="display:block">${s}</small></button>`).join('')}</div><p class="sub" id="bx" role="status" style="margin-top:8px"></p>
+<ul class="win" style="margin:10px 0 0;padding:12px 14px 12px 34px;font-size:16px;line-height:1.5"><li><b>こうげき</b>：正解すると、影の星に光がとどく。正解${Math.ceil(bn * .8)}回ぶんで、${ks.length > 1 ? `${HIKI[ks.length]}とも` : ''}星にもどるよ</li><li><b>ひっさつわざ</b>：正解4回でたまる。2回ぶんきくよ</li><li><b>ヒント</b>：まちがいを2つ消す。3回まで。点は半分になるよ</li></ul><p class="sub" style="margin-top:8px">解説は、最後にまとめて出るよ。</p><div class="row" style="margin:22px 0"><button class="sb" id="rh">地図にもどる</button><button class="go" id="bs">はじめる</button></div>${b.length ? `<section><h3>これまでの点</h3>${b.map(x => `<div class="sj"><span>${+x[0].slice(5, 7)}/${+x[0].slice(8)}</span><div><i style="width:${+x[1]}%;background:${x[1] >= 80 ? 'var(--clr)' : 'var(--mid)'}"></i></div><span>${+x[1]}点</span></div>`).join('')}</section>` : ''}`;
+  const bx = () => { $('#bx').textContent = BT ? '数学は1問90秒、理科は45秒、ほかは30秒ぶん。アプリをとじている間は、時間が止まるよ。' : '時間を気にせず、ゆっくり考えて大丈夫だよ。'; }; bx();
+  $('#bt').onclick = e => { const x = e.target.closest('[data-bt]'); if (!x) return; BT = +x.dataset.bt; for (const y of $('#bt').children) y.ariaPressed = String(y === x); bx(); };
+  $('#rh').onclick = () => go('home'); $('#bs').onclick = () => start(B, 'boss', BT ? secs(B) : null); go('res');
 }
-$('#toboss').onclick = bossIntro; $('#rg').onclick = () => go('set'); $('#torev').onclick = () => go('rev'); $('#cd').onclick = () => { go('rev'); $('#ex').scrollIntoView({ block: 'center' }); };
+$('#toboss').onclick = bossIntro; $('#rg').onclick = () => go('set'); $('#torev').onclick = () => go('rev'); $('#cd').onclick = () => { if (teiki()) { go('set'); return $('#tx2').scrollIntoView({ block: 'center' }); } go('rev'); $('#ex').scrollIntoView({ block: 'center' }); };
 for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => go(b.dataset.go);
 
 // ---------- 出題範囲 ----------
-function setting() {
-  const { all, sub } = S.range, n = act(ALL).length, opt = [...Array(9)].map((_, k) => k + 1), on = shOn(), shq = act(ALL).filter(i => Q[i].p);
-  $('#sb').innerHTML = `<h3>どこまで習った？</h3><p class="sub">えらんだ学期までに習うところから出るよ。</p>
+let OPEN = new Set(), TY = 0; // 開いている教科、定期テストで見ている学年
+const qn = k => act(DATA.find(s => s.k === k).u.flatMap(u => u.ids)).length;
+// 1つの教科の単元のボタン（ys＝見せる学年）
+function chips(k, ys) { const on = onU(k), b = u => `<button data-p="${u.id}" aria-pressed="${on.includes(u.id)}">${u.n} <small>${u.ids.length}問</small></button>`;
+  return ys.map(y => { const a = TK[k].filter(u => u.y === y); if (!a.length) return ''; const all = a.every(u => on.includes(u.id)), fs = [...new Set(a.map(u => u.f))];
+    return `<p class="yr"><span>${y ? `中${y}のころ` : '学年が決まっていないもの'}</span><button data-gy="${k}${y}">${all ? 'まとめてはずす' : 'まとめて✓をつける'}</button></p>${fs.map(f => `${f ? `<p class="fd">${f}</p>` : ''}<div class="tp">${a.filter(u => u.f === f).map(b).join('')}</div>`).join('')}`; }).join(''); }
+function setting(first) {
+  const T = teiki(), n = act(ALL).length; if (first) { OPEN = new Set(); TY = 0; } if (T && !TY) { const c = TAN.filter(u => u.y && S.tu.includes(u.id)).map(u => u.y); TY = c.sort((a, b) => c.filter(x => x === b).length - c.filter(x => x === a).length)[0] || 1; }
+  const tab = `<div class="tb2">${[['j', '受験モード'], ['t', '定期テストモード']].map(([m, a]) => `<button data-md="${m}" aria-pressed="${T === (m === 't')}">${a}</button>`).join('')}</div>`;
+  const det = (s, body, sum) => `<details data-k="${s.k}"${OPEN.has(s.k) ? ' open' : ''}><summary>${s.n}${sum}</summary>${body}</details>`;
+  if (T) { const ot = TAN.filter(u => u.y && u.y !== TY && S.tu.includes(u.id)).length;
+    $('#sb').innerHTML = `${tab}<p class="sub">✓をつけた単元だけが出るよ。「今日の10問」もボス戦も、テスト範囲の中から出るよ。</p>
+<section><h3>テストの日</h3><input type="date" id="tx2" aria-label="テストの日" value="${esc(S.td)}"><p class="sub" id="tx3">${tdMsg()}</p></section>
+<section><h3>テストに出る単元</h3><p class="sub">学校のワークや範囲表を見て、出る単元をおしてね。</p>
+<div class="tb2" style="margin-top:8px">${[1, 2, 3].map(y => `<button data-ty="${y}" aria-pressed="${y === TY}">中${y}</button>`).join('')}</div>${ot ? `<p class="sub">ほかの学年の単元も、${ot}こ えらんでいるよ。</p>` : ''}
+${DATA.map(s => { const c = onU(s.k).length; return det(s, chips(s.k, [TY, 0]), `<b class="${c ? 'on' : ''}">${c ? `✓ ${c}単元・${qn(s.k)}問` : 'なし'}</b>`); }).join('')}
+${S.tu.length ? '<button class="sb" id="t0" style="width:100%;margin-top:12px">✓を全部はずす（次のテストのとき）</button>' : ''}</section>
+<p class="sub" style="margin:20px 0 18px">範囲を変えても、モードを変えても、記録・コイン・連続の日数はそのままだよ。問題が少ない単元もあるけれど、少しずつふやしていくね。</p>
+<button class="go" id="so"${n ? '' : ' disabled'}>${n ? `このテスト範囲ではじめる<small>${S.tu.length}単元・${n}問</small>` : '単元を1つ以上 えらんでね'}</button>`;
+    $('#tx2').onchange = e => { S.td = e.target.value; S.mt = Date.now(); save(); $('#tx3').textContent = tdMsg(); };
+    if ($('#t0')) $('#t0').onclick = () => setR(() => { S.tu = []; });
+  } else { const { all, sub, un, sh } = S.range, opt = [...Array(9)].map((_, k) => k + 1);
+    $('#sb').innerHTML = `${tab}<h3 style="margin-top:22px">どこまで習った？</h3><p class="sub">えらんだ学期までに習うところから出るよ。</p>
 ${[1, 2, 3].map(y => `<div class="gr"><span>中${y}</span>${[1, 2, 3].map(k => { const v = y * 3 - 3 + k; return `<button data-t="${v}" aria-pressed="${v === all}" class="${v < all ? 'in2' : ''}" aria-label="中${y}の${k}学期まで">${k}学期</button>`; }).join('')}</div>`).join('')}
 <p style="margin-top:14px" role="status"><b>${tn(all)}</b>：${n}問から出るよ</p>
-<section><h3>教科ごとに変える</h3><p class="sub">まだ習っていない問題が出る教科だけ、前の学期にしてね。社会は、下の単元でえらぶよ。</p>
-${DATA.filter(s => s.k !== 'sh').map(s => `<div class="sl"><span>${s.n}</span><select data-s="${s.k}" aria-label="${s.n}の範囲"><option value="">上と同じ</option>${opt.map(v => `<option value="${v}"${sub[s.k] === v ? ' selected' : ''}>${tn(v)}</option>`).join('')}</select><span>${act(s.u.flatMap(u => u.ids)).length}問</span></div>`).join('')}</section>
-<section><h3>社会の単元（${shq.length}問）</h3><p class="sub">学校によって、地理と歴史の順番がちがうよ。習ったところをおして、✓をつけてね。${S.range.sh ? '' : 'いまは、上でえらんだ学期の目安になっているよ。'}</p>
-<div class="row" style="margin-top:8px"><button class="sb" id="tr"${S.range.sh ? '' : ' disabled style="opacity:.5"'}>学期の目安にもどす</button><button class="sb" id="t0">全部はずす</button></div>
-${[1, 2, 3].map(y => `<p class="yr">中${y}のころ</p>${['地理', '歴史', '公民'].map(f => { const a = TOPIC.filter(x => Math.ceil(x[3] / 3) === y && x[1] === f); return a.length ? `<p class="fd">${f}</p><div class="tp">${a.map(x => `<button data-p="${x[0]}" aria-pressed="${on.includes(x[0])}">${x[2]} <small>${ALL.filter(i => Q[i].p === x[0]).length}問</small></button>`).join('')}</div>` : ''; }).join('')}`).join('')}</section>
-<p class="sub" style="margin-top:20px">範囲をせまくしても、前の記録は消えないよ。範囲をもどすと、また出てくるよ。漢字やことわざなど、学年が決まっていない問題は、いつも出るよ。</p>
-<button class="go" style="margin-top:18px" id="so">この範囲ではじめる</button>`;
+<section><h3>教科ごとに変える・単元でえらぶ</h3><p class="sub">まだ習っていない問題が出る教科は、ここで直せるよ。社会は、学校によって地理と歴史の順番がちがうから、習ったところに✓をつけてね。</p>
+${DATA.map(s => { const k = s.k, mine = k === 'sh' ? sh : un[k]; return det(s, `${k === 'sh' ? '' : `<select data-s="${k}" aria-label="${s.n}の範囲"><option value="">上でえらんだ学期と同じ</option>${opt.map(v => `<option value="${v}"${sub[k] === v && !mine ? ' selected' : ''}>${tn(v)}</option>`).join('')}${mine ? '<option value="-" selected>単元でえらんでいるよ</option>' : ''}</select>`}${chips(k, [1, 2, 3, 0])}${mine ? `<button class="sb" data-bk="${k}" style="width:100%;margin-bottom:10px">単元の✓をやめて、学期の目安にもどす</button>` : ''}`, `<b class="${mine || sub[k] ? 'on' : ''}">${mine ? '単元で ' : sub[k] ? `${tn(sub[k])} ` : ''}${qn(k)}問</b>`); }).join('')}</section>
+<p class="sub" style="margin:20px 0 18px">範囲をせまくしても、前の記録は消えないよ。範囲をもどすと、また出てくるよ。漢字やことわざなど、学年が決まっていない問題は、✓をはずさなければ、いつも出るよ。</p>
+<button class="go" id="so"${n ? '' : ' disabled'}>${n ? `この範囲ではじめる<small>${n}問</small>` : '単元を1つ以上 えらんでね'}</button>`; }
   $('#so').onclick = () => go('home');
-  $('#tr').onclick = () => setR(() => { S.range.sh = null; }); $('#t0').onclick = () => setR(() => { S.range.sh = []; });
 }
+const tdMsg = () => { const n = leftD(S.td); return n > 0 ? `テストまで あと${n}日。地図の上にも出るよ。` : n === 0 ? '今日がテスト！ 落ち着いていこう。' : S.td ? '前のテストは終わったね。次のテストの日を入れてね。' : '入れると、地図の上に「あと何日」が出るよ。'; };
 const setR = f => { f(); S.mt = Date.now(); if (S.cur && act(S.cur.ids).length < S.cur.ids.length) S.cur = null; save(); setting(); };
-$('#sb').addEventListener('click', e => { const p = e.target.closest('[data-p]'); if (p) { const k = p.dataset.p, on = shOn(); setR(() => { S.range.sh = TOPIC.map(x => x[0]).filter(x => x === k ? !on.includes(x) : on.includes(x)); }); $(`[data-p="${k}"]`).focus({ preventScroll: true }); return; }
-  const b = e.target.closest('[data-t]'); if (b) { const t = +b.dataset.t; setR(() => { S.range.all = t; }); $(`[data-t="${t}"]`).focus({ preventScroll: true }); } });
-$('#sb').addEventListener('change', e => { const k = e.target.dataset.s; if (k) { setR(() => { if (e.target.value) S.range.sub[k] = +e.target.value; else delete S.range.sub[k]; }); $(`[data-s="${k}"]`).focus({ preventScroll: true }); } });
+// 単元の✓を入れかえる
+const setU = (k, a) => setR(() => { if (teiki()) S.tu = inT([...S.tu.filter(i => TAN.find(u => u.id === i).k !== k), ...a]); else if (k === 'sh') S.range.sh = inT(a, k); else { S.range.un[k] = inT(a, k); delete S.range.sub[k]; } });
+const foc = s => $('#sb ' + s)?.focus({ preventScroll: true });
+$('#sb').addEventListener('click', e => { const B = e.target.closest('button'), d = B?.dataset; if (!d) return;
+  if (d.p) { const k = TAN.find(u => u.id === d.p).k, on = onU(k); setU(k, on.includes(d.p) ? on.filter(x => x !== d.p) : [...on, d.p]); foc(`[data-p="${d.p}"]`); }
+  else if (d.gy) { const k = d.gy.slice(0, 2), a = TK[k].filter(u => u.y === +d.gy[2]).map(u => u.id), on = onU(k); setU(k, a.every(i => on.includes(i)) ? on.filter(i => !a.includes(i)) : [...on, ...a]); foc(`[data-gy="${d.gy}"]`); }
+  else if (d.bk) { setR(() => { if (d.bk === 'sh') S.range.sh = null; else delete S.range.un[d.bk]; }); foc(`[data-k="${d.bk}"] summary`); }
+  else if (d.t) { setR(() => { S.range.all = +d.t; }); foc(`[data-t="${d.t}"]`); }
+  else if (d.ty) { TY = +d.ty; setting(); foc(`[data-ty="${d.ty}"]`); }
+  else if (d.md) { setR(() => { S.md = d.md; OPEN.clear(); }); foc(`[data-md="${d.md}"]`); } });
+$('#sb').addEventListener('change', e => { const k = e.target.dataset.s, v = e.target.value; if (k && v !== '-') { setR(() => { delete S.range.un[k]; if (v) S.range.sub[k] = +v; else delete S.range.sub[k]; }); foc(`[data-s="${k}"]`); } });
+$('#sb').addEventListener('toggle', e => { const k = e.target.dataset?.k; if (k) e.target.open ? OPEN.add(k) : OPEN.delete(k); }, true);
+$('#mod').onclick = e => { const b = e.target.closest('[data-md]'); if (b) { S.md = b.dataset.md; S.mt = S.mt > 1 ? Date.now() : 1; save(); go('set'); } };
 
 // ---------- ふりかえり ----------
 function rev() {
   const un = DATA.flatMap((s, i) => s.u.map((u, j) => { const a = act(u.ids).map(x => S.r[x]).filter(Boolean); return { i, j, n: u.n, s: s.n, bad: a.filter(r => r.s === 0).length, x: a.reduce((t, r) => t + r.x, 0) }; })).filter(u => u.bad).sort((a, b) => b.bad - a.bad || b.x - a.x);
   const bad = act(ALL).filter(i => S.r[i] && S.r[i].s === 0).sort((a, b) => S.r[b].x - S.r[a].x), days = [...Array(7)].map((_, k) => day(k - 6)), mx = Math.max(10, ...days.map(d => S.log[d]?.[0] || 0));
   $('#vb').innerHTML = `<section style="margin-top:0"><h3>次に復習するところ</h3>${un.length ? un.slice(0, 5).map(u => `<button class="un" data-x="${u.i}-${u.j}"><i class="st s1">!</i><span><b>${u.s}　${u.n}</b><small class="sub">まちがえたままの問題 ${u.bad}問</small></span></button>`).join('') : `<p class="sub">${Object.keys(S.r).length ? 'まちがえたままの問題は、今はないよ。' : 'まだ記録がないよ。「今日の10問」からはじめよう。'}</p>`}</section>
-<section><h3>教科ごとの進みぐあい</h3>${DATA.map(s => { const a = act(s.u.flatMap(u => u.ids)), c = f => a.filter(i => S.r[i] && f(S.r[i].s)).length, g = c(v => v >= 3), y = c(v => v > 0 && v < 3), r = c(v => v === 0); return `<div class="sj"><span>${s.n}</span><div><i style="width:${g / a.length * 100}%;background:var(--clr)"></i><i style="width:${y / a.length * 100}%;background:var(--mid)"></i><i style="width:${r / a.length * 100}%;background:var(--red)"></i></div><span>${g}/${a.length} ★</span></div>`; }).join('')}<p class="sub">金＝クリア、水色＝とちゅう、赤＝まちがえたまま${S.range.all < 9 || tuned() ? '。いまの出題範囲だけの数だよ。' : ''}</p></section>
+<section><h3>教科ごとの進みぐあい</h3>${DATA.map(s => { const a = act(s.u.flatMap(u => u.ids)); if (!a.length) return ''; const c = f => a.filter(i => S.r[i] && f(S.r[i].s)).length, g = c(v => v >= 3), y = c(v => v > 0 && v < 3), r = c(v => v === 0); return `<div class="sj"><span>${s.n}</span><div><i style="width:${g / a.length * 100}%;background:var(--clr)"></i><i style="width:${y / a.length * 100}%;background:var(--mid)"></i><i style="width:${r / a.length * 100}%;background:var(--red)"></i></div><span>${g}/${a.length} ★</span></div>`; }).join('')}<p class="sub">金＝クリア、水色＝とちゅう、赤＝まちがえたまま${narrow() ? '。いまの出題範囲だけの数だよ。' : ''}</p></section>
 <section><h3>この1週間に解いた数</h3>${days.map(d => { const L = S.log[d] || [0, 0]; return `<div class="sj"><span>${+d.slice(5, 7)}/${+d.slice(8)}</span><div><i style="width:${L[1] / mx * 100}%;background:var(--grn)"></i><i style="width:${(L[0] - L[1]) / mx * 100}%;background:var(--red)"></i></div><span>${L[0]}問</span></div>`; }).join('')}</section>
 ${bad.length ? `<section><h3>まちがえた問題ノート（${bad.length}問）</h3>${bad.map(i => card(i)).join('')}</section>` : ''}
 <section><h3>入試の日</h3><p class="sub">入れると、地図の上に「あと何日」が出るよ。</p><input type="date" id="ex" aria-label="入試の日" value="${esc(S.exam)}"></section>
@@ -646,7 +738,7 @@ function clean(o) {
   if (!o || typeof o.r !== 'object') throw 0; const D = /^\d{4}-\d\d-\d\d$/, n = v => Math.max(0, Math.floor(+v) || 0), r = {}, log = {};
   for (const i of ALL) { const v = o.r[i]; if (v && D.test(v.d)) { r[i] = { s: Math.min(3, n(v.s)), d: v.d, n: n(v.n), x: n(v.x) }; if (v.t) r[i].t = n(v.t); if (D.test(v.p)) r[i].p = v.p; if (STEP[i] && Number.isInteger(v.w) && STEP[i][v.w - 1]) r[i].w = v.w; } }
   for (const d in o.log || {}) if (D.test(d)) log[d] = [n(o.log[d][0]), n(o.log[d][1]), n(o.log[d][2])];
-  return { r, log, boss: (Array.isArray(o.boss) ? o.boss : []).filter(b => D.test(b[0])).map(b => [b[0], Math.min(100, n(b[1])), ...(b[2] ? [n(b[2])] : [])]), exam: D.test(o.exam) ? o.exam : '', cur: null, range: fixR(o.range),
+  return { r, log, boss: (Array.isArray(o.boss) ? o.boss : []).filter(b => D.test(b[0])).map(b => [b[0], Math.min(100, n(b[1])), ...(b[2] ? [n(b[2])] : [])]), exam: D.test(o.exam) ? o.exam : '', hf: Object.fromEntries(Object.keys(TEJUN).filter(i => D.test(o.hf?.[i]?.d)).map(i => { const v = o.hf[i]; return [i, { s: Math.min(3, n(v.s)), d: v.d, n: n(v.n), x: n(v.x), t: n(v.t), ...(D.test(v.p) ? { p: v.p } : {}) }]; })), cur: null, range: fixR(o.range), md: o.md === 't' || o.md === 'j' ? o.md : '', tu: inT(Array.isArray(o.tu) ? o.tu : []), td: D.test(o.td) ? o.td : '',
     earn: Number.isFinite(o.earn) ? n(o.earn) : Object.values(r).reduce((t, v) => t + Math.max(0, v.n - v.x) * 10, 0), // 前からの記録は、正解の数だけコインにする
     own: [...new Set(Array.isArray(o.own) ? o.own : [])].filter(x => IT[x]?.c).sort(), pals: [...new Set(Array.isArray(o.pals) ? o.pals : [])].filter(x => IT[x]?.t === 'pal').sort(), wear: Object.fromEntries(Object.keys(KIND).filter(k => IT[o.wear?.[k]]?.t === k).map(k => [k, o.wear[k]]).concat(Object.keys(GT).filter(k => GR[o.wear?.[k]]?.t === k).map(k => [k, o.wear[k]])).concat(o.wear?.look === 'chibi' ? [['look', 'chibi']] : []).concat(ttl(o.wear?.title) && o.got?.includes?.(o.wear.title) ? [['title', o.wear.title]] : [])), got: [...new Set(Array.isArray(o.got) ? o.got : [])].filter(x => ttl(x) || REW.some(r => 's' + r[0] === x)).sort(), rk: Math.min(RANK.length - 1, n(o.rk)), mt: n(o.mt),
     mat: Object.fromEntries(LAND.map(k => [k, o.mat ? n(o.mat[k]) : Object.keys(r).filter(i => DATA[Q[i].si].k === k).reduce((t, i) => t + Math.max(0, r[i].n - r[i].x), 0)])), // 前からの記録は、正解の数だけ素材にする
@@ -740,7 +832,7 @@ function palS() {
   $('#pg').innerHTML = `<h3>どっちで 旅に出る？</h3><div class="hc">${['h_l', 'h_r'].map(i => b('hk', i, i === HK, heroS({ hero: i }, 'i', 0, 2, 122))).join('')}</div><h3>相棒を えらぼう</h3><p class="sub">もう1ぴきも、${palD[0]}日つづけると仲間になるよ。</p><div class="hc">${['p_dog', 'p_cat'].map(i => b('pk', i, i === PK, palS1({ pal: i }, 'i', i === 'p_cat' ? 8 : 0, 0, 120))).join('')}</div>`;
   $('#pb').disabled = !PK || !HK; $('#pb').textContent = PK && HK ? 'しゅっぱつ！' : !HK ? '主人公をえらんでね' : '相棒をえらんでね'; }
 $('#pg').onclick = e => { const b = e.target.closest('[data-pk],[data-hk]'); if (!b) return; const k = b.dataset.hk ? 'hk' : 'pk'; if (k === 'hk') HK = b.dataset.hk; else PK = b.dataset.pk; palS(); $(`[data-${k}="${k === 'hk' ? HK : PK}"]`).focus({ preventScroll: true }); };
-$('#pb').onclick = () => { if (!PK || !HK) return; if (!S.pals.includes(PK)) { if (S.pals.length && !room()) return; S.pals = [...S.pals, PK].sort(); } S.wear.pal = PK; S.wear.hero = HK; delete S.wear.look; S.mt = S.mt ? Date.now() : 1; save(); go('home'); }; // はじめての機械でえらんだだけのときは、ほかの機械の設定（入試の日など）を消さないように、古い時刻にしておく
+$('#pb').onclick = () => { if (!PK || !HK) return; if (!S.pals.includes(PK)) { if (S.pals.length && !room()) return; S.pals = [...S.pals, PK].sort(); } S.wear.pal = PK; S.wear.hero = HK; delete S.wear.look; S.mt = S.mt ? Date.now() : 1; save(); go(S.md || Object.keys(S.r).length ? 'home' : 'mod'); }; // はじめての機械でえらんだだけのときは、ほかの機械の設定（入試の日など）を消さないように、古い時刻にしておく
 function board(n) { SHIP = n; S = SHIPS[n]; G = null; OY = n; try { localStorage.setItem(SKEY, n); } catch {} }
 
 let SK = 'gear', TRY = null, MADE = 0;
@@ -828,7 +920,7 @@ function note(g, f) { if (!g.log.length) return; const u = {}; for (const [id, o
   S.hist = [...S.hist.filter(h => h.t !== g.t), { t: g.t, e: Date.now(), m: g.mode, n: g.base, a: g.log.length, k: g.log.filter(x => x[1]).length, f: f ? 1 : 0, s: Math.round(g.sec || 0), u }].sort((a, b) => a.t - b.t).slice(-60); }
 // とりくんだ時間：問題を考えている間（1問2分まで）と、解説を読んでいる間（1分まで）だけ数える。画面を閉じている間は数えない
 let T0 = 0;
-function beat(max) { if (!G || !T0) return; const s = Math.min(max, (Date.now() - T0) / 1e3), L = S.log[day()]; T0 = Date.now(); G.sec = (G.sec || 0) + s; if (L) { L[2] = Math.round((L[2] || 0) + s); } }
+function beat(max) { if (!G || !T0) return; const s = Math.max(0, Math.min(max, (Date.now() - T0) / 1e3)), L = S.log[day()]; T0 = Date.now(); G.sec = (G.sec || 0) + s; if (L) { L[2] = Math.round((L[2] || 0) + s); } }
 const mins = s => s < 60 ? (s ? '1分' : '0分') : s < 3600 ? `${Math.round(s / 60)}分` : `${s / 3600 | 0}時間${Math.round(s % 3600 / 60)}分`;
 const dOf = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 0)}-${String(d.getDate()).padStart(2, 0)}`; };
 const hm = t => { const d = new Date(t); return `${d.getHours()}:${String(d.getMinutes()).padStart(2, 0)}`; };
@@ -836,7 +928,8 @@ const when = t => { const d = dOf(t); return `${d === day() ? '今日' : d === d
 const as = (s, f) => { const o = S; S = s; try { return f(); } finally { S = o; } }; // べつのロケットの記録で計算する
 let OY = 1, NET = '';
 
-// ---------- LINEで送る文（名前は入れない。送る相手はLINEで本人がえらぶ） ----------
+// ---------- おうちの人に送る文（名前は入れない。送る相手は本人がえらぶ） ----------
+// 「ほかの方法で送る」は、スマホやタブレットの共有の画面（メッセージ・メール・AirDrop など）を開く。LINEがない iPad 用。開けない機械では、ボタンを出さない
 function report(n) {
   const d = Object.keys(S.log).filter(x => S.log[x][0]).sort().at(-1); if (!d) return ''; const L = S.log[d], k = streak(), u = {};
   for (const h of S.hist) if (dOf(h.e) === d) for (const i in h.u) u[i] = (u[i] || 0) + h.u[i][0];
@@ -845,8 +938,10 @@ function report(n) {
   return [`【入試の星めぐり】${+d.slice(5, 7)}/${+d.slice(8)}の冒険（ロケット${n}号）`, L[2] ? `とりくんだ時間：${mins(L[2])}` : '', `${L[0]}問やって、${L[1]}問正解`, us.length ? `やったところ：${us.slice(0, 4).map(x => `${x[0]}「${x[1]}」`).join('、')}${us.length > 4 ? ` ほか${us.length - 4}単元` : ''}` : '',
     can.length ? `できるようになったこと：\n${can.slice(0, 3).map(i => `◎${lab(kOf(Q[i]))[1]}「${cut(Q[i].t)}」`).join('\n')}${can.length > 3 ? `\nほか${can.length - 3}問` : ''}` : fst ? `はじめての問題に、${fst}問正解` : '', `連続：${k.run}日（最高${k.best}日）`, `ランク：${RANK[S.rk][0]}　Lv.${level(exp())}`].filter(Boolean).join('\n');
 }
-const lineB = t => `<div class="row" style="margin-top:10px"><a class="ln" href="https://line.me/R/share?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">LINEで送る</a><button class="sb" data-copy>文をコピー</button></div><p class="sub" role="status" data-msg></p>`;
-document.addEventListener('click', async e => { const b = e.target.closest('[data-copy]'); if (!b) return; const x = b.closest('[data-rep]'), m = x.querySelector('[data-msg]'), t = x.dataset.rep; try { await navigator.clipboard.writeText(t); m.textContent = 'コピーしたよ。LINEをひらいて、はりつけてね。'; } catch { m.innerHTML = `<textarea readonly style="height:190px" aria-label="送る文">${esc(t)}</textarea>上の文字を長押しして、コピーしてね。`; } });
+const lineB = t => `<div class="row" style="margin-top:10px"><a class="ln" href="https://line.me/R/share?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">LINEで送る</a>${navigator.share ? '<button class="sb" data-share>ほかの方法で送る</button>' : ''}<button class="sb" data-copy>文をコピー</button></div><p class="sub" role="status" data-msg></p>`;
+document.addEventListener('click', async e => { const b = e.target.closest('[data-share]'); if (!b) return; const x = b.closest('[data-rep]'), m = x.querySelector('[data-msg]'); m.textContent = '';
+  try { await navigator.share({ text: x.dataset.rep }); } catch (r) { if (r?.name !== 'AbortError') m.textContent = 'ここでは開けないみたい。「文をコピー」をおして、メッセージやメールに、はりつけてね。'; } }); // 送るのをやめたとき（AbortError）は、何も出さない
+document.addEventListener('click', async e => { const b = e.target.closest('[data-copy]'); if (!b) return; const x = b.closest('[data-rep]'), m = x.querySelector('[data-msg]'), t = x.dataset.rep; try { await navigator.clipboard.writeText(t); m.textContent = 'コピーしたよ。LINEやメッセージ、メールに、はりつけてね。'; } catch { m.innerHTML = `<textarea readonly style="height:190px" aria-label="送る文">${esc(t)}</textarea>上の文字を長押しして、コピーしてね。`; } });
 
 // ---------- おうちの人へ ----------
 function oya() {
@@ -864,9 +959,9 @@ function oyaBody() {
   if (k.run >= 3) tips.push(`${k.run}日連続でやっているよ。点数より、続いていることをほめるとよさそう。`); else if (dn >= 3) tips.push(`この1週間で${dn}日やっているよ。点数より、続いていることをほめるとよさそう。`);
   if (l && Date.now() - l.e > 3 * 864e5) tips.push('3日以上あいているよ。「5問だけ、いっしょにやってみる？」とさそってみるのもいいね。');
   if (B[0] && B[0][1].length > 1) tips.push(`「${lab(B[0][0])[1]}」でつまずいているみたい。「どこがむずかしい？」と聞いてみるのもいいね。`);
-  return `<div class="nowb"><p class="sub">${live ? 'いま挑戦中' : 'さいごにやったこと'}</p>${l ? `<b>${MODE[l.m]}　${live ? `${l.a} / ${l.n}問まで進んだよ` : `${l.a}問中 ${l.k}問 正解`}</b><p>${names(l)}</p><p class="sub">${when(l.e)}</p>` : '<b>これからの冒険が、ここに出るよ</b>'}</div>
+  return `${teiki() ? `<p class="sub" style="margin-bottom:8px">いまは定期テストモード（${S.tu.length}単元${leftD(S.td) >= 0 ? `・テストまで${leftD(S.td)}日` : ''}）で練習しているよ。</p>` : ''}<div class="nowb"><p class="sub">${live ? 'いま挑戦中' : 'さいごにやったこと'}</p>${l ? `<b>${MODE[l.m]}　${live ? `${l.a} / ${l.n}問まで進んだよ` : `${l.a}問中 ${l.k}問 正解`}</b><p>${names(l)}</p><p class="sub">${when(l.e)}</p>` : '<b>これからの冒険が、ここに出るよ</b>'}</div>
 <section><h3>今日</h3>${L[0] ? `<p>${L[2] ? `<b>${mins(L[2])}</b> とりくんで、` : ''}${L[0]}問 解いて、${L[1]}問 正解。</p>${td.map(h => `<div class="hs"><b>${hm(h.t)}</b><span>${MODE[h.m]}${h.s ? `（${mins(h.s)}）` : ''}<small>${names(h)}</small></span><b>${h.k} / ${h.a}</b></div>`).join('')}` : '<p>今日はまだやっていないよ。</p>'}</section>
-${rep ? `<section data-rep="${esc(rep)}"><h3>LINEで知らせる</h3><p class="pv">${esc(rep)}</p>${lineB(rep)}<p class="sub">LINEがひらいたら、送る相手をえらんでね。パソコンでは「文をコピー」を使ってね。</p></section>` : ''}
+${rep ? `<section data-rep="${esc(rep)}"><h3>がんばったことを知らせる</h3><p class="pv">${esc(rep)}</p>${lineB(rep)}<p class="sub">送る相手をえらぶまでは、どこにも送られないよ。${navigator.share ? 'LINEがないときは「ほかの方法で送る」で、メッセージやメールをえらべるよ。' : 'LINEがないときは「文をコピー」をおして、メールなどに、はりつけてね。'}</p></section>` : ''}
 ${tips.length ? `<section><h3>声かけのヒント</h3><ul class="tips">${tips.slice(0, 3).map(x => `<li>${x}</li>`).join('')}</ul></section>` : ''}
 <section><h3>この1週間</h3><p class="sub">7日のうち ${dn}日${wk ? `、あわせて${mins(wk)}` : ''}やったよ。緑＝正解、赤＝まちがい</p>${days.map(d => { const v = S.log[d] || [0, 0]; return `<div class="sj"><span>${+d.slice(5, 7)}/${+d.slice(8)}</span><div><i style="width:${v[1] / mx * 100}%;background:var(--grn)"></i><i style="width:${(v[0] - v[1]) / mx * 100}%;background:var(--red)"></i></div><span>${v[0]}問</span></div>`; }).join('')}</section>
 <section><h3>つまずいているところ</h3>${B.length ? B.slice(0, 5).map(([k, a]) => `<details><summary>${lab(k).join('　')}（${a.length}問）</summary>${a.map(i => card(i)).join('')}</details>`).join('') : '<p>まちがえたままの問題は、今はないよ。</p>'}</section>
@@ -884,21 +979,22 @@ const pack = s => { const { cur, ...o } = s; return o; };
 const canon = v => Array.isArray(v) ? `[${v.map(canon)}]` : v && typeof v === 'object' ? `{${Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + canon(v[k]))}}` : JSON.stringify(v);
 // 2つの機械の記録を合わせる（どちらから合わせても同じになるように）
 function merge(a, b) {
-  const big = (x, y) => { const p = canon(x), q = canon(y); return p > q ? 1 : p < q ? -1 : 0; }, set = v => [v.exam, v.range, v.wear]; // ほかが同じときも、どちらの機械でも同じほうを選ぶ（書きあいを防ぐ）
+  const big = (x, y) => { const p = canon(x), q = canon(y); return p > q ? 1 : p < q ? -1 : 0; }, set = v => [v.exam, v.range, v.wear, v.md, v.tu, v.td]; // ほかが同じときも、どちらの機械でも同じほうを選ぶ（書きあいを防ぐ）
   const p = (v, w) => (v.t || 0) - (w.t || 0) || v.n - w.n || v.x - w.x || (v.d > w.d ? 1 : v.d < w.d ? -1 : 0) || w.s - v.s || big(v, w);
   for (const i in b.r) if (!a.r[i] || p(b.r[i], a.r[i]) > 0) a.r[i] = b.r[i];
+  for (const i in b.hf) if (!a.hf[i] || p(b.hf[i], a.hf[i]) > 0) a.hf[i] = b.hf[i];
   for (const d in b.log) { const x = a.log[d], y = b.log[d]; a.log[d] = !x || y[0] > x[0] ? y : y[0] === x[0] ? [x[0], Math.min(x[1], y[1]), Math.max(x[2], y[2])] : x; }
   const key = v => v[2] || v[0] + '/' + v[1]; a.boss = [...new Map([...a.boss, ...b.boss].map(v => [key(v), v])).values()].sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0) || (x[2] || 0) - (y[2] || 0) || x[1] - y[1]).slice(-30);
   const hs = new Map(a.hist.map(h => [h.t, h])); for (const h of b.hist) { const o = hs.get(h.t); if (!o || h.a > o.a || (h.a === o.a && (h.f > o.f || (h.f === o.f && (h.e > o.e || (h.e === o.e && (h.s > o.s || (h.s === o.s && big(h, o) > 0)))))))) hs.set(h.t, h); } a.hist = [...hs.values()].sort((x, y) => x.t - y.t).slice(-60);
   a.own = [...new Set([...a.own, ...b.own])].sort(); a.pals = [...new Set([...a.pals, ...b.pals])].sort(); a.got = [...new Set([...a.got, ...b.got])].sort(); a.rk = Math.max(a.rk, b.rk); a.earn = Math.max(a.earn, b.earn);
   for (const k of LAND) a.mat[k] = Math.max(a.mat[k], b.mat[k]); for (const i in b.gear) a.gear[i] = Math.max(a.gear[i] || 0, b.gear[i]); for (const p in a.nk) a.nk[p] = [...new Set([...a.nk[p], ...b.nk[p]])].sort().slice(0, 90);
-  if (b.mt > a.mt || (b.mt === a.mt && big(set(b), set(a)) > 0)) { a.exam = b.exam; a.range = b.range; a.wear = { ...b.wear }; a.mt = b.mt; }
+  if (b.mt > a.mt || (b.mt === a.mt && big(set(b), set(a)) > 0)) { a.exam = b.exam; a.range = b.range; a.md = b.md; a.tu = b.tu; a.td = b.td; a.wear = { ...b.wear }; a.mt = b.mt; }
 }
 let col = null, ready = false, busy = false, timer = 0; const sent = {};
 function later(ms = 1500) { if (!col || !ready) return; clearTimeout(timer); timer = setTimeout(push, ms); }
 async function push() {
   if (!col || !ready) return; if (busy) return later(); busy = true;
-  for (const n of [1, 2, 3]) { const s = SHIPS[n]; if (!Object.keys(s.r).length) continue; const o = JSON.parse(JSON.stringify(pack(clean(s)))), j = canon(o); if (sent[n] === j || wrote > 5) continue; // 遊んでいないのに書きつづけることがないように、回数を止める
+  for (const n of [1, 2, 3]) { const s = SHIPS[n]; if (!Object.keys(s.r).length && !Object.keys(s.hf).length) continue; const o = JSON.parse(JSON.stringify(pack(clean(s)))), j = canon(o); if (sent[n] === j || wrote > 5) continue; // 遊んでいないのに書きつづけることがないように、回数を止める
     try { await col.doc('ship' + n).set(o); sent[n] = j; wrote++; NET = 'ok'; }
     catch (e) { NET = 'ng'; if (e?.code === 'unavailable' || e?.code === 'resource_exhausted') setTimeout(later, 2e4 + Math.random() * 1e4); else col = null; break; } }
   busy = false;
@@ -917,8 +1013,8 @@ async function link() {
   } catch { off(); }
 }
 // 記録が変わったら、見ている画面を描きなおす（問題を解いているとちゅうや、開いた解説はそのまま）
-function redraw() { const id = document.querySelector('main:not([hidden])')?.id, y = scrollY; if (id === 'pal' && S.pals.length && S.wear.hero) return go('home'); if (id === 'home') home(); else if (id === 'ships') ships(); else if (id === 'kiroku') kiroku(); else if (id === 'oya' && !$('#oc details[open]')) oya(); else return; scrollTo(0, y); }
-document.addEventListener('visibilitychange', () => { if (document.hidden) { beat(G?.done ? 60 : 120); T0 = 0; if (G) save(); push(); } else { if (G) T0 = Date.now(); redraw(); } });
+function redraw() { const id = document.querySelector('main:not([hidden])')?.id, y = scrollY; if ((id === 'pal' && S.pals.length && S.wear.hero) || (id === 'mod' && Object.keys(S.r).length)) return go('home'); if (id === 'home') home(); else if (id === 'ships') ships(); else if (id === 'kiroku') kiroku(); else if (id === 'oya' && !$('#oc details[open]')) oya(); else return; scrollTo(0, y); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) { beat(G?.done ? 60 : 120); T0 = 0; CT = 0; if (G) hold(); push(); } else { if (G) T0 = Date.now(); redraw(); } });
 
 // ---------- はじめる ----------
 $('#pcp').setAttribute('d', PB);
