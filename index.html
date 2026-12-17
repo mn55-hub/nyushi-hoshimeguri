@@ -334,6 +334,7 @@ details{border:2px solid var(--line);border-radius:16px;background:var(--card);p
 <script src="uta.js"></script>
 <script src="steps.js"></script>
 <script src="tejun.js"></script>
+<script src="osarai.js"></script>
 <script src="bouken.js"></script>
 <script src="enomap.js"></script>
 <script src="tabi.js"></script>
@@ -348,6 +349,7 @@ const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j
 // 問題を1つの表にする（番号は 教科＋単元−何問め）
 const Q = {}, ALL = [];
 DATA.forEach((s, si) => s.u.forEach((u, ui) => { u.ids = u.q.map((q, qi) => { const id = `${s.k}${ui + 1}-${qi + 1}`; Q[id] = { id, si, ui, t: q[0], c: q[1], e: q[2], f: q[3], g: q[4], p: q[5] }; ALL.push(id); return id; }); }));
+setOsa(Q); // おさらい3問（osarai.js）
 
 // 記録  r[id] = {s:正解の段 0〜3, d:次に出す日, n:答えた数, x:まちがえた数}
 //   t＝さいごに答えた時刻、p＝コインをもらった日、w＝「1歩ずつ解く」で、はじめにつまずいた段（1から。つまずかなければ消す）
@@ -929,14 +931,25 @@ const as = (s, f) => { const o = S; S = s; try { return f(); } finally { S = o; 
 let OY = 1, NET = '';
 
 // ---------- おうちの人に送る文（名前は入れない。送る相手は本人がえらぶ） ----------
+// おさらい3問（osarai.js）：その日にやった中から、口で答えられる問題を3つまで。まちがえた問題は「まちがえた」と書かずに、2つまでまぜる。教科と単元は、なるべくばらばらにする
+// その日に正解した＝S.r[i].p がその日（t は、同じ仲間の問題をまちがえたときにも変わるので、正解の印には使わない）
+const okOn = (i, d) => { const r = S.r[i]; return r.s >= 1 && (r.p ? r.p === d : !!r.t && dOf(r.t) === d); }, ngOn = (i, d) => { const r = S.r[i]; return r.s === 0 && !!r.t && dOf(r.t) === d; };
+function osarai(d) {
+  const T = Object.keys(S.r).filter(i => OSA[i] && (okOn(i, d) || ngOn(i, d))), w = i => S.r[i].s === 0 ? 0 : S.r[i].x > 0 ? 1 : 2, out = [];
+  T.sort((a, b) => w(a) - w(b) || (S.r[b].t || 0) - (S.r[a].t || 0));
+  const si = i => Q[i].si, un = i => kOf(Q[i]), add = f => { for (const i of T) if (out.length < 3 && !out.includes(i) && !out.some(o => OSA[o][0] === OSA[i][0]) && f(i)) out.push(i); }, ng = () => out.filter(i => w(i) === 0).length;
+  add(i => !out.some(o => si(o) === si(i)) && (w(i) || !ng())); add(i => !out.some(o => un(o) === un(i)) && (w(i) || ng() < 2)); add(i => w(i) || ng() < 2); add(() => true);
+  return out.sort((a, b) => si(a) - si(b));
+}
 // 「ほかの方法で送る」は、スマホやタブレットの共有の画面（メッセージ・メール・AirDrop など）を開く。LINEがない iPad 用。開けない機械では、ボタンを出さない
 function report(n) {
   const d = Object.keys(S.log).filter(x => S.log[x][0]).sort().at(-1); if (!d) return ''; const L = S.log[d], k = streak(), u = {};
   for (const h of S.hist) if (dOf(h.e) === d) for (const i in h.u) u[i] = (u[i] || 0) + h.u[i][0];
   const cut = t => { t = t.replace(/__/g, '').replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '$1/$2'); return t.length > 26 ? t.slice(0, 26) + '…' : t; };
-  const on = Object.keys(S.r).filter(i => S.r[i].t && dOf(S.r[i].t) === d && S.r[i].s >= 1), can = on.filter(i => S.r[i].x > 0).sort((a, b) => S.r[b].t - S.r[a].t), fst = on.filter(i => !S.r[i].x && S.r[i].n === 1).length, us = Object.entries(u).sort((a, b) => b[1] - a[1]).map(([i]) => lab(i));
+  const on = Object.keys(S.r).filter(i => okOn(i, d)), os = osarai(d), can = on.filter(i => S.r[i].x > 0).sort((a, b) => S.r[b].t - S.r[a].t), fst = on.filter(i => !S.r[i].x && S.r[i].n === 1).length, us = Object.entries(u).sort((a, b) => b[1] - a[1]).map(([i]) => lab(i));
   return [`【入試の星めぐり】${+d.slice(5, 7)}/${+d.slice(8)}の冒険（ロケット${n}号）`, L[2] ? `とりくんだ時間：${mins(L[2])}` : '', `${L[0]}問やって、${L[1]}問正解`, us.length ? `やったところ：${us.slice(0, 4).map(x => `${x[0]}「${x[1]}」`).join('、')}${us.length > 4 ? ` ほか${us.length - 4}単元` : ''}` : '',
-    can.length ? `できるようになったこと：\n${can.slice(0, 3).map(i => `◎${lab(kOf(Q[i]))[1]}「${cut(Q[i].t)}」`).join('\n')}${can.length > 3 ? `\nほか${can.length - 3}問` : ''}` : fst ? `はじめての問題に、${fst}問正解` : '', `連続：${k.run}日（最高${k.best}日）`, `ランク：${RANK[S.rk][0]}　Lv.${level(exp())}`].filter(Boolean).join('\n');
+    can.length ? `できるようになったこと：\n${can.slice(0, 3).map(i => `◎${lab(kOf(Q[i]))[1]}「${cut(Q[i].t)}」`).join('\n')}${can.length > 3 ? `\nほか${can.length - 3}問` : ''}` : fst ? `はじめての問題に、${fst}問正解` : '', `連続：${k.run}日（最高${k.best}日）`, `ランク：${RANK[S.rk][0]}　Lv.${level(exp())}`,
+    os.length ? `\nごはんのときに、聞いてみてね\n${os.map((i, j) => `${'①②③'[j]} ${OSA[i][0]}\n→ ${OSA[i][1]}`).join('\n')}\n思い出せたら「覚えてたね！」、忘れていたら「一緒に思い出そう」でOK${os.some(i => DATA[Q[i].si].k === 'ei') ? '（英語は、言い方がちがっても、意味が合っていればOK）' : ''}` : ''].filter(Boolean).join('\n');
 }
 const SHR = !!navigator.share && self === top; // おうち用（Claude のページ）は、わくの中で動くので共有の画面を開けない。そこではボタンを出さない
 const lineB = t => `<div class="row" style="margin-top:10px"><a class="ln" href="https://line.me/R/share?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">LINEで送る</a>${SHR ? '<button class="sb" data-share>ほかの方法で送る</button>' : ''}<button class="sb" data-copy>文をコピー</button></div><p class="sub" role="status" data-msg></p>`;
@@ -948,7 +961,8 @@ document.addEventListener('click', async e => { const b = e.target.closest('[dat
 function oya() {
   const any = n => Object.keys(SHIPS[n].r).length; if (!any(OY)) OY = [1, 2, 3].find(any) || OY;
   $('#oc').innerHTML = `<div class="tb2">${[1, 2, 3].map(n => `<button data-o="${n}" aria-pressed="${n === OY}"${any(n) ? '' : ' disabled'}>ロケット${n}号</button>`).join('')}</div>${any(OY) ? as(SHIPS[OY], oyaBody) : '<p>まだ記録がないよ。ゲームをはじめると、ここに今日やったことや、つまずいているところが出るよ。</p>'}
-<p class="sub" style="margin-top:26px">${NET === 'ok' ? 'この記録は、同じClaudeのアカウントでゲームを開けば、ほかのスマホやタブレットでも見られるよ。ほかの人には見えないよ。' : NET === 'ng' ? 'いまは、ほかの機械の記録とつながっていないよ。この機械にある記録だけを出しているよ。' : 'ほかの機械の記録を確かめているよ。いま出ているのは、この機械にある記録だよ。'}</p>`;
+<p class="sub" style="margin-top:26px">${NET === 'ok' ? 'この記録は、同じClaudeのアカウントでゲームを開けば、ほかのスマホやタブレットでも見られるよ。ほかの人には見えないよ。' : NET === 'ng' ? 'いまは、ほかの機械の記録とつながっていないよ。この機械にある記録だけを出しているよ。' : 'ほかの機械の記録を確かめているよ。いま出ているのは、この機械にある記録だよ。'}</p>
+<p class="sub" style="margin-top:22px;padding-top:14px;border-top:1px solid currentColor;font-size:13px;line-height:1.7">© 2026 うたって覚えるラボ<br>このゲームの絵・問題・文章は、うたって覚えるラボが作ったものです。おうちでの勉強には、自由に使ってください。<br>無断でコピーして配ること、売ること、ほかのアプリやサイトにのせることは、ご遠慮ください。<br>「動画で見る」の動画は、それぞれのチャンネルのものです。</p>`;
 }
 function oyaBody() {
   const t = day(), l = S.hist.at(-1), L = S.log[t] || [0, 0, 0], td = S.hist.filter(h => dOf(h.e) === t).reverse(), days = [...Array(7)].map((_, k) => day(k - 6)), mx = Math.max(10, ...days.map(d => S.log[d]?.[0] || 0)), dn = days.filter(d => S.log[d]?.[0]).length, wk = days.reduce((a, d) => a + (S.log[d]?.[2] || 0), 0), k = streak(), rep = report(OY);
